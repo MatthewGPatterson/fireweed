@@ -150,7 +150,7 @@ export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
 
 const FACT_ICONS: Record<string, IconName> = { mountain: 'mountain', footprints: 'footprints', car: 'car', 'trending-up': 'trending-up' };
 
-/** "Getting there": the designs' facts where a meadow has them, else the drive and the trailhead. */
+/** The meadow's facts card (elevation, trails, access), with no heading: the designs' facts where a meadow has them, else the drive and the trailhead. */
 export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string }) {
   const rows: { icon: IconName; label: string; value: string; to?: string }[] = v.facts?.rows.length
     ? v.facts.rows.map((r) => {
@@ -164,10 +164,7 @@ export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string 
         { icon: 'trees' as IconName, label: 'Managed by', value: v.meadow.managedBy },
       ];
   return (
-    <section className="getting-there" aria-labelledby={`gt-${v.meadow.id}`}>
-      <h2 className="title-sm m-section-title" id={`gt-${v.meadow.id}`}>
-        Getting there
-      </h2>
+    <section className="getting-there" aria-label={`${v.meadow.name} facts`}>
       <ul className="m-card fact-list">
         {rows.map((r) => {
           const inner = (
