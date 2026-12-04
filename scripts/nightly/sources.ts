@@ -131,6 +131,26 @@ export async function forecasts(points: { lat: number; lon: number }[], startDat
   return (Array.isArray(json) ? json : [json]).map((j) => j.daily);
 }
 
+/** iNaturalist's place for British Columbia. */
+export const BC_PLACE = 7085;
+
+/** Plant sightings tagged as flowering across BC, by month, keyed by the month's first day: { '2025-12-01': 10 }. */
+export async function bcFloweringByMonth(d1: string, d2: string): Promise<Record<string, number>> {
+  const q = new URLSearchParams({
+    place_id: String(BC_PLACE),
+    iconic_taxa: 'Plantae',
+    quality_grade: 'research,needs_id',
+    term_id: '12',
+    term_value_id: '13',
+    date_field: 'observed',
+    interval: 'month',
+    d1,
+    d2,
+  });
+  const res = (await politeFetch(`${INAT}/observations/histogram?${q}`)) as { results?: { month?: Record<string, number> } };
+  return res.results?.month ?? {};
+}
+
 const BC_PARKS_API = 'https://bcparks.api.gov.bc.ca/api';
 
 /** One park's published advisories, the way bcparks.ca loads them for a park page. */

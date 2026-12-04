@@ -3,7 +3,7 @@
  * flowering tags, this week's records, the flowers at each meadow and the weather.
  */
 import { addDays, mondayOf } from '../../src/lib/dates.ts';
-import type { BadgeStage, ForecastDay, MeadowFlower, SightingRecord, Species, WeeklyFile, WeeklyMeadow } from '../../src/lib/types.ts';
+import type { BcMonth, BadgeStage, ForecastDay, MeadowFlower, SightingRecord, Species, WeeklyFile, WeeklyMeadow } from '../../src/lib/types.ts';
 
 /** One iNaturalist observation, reduced to what Fireweed uses. */
 export interface Obs {
@@ -175,5 +175,25 @@ export function forecastDays(daily: { time: string[]; temperature_2m_max: (numbe
       day.bestLight = `Before ${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
     }
     return day;
+  });
+}
+
+/** The month `n` months after YYYY-MM (n may be negative). */
+export function shiftMonth(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number) as [number, number];
+  const d = new Date(Date.UTC(y, m - 1 + n, 1));
+  return d.toISOString().slice(0, 7);
+}
+
+/**
+ * The last 12 months of flowering sightings across BC, each beside the same month a year before. The current month
+ * counts from the 20th; before that it's too short to compare, so the 12 months end with last month.
+ */
+export function monthsBack(hist: Record<string, number>, day: string): BcMonth[] {
+  const at = (month: string) => hist[`${month}-01`] ?? 0;
+  const last = Number(day.slice(8, 10)) >= 20 ? day.slice(0, 7) : shiftMonth(day.slice(0, 7), -1);
+  return Array.from({ length: 12 }, (_, i) => {
+    const month = shiftMonth(last, i - 11);
+    return { month, count: at(month), lastYear: at(shiftMonth(month, -12)) };
   });
 }

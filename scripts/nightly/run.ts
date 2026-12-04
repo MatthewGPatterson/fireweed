@@ -6,7 +6,8 @@
  *   node scripts/nightly/run.ts 2027-07-17     # a given day
  *   node scripts/nightly/run.ts --dry-run      # fetch and work it out, but write nothing
  *
- * Writes public/data/: weekly.json, status.json, meadow-flowers.json, sightings/<meadow>.json, conditions.json.
+ * Writes public/data/: weekly.json, status.json, meadow-flowers.json, sightings/<meadow>.json, conditions.json and
+ * bc-months.json (flowering sightings across BC by month, for the off-season chart).
  * About 90 requests to iNaturalist (three per meadow, plus one per tracked flower), 13 to BC Parks (one per park,
  * plus one for campfire bans) and one or two to DriveBC, one a second: about two minutes.
  */
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { badgeStage, statusOn } from '../../src/lib/bloom.ts';
 import { addDays, isoInZone, mondayOf } from '../../src/lib/dates.ts';
 import type {
+  BcMonthsFile,
   ConditionsFile,
   MeadowFlowersFile,
   MeadowsFile,
@@ -26,8 +28,8 @@ import type {
   UsualTimingFile,
   WeeklyFile,
 } from '../../src/lib/types.ts';
-import { binomial, distinctPeople, forecastDays, meadowFlowers, rollWeekly, setWeek, sightingRecords, weekCounts } from './aggregate.ts';
-import { forecasts, observations, parkAdvisories, parkAreas, roadEvents, speciesCount, taxonId } from './sources.ts';
+import { binomial, distinctPeople, forecastDays, meadowFlowers, monthsBack, rollWeekly, setWeek, shiftMonth, sightingRecords, weekCounts } from './aggregate.ts';
+import { bcFloweringByMonth, forecasts, observations, parkAdvisories, parkAreas, roadEvents, speciesCount, taxonId } from './sources.ts';
 import { roadNotices, type RoadEvent } from './roads.ts';
 import { BC_PARKS, parkConditions, type BcpAdvisory, type BcpArea } from './parks.ts';
 
@@ -171,7 +173,18 @@ meadows.forEach((m, i) => {
   if (said.length) console.log(`  ${m.id}: ${said.map((n) => n.title).join(' · ')}${park?.access === 'closed-for-winter' ? ' (closed for winter)' : ''}`);
 });
 
+// Flowering sightings across BC by month, this year's 12 and the 12 before, in one request.
+let bcMonths: BcMonthsFile | null = null;
+try {
+  const hist = await bcFloweringByMonth(`${shiftMonth(day.slice(0, 7), -24)}-01`, day);
+  bcMonths = { about: 'Plant sightings tagged as flowering on iNaturalist across BC, by month, from the nightly job.', updated, months: monthsBack(hist, day) };
+  console.log(`BC by month: ${bcMonths.months.map((m) => `${m.month.slice(5)} ${m.count}`).join(' · ')}`);
+} catch (e) {
+  console.warn(`BC sightings by month skipped, last night's kept: ${(e as Error).message}`);
+}
+
 write('weekly.json', weekly);
+if (bcMonths) write('bc-months.json', bcMonths);
 write('status.json', status);
 write('meadow-flowers.json', flowers);
 write('conditions.json', conditions);

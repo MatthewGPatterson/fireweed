@@ -257,3 +257,18 @@ export interface PeakYearsFile {
   years: number[];
   meadows: Record<string, PeakYear[]>;
 }
+
+/** One month of flowering sightings across BC, with the same month a year before. */
+export interface BcMonth {
+  /** YYYY-MM */
+  month: string;
+  count: number;
+  lastYear: number;
+}
+
+/** Flowering sightings across BC for the last 12 months, for the off-season chart (DiscoverOffSeason board). */
+export interface BcMonthsFile {
+  about?: string;
+  updated: string;
+  months: BcMonth[];
+}

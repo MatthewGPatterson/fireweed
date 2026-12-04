@@ -2,16 +2,24 @@
 #   Actions > Backfill > Run workflow
 # Peak in other years: people posting each week of the last five seasons at each meadow (about 15 minutes),
 # printed for scripts/backfill/season-people.json.
+# BC by month: checks the off-season chart's source and prints bc-months.json as the nightly job would write it.
 name: Backfill
 
 on:
   workflow_dispatch:
+    inputs:
+      job:
+        description: Which backfill to run
+        type: choice
+        options: [bc-months, peak-years]
+        default: bc-months
 
 permissions:
   contents: read
 
 jobs:
   peak-years:
+    if: inputs.job == 'peak-years'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,3 +31,16 @@ jobs:
       - run: npm ci
       - name: Peak in other years
         run: node scripts/backfill/peak-years.ts --fetch
+  bc-months:
+    if: inputs.job == 'bc-months'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Flowering sightings across BC by month
+        run: node scripts/backfill/bc-months.ts
