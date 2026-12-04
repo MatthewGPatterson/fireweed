@@ -1,0 +1,189 @@
+{
+  "whistler": {
+    "source": "commons",
+    "title": "Alpine trees on Whistler Mountain (30734258548)",
+    "licence": "CC BY 2.0",
+    "credit": "Ruth Hartnup from Vancouver, Canada",
+    "link": "https://commons.wikimedia.org/wiki/File:Alpine_trees_on_Whistler_Mountain_(30734258548).jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/14/Alpine_trees_on_Whistler_Mountain_%2830734258548%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4608,
+    "height": 2304
+  },
+  "blackcomb": {
+    "source": "commons",
+    "title": "Alpine flower meadow on Blackcomb mountain (7734246612)",
+    "licence": "CC BY 2.0",
+    "credit": "Ruth Hartnup from Vancouver, Canada",
+    "link": "https://commons.wikimedia.org/wiki/File:Alpine_flower_meadow_on_Blackcomb_mountain_(7734246612).jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Alpine_flower_meadow_on_Blackcomb_mountain_%287734246612%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2448,
+    "height": 3264
+  },
+  "frosty": {
+    "source": "commons",
+    "title": "Hozameen Range",
+    "licence": "CC BY-SA 4.0",
+    "credit": "Stephen Hui",
+    "link": "https://commons.wikimedia.org/wiki/File:Hozameen_Range.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Hozameen_Range.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4288,
+    "height": 2848
+  },
+  "brandywine": {
+    "source": "commons",
+    "title": "Brandywine Meadows Hike (18872254749)",
+    "licence": "CC BY 2.0",
+    "credit": "Jennifer C.",
+    "link": "https://commons.wikimedia.org/wiki/File:Brandywine_Meadows_Hike_(18872254749).jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Brandywine_Meadows_Hike_%2818872254749%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4896,
+    "height": 3672
+  },
+  "elk": {
+    "source": "inaturalist",
+    "title": "Columbia lily",
+    "licence": "CC BY",
+    "credit": "(c) Chris Fluit, some rights reserved (CC BY)",
+    "link": "https://www.inaturalist.org/observations/370015087",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/675930487/original.jpg",
+    "width": 1536,
+    "height": 2048,
+    "observer": "Chris Fluit (iNaturalist: chrisfluit)"
+  },
+  "silverstar": {
+    "source": "inaturalist",
+    "title": "Columbian Monkshood",
+    "licence": "CC0",
+    "credit": "no rights reserved",
+    "link": "https://www.inaturalist.org/observations/232896125",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/413828046/original.jpeg",
+    "width": 1536,
+    "height": 2048,
+    "observer": "Julia Fitzsimmons (iNaturalist: jewels45)"
+  },
+  "arrowsmith": {
+    "source": "inaturalist",
+    "title": "scarlet paintbrush",
+    "licence": "CC BY",
+    "credit": "(c) Bryan Vroom, some rights reserved (CC BY)",
+    "link": "https://www.inaturalist.org/observations/227768863",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/404102076/original.jpg",
+    "width": 1536,
+    "height": 2048,
+    "observer": "Bryan Vroom (iNaturalist: bryanvroom)"
+  },
+  "ohara": {
+    "source": "commons",
+    "title": "Lake O Hara from Yukness Ledge Alpine Route",
+    "licence": "CC BY 2.0",
+    "credit": "John Johnston",
+    "link": "https://commons.wikimedia.org/wiki/File:Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/31/Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1600,
+    "height": 1200
+  },
+  "berg": {
+    "source": "commons",
+    "title": "Berg Lake, Berg Glacier and Mount Robson",
+    "licence": "CC BY-SA 2.0",
+    "credit": "Brian Lang",
+    "link": "https://commons.wikimedia.org/wiki/File:Berg_Lake,_Berg_Glacier_and_Mount_Robson.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Berg_Lake%2C_Berg_Glacier_and_Mount_Robson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3008,
+    "height": 2000
+  },
+  "zoa": {
+    "source": "inaturalist",
+    "title": "western columbine",
+    "licence": "CC BY",
+    "credit": "(c) Melanie Apps, some rights reserved (CC BY)",
+    "link": "https://www.inaturalist.org/observations/305437794",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/550715877/original.jpg",
+    "width": 1542,
+    "height": 2048,
+    "observer": "Melanie Apps (iNaturalist: melanie_apps)"
+  },
+  "kokanee": {
+    "source": "commons",
+    "title": "Kokaneeglacierprovpark",
+    "licence": "CC BY-SA 3.0",
+    "credit": "CutOffTies",
+    "link": "https://commons.wikimedia.org/wiki/File:Kokaneeglacierprovpark.JPG",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Kokaneeglacierprovpark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1600,
+    "height": 1200
+  },
+  "assiniboine": {
+    "source": "commons",
+    "title": "Lake Magog Mount Assiniboine",
+    "licence": "CC BY-SA 4.0",
+    "credit": "Kurt Stegmüller",
+    "link": "https://commons.wikimedia.org/wiki/File:Lake_Magog_Mount_Assiniboine.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Lake_Magog_Mount_Assiniboine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4224,
+    "height": 2816
+  },
+  "hudson": {
+    "source": "inaturalist",
+    "title": "western roseroot",
+    "licence": "CC BY",
+    "credit": "(c) Chris Fluit, some rights reserved (CC BY)",
+    "link": "https://www.inaturalist.org/observations/304883539",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/549665806/original.jpg",
+    "width": 1536,
+    "height": 2048,
+    "observer": "Chris Fluit (iNaturalist: chrisfluit)"
+  },
+  "elfin": {
+    "source": "commons",
+    "title": "Elfin Lakes, Opal Cone",
+    "licence": "CC BY 3.0",
+    "credit": "Andysonic777 at English Wikipedia",
+    "link": "https://commons.wikimedia.org/wiki/File:Elfin_Lakes,_Opal_Cone.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Elfin_Lakes%2C_Opal_Cone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2288,
+    "height": 1712
+  },
+  "floe": {
+    "source": "commons",
+    "title": "Floe Lake",
+    "licence": "CC BY-SA 3.0",
+    "credit": "Christopher Fast",
+    "link": "https://commons.wikimedia.org/wiki/File:Floe_Lake.JPG",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Floe_Lake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2592,
+    "height": 1944
+  },
+  "oldglory": {
+    "source": "inaturalist",
+    "title": "Bitterroot",
+    "licence": "CC0",
+    "credit": "no rights reserved",
+    "link": "https://www.inaturalist.org/observations/170701873",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/296107430/original.jpeg",
+    "width": 2048,
+    "height": 1542,
+    "observer": "Eryne Croquet (iNaturalist: eryne_c)"
+  },
+  "rogers": {
+    "source": "commons",
+    "title": "View from Balu Pass, Glacier National Park, Canada (54881237804)",
+    "licence": "CC BY-SA 4.0",
+    "credit": "Christoph Strässler from Oberdorf BL, Schweiz",
+    "link": "https://commons.wikimedia.org/wiki/File:View_from_Balu_Pass,_Glacier_National_Park,_Canada_(54881237804).jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/80/View_from_Balu_Pass%2C_Glacier_National_Park%2C_Canada_%2854881237804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3755,
+    "height": 2112
+  },
+  "gimli": {
+    "source": "inaturalist",
+    "title": "Glacier Lily",
+    "licence": "CC BY",
+    "credit": "(c) Caleb Catto, some rights reserved (CC BY)",
+    "link": "https://www.inaturalist.org/observations/381039720",
+    "full": "https://inaturalist-open-data.s3.amazonaws.com/photos/697172590/original.jpg",
+    "width": 2048,
+    "height": 1536,
+    "observer": "Caleb Catto (iNaturalist: calebcatto)"
+  }
+}
