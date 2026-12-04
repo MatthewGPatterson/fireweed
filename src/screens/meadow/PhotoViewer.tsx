@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Icon, IconButton } from '../../ds/components.tsx';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { useTitle } from '../../components/page.tsx';
-import { assetUrl, loadCore, loadSightings, shownPhotos } from '../../lib/data.ts';
+import { loadCore, loadSightings, shownPhotos, sightingPhotoSrc } from '../../lib/data.ts';
 import { now } from '../../lib/dates.ts';
 import { cx } from '../../lib/format.ts';
 import './photo.css';
@@ -66,7 +66,7 @@ function PhotoViewer() {
   });
 
   if (!meadow || !r?.photo) return <NotFound />;
-  const src = /^https?:/.test(r.photo.url) ? r.photo.url : assetUrl(r.photo.url);
+  const src = sightingPhotoSrc(r.photo.url)!;
   const alt = r.photo.alt ?? (species ? `${species.common} in flower` : `A photo from ${meadow.name}`);
   return (
     <div className="pv" role="dialog" aria-modal="true" aria-label={`${title}, photo ${i + 1} of ${photos.length}`}>
@@ -112,7 +112,7 @@ function PhotoViewer() {
             {photos.map((p, k) => (
               <li key={k}>
                 <Link to={`/meadows/${meadowId}/photos/${k + 1}`} replace className={cx('pv-thumb', k === i && 'is-current')} aria-current={k === i ? 'true' : undefined} aria-label={`Photo ${k + 1}`}>
-                  <img src={/^https?:/.test(p.photo!.url) ? p.photo!.url : assetUrl(p.photo!.url)} alt="" />
+                  <img src={sightingPhotoSrc(p.photo!.url)!} alt="" />
                 </Link>
               </li>
             ))}

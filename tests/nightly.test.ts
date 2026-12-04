@@ -62,6 +62,15 @@ describe('the nightly job', () => {
     ]);
   });
 
+  it('keeps a recent flower in bloom when nobody posted at the meadow this week', () => {
+    const tracked = [obs(1, 'ana', '2026-07-08'), obs(2, 'kwan', '2026-06-20', 'Lupinus arcticus')];
+    expect(meadowFlowers(tracked, '2026-07-13', 'peak', byLatin, false)).toEqual([
+      { id: 'subalpine-daisy', stage: 'peak', sightingsThisWeek: 0, lastSeen: '2026-07-08' },
+      { id: 'arctic-lupine', stage: 'fading', sightingsThisWeek: 0, lastSeen: '2026-06-20' },
+    ]);
+    expect(meadowFlowers(tracked, '2026-07-13', 'peak', byLatin)[0]!.stage).toBe('fading');
+  });
+
   it('starts a new year with last year’s counts as the line', () => {
     const weeks = seasonWeeks(2026);
     const file: WeeklyFile = {

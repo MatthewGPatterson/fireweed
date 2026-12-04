@@ -1,0 +1,378 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "blackcomb",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "white-rhododendron",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:28:41-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384172439",
+      "photo": {
+        "url": "photos/sightings/blackcomb-384172439.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "White rhododendron, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Small-flower Beardtongue",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:20:24-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384172424",
+      "photo": {
+        "url": "photos/sightings/blackcomb-384172424.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Small-flower Beardtongue, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Subalpine Fleabane",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:20:16-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384172398",
+      "photo": {
+        "url": "photos/sightings/blackcomb-384172398.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Subalpine Fleabane, photographed by vivistu"
+      }
+    },
+    {
+      "species": "arctic-lupine",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:19:55-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384172382",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213302/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Arctic lupine, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Partridgefoot",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:19:37-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384172372",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213267/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Partridgefoot, photographed by vivistu"
+      }
+    },
+    {
+      "species": "dwarf-fireweed",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T15:16:49-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384172362",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213234/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Dwarf fireweed, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Partridgefoot",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:56:23-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381535223",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698128019/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Partridgefoot, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Small-flower Beardtongue",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:38:21-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381497085",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698127965/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Small-flower Beardtongue, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "western-anemone",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:36:31-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381496445",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698127922/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Western anemone, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Paintbrushes",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:35:48-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381496263",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698052484/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Paintbrushes, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Bracted Lousewort",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:34:59-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381496127",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698052187/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Bracted Lousewort, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "lupines",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:25:27-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381496086",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698052108/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "lupines, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Subalpine Fleabane",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:23:53-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381493876",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698052004/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Subalpine Fleabane, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Arnica",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:21:43-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381493846",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698047318/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Arnica, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "sitka-valerian",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:17:24-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381493066",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698045736/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Sitka valerian, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "white-mountain-heather",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:16:24-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381493035",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698045649/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "White mountain heather, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "pink-mountain-heather",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:16:01-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381492954",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698045555/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "Pink mountain heather, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "white marsh marigold",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T14:12:39-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381491267",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698043030/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "white marsh marigold, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "spreading phlox",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T13:31:02-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381490301",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698041037/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "spreading phlox, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "fan-foil",
+      "observer": "@uttagagel",
+      "observedAt": "2026-07-14T11:27:22-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381445134",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698047244/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "utta gagel",
+        "alt": "fan-foil, photographed by utta gagel"
+      }
+    },
+    {
+      "species": "Small-flower Beardtongue",
+      "observer": "@darwinsound",
+      "observedAt": "2026-07-13T12:51:31-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381574212"
+    },
+    {
+      "species": "arctic-lupine",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:50:28-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381391689",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697850321/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Arctic lupine, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "lupines",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:47:43-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381391652",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697850272/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "lupines, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "Subalpine Fleabane",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:27:10-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381100900",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697285843/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Subalpine Fleabane, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "spreading phlox",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:26:44-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381100789",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697285689/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "spreading phlox, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "Arnica",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:24:25-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381099807",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697850177/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Arnica, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "sitka-valerian",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:22:36-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381391563",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697850111/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Sitka valerian, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "pink-mountain-heather",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:22:02-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381098954",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697282566/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Pink mountain heather, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "white-mountain-heather",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T10:21:37-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381098944",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697282535/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "White mountain heather, photographed by naturewithniall"
+      }
+    }
+  ]
+}

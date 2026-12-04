@@ -1,0 +1,402 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "kokanee",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "Paintbrushes",
+      "observer": "@narpus",
+      "observedAt": "2026-07-15T18:00:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383427633"
+    },
+    {
+      "species": "Asteroideae",
+      "observer": "@narpus",
+      "observedAt": "2026-07-15T18:00:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383427634"
+    },
+    {
+      "species": "valerians",
+      "observer": "@narpus",
+      "observedAt": "2026-07-15T18:00:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383427636"
+    },
+    {
+      "species": "western-anemone",
+      "observer": "@narpus",
+      "observedAt": "2026-07-15T17:43:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/383427639"
+    },
+    {
+      "species": "mountain-heathers",
+      "observer": "@narpus",
+      "observedAt": "2026-07-15T17:38:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383427644"
+    },
+    {
+      "species": "fleabanes and horseweeds",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T13:45:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994444",
+      "photo": {
+        "url": "photos/sightings/kokanee-391994444.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "fleabanes and horseweeds, photographed by Gabe"
+      }
+    },
+    {
+      "species": "pearly-everlasting",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T13:37:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994446",
+      "photo": {
+        "url": "photos/sightings/kokanee-391994446.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Pearly everlasting, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Eggleaf Beardtongue",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T13:05:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994447",
+      "photo": {
+        "url": "photos/sightings/kokanee-391994447.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Eggleaf Beardtongue, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Fringed Grass of Parnassus",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T13:03:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994449",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323484/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Fringed Grass of Parnassus, photographed by Gabe"
+      }
+    },
+    {
+      "species": "green-false-hellebore",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T12:52:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994451",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323533/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Green false hellebore, photographed by Gabe"
+      }
+    },
+    {
+      "species": "buttercups",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T12:42:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994452",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323559/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "buttercups, photographed by Gabe"
+      }
+    },
+    {
+      "species": "white-mountain-heather",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T12:41:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994455",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323578/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "White mountain heather, photographed by Gabe"
+      }
+    },
+    {
+      "species": "glacier-lily",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T12:06:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994456",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323608/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Glacier lily, photographed by Gabe"
+      }
+    },
+    {
+      "species": "western-anemone",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T12:05:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994457",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323609/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Western anemone, photographed by Gabe"
+      }
+    },
+    {
+      "species": "White-margined Pussytoes",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:57:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994460",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323670/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "White-margined Pussytoes, photographed by Gabe"
+      }
+    },
+    {
+      "species": "pink-mountain-heather",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:57:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994464",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323715/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Pink mountain heather, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Early saxifrages",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:44:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994462",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323743/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Early saxifrages, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Bracted Lousewort",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:44:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994466",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323784/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Bracted Lousewort, photographed by Gabe"
+      }
+    },
+    {
+      "species": "paintbrush",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:40:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994467",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323846/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Paintbrush, photographed by Gabe"
+      }
+    },
+    {
+      "species": "red baneberry",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:39:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994468",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323883/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "red baneberry, photographed by Gabe"
+      }
+    },
+    {
+      "species": "hookedspur violet",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:38:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994469",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718323908/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "hookedspur violet, photographed by Gabe"
+      }
+    },
+    {
+      "species": "western-anemone",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T11:21:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994473",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718324999/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Western anemone, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Columbian Monkshood",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:56:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994472",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325012/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Columbian Monkshood, photographed by Gabe"
+      }
+    },
+    {
+      "species": "columbines",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:56:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994474",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325074/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "columbines, photographed by Gabe"
+      }
+    },
+    {
+      "species": "white-rhododendron",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:51:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994478",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325105/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "White rhododendron, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Lewis' monkeyflower",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:43:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994480",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325445/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Lewis' monkeyflower, photographed by Gabe"
+      }
+    },
+    {
+      "species": "sitka-valerian",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:30:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994481",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325501/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Sitka valerian, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Bride's Bonnet",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:30:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391994483",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325541/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Bride's Bonnet, photographed by Gabe"
+      }
+    },
+    {
+      "species": "Arnica",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:29:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994487",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325565/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "Arnica, photographed by Gabe"
+      }
+    },
+    {
+      "species": "yellow columbine",
+      "observer": "@gabe_schep",
+      "observedAt": "2026-07-15T10:11:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391994486",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718325598/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Gabe",
+        "alt": "yellow columbine, photographed by Gabe"
+      }
+    },
+    {
+      "species": "red baneberry",
+      "observer": "@yourpal",
+      "observedAt": "2026-07-13T12:47:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381519960"
+    },
+    {
+      "species": "Western Bog Laurel",
+      "observer": "@chriskolmel",
+      "observedAt": "2026-07-13T10:50:32-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381357349"
+    },
+    {
+      "species": "northern holly fern",
+      "observer": "@chriskolmel",
+      "observedAt": "2026-07-13T09:47:17-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381357946"
+    },
+    {
+      "species": "sitka-valerian",
+      "observer": "@chriskolmel",
+      "observedAt": "2026-07-13T09:47:03-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381358230"
+    },
+    {
+      "species": "red baneberry",
+      "observer": "@chriskolmel",
+      "observedAt": "2026-07-13T09:46:51-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381358468"
+    }
+  ]
+}

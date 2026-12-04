@@ -1,0 +1,59 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "berg",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "sitka-valerian",
+      "observer": "@sblattner",
+      "observedAt": "2026-07-15T20:25:59-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382484755",
+      "photo": {
+        "url": "photos/sightings/berg-382484755.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "sblattner",
+        "alt": "Sitka valerian, photographed by sblattner"
+      }
+    },
+    {
+      "species": "Poeae",
+      "observer": "@sblattner",
+      "observedAt": "2026-07-15T20:20:33-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382485180",
+      "photo": {
+        "url": "photos/sightings/berg-382485180.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "sblattner",
+        "alt": "Poeae, photographed by sblattner"
+      }
+    },
+    {
+      "species": "Fringed Grass of Parnassus",
+      "observer": "@sblattner",
+      "observedAt": "2026-07-15T20:20:13-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382485207",
+      "photo": {
+        "url": "photos/sightings/berg-382485207.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "sblattner",
+        "alt": "Fringed Grass of Parnassus, photographed by sblattner"
+      }
+    },
+    {
+      "species": "green bog orchid",
+      "observer": "@sblattner",
+      "observedAt": "2026-07-15T20:19:51-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382485218",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/699964332/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "sblattner",
+        "alt": "green bog orchid, photographed by sblattner"
+      }
+    }
+  ]
+}

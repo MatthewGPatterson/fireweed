@@ -1,0 +1,33 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "assiniboine",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "white marsh marigold",
+      "observer": "@lewiskunik",
+      "observedAt": "2026-07-17T13:17:02-06:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/391861171",
+      "photo": {
+        "url": "photos/sightings/assiniboine-391861171.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Lewis Kunik",
+        "alt": "white marsh marigold, photographed by Lewis Kunik"
+      }
+    },
+    {
+      "species": "subalpine fir",
+      "observer": "@lewiskunik",
+      "observedAt": "2026-07-17T13:16:40-06:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/391925825",
+      "photo": {
+        "url": "photos/sightings/assiniboine-391925825.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Lewis Kunik",
+        "alt": "subalpine fir, photographed by Lewis Kunik"
+      }
+    }
+  ]
+}

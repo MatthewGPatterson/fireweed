@@ -114,3 +114,9 @@ Changes made to all 18: cropped to 3:2 at 1680 × 1120 (or 2:3 at 1120 × 1680 f
 Credit lines name the person as Commons or iNaturalist gives them, without Flickr's home-town suffix. For iNaturalist the name comes from the observer's profile (`scripts/photos/fetch.ts`), since a CC0 photo's attribution names nobody.
 
 Babine Mountains has no photo of its own: the Commons searches for the park and Silver King Basin found only unrelated files, and iNaturalist had no openly licensed, research-grade plant photos inside its circle. It uses photo 7 as a stand-in (see above).
+
+## Sighting photos for the preview day (`sightings/`)
+
+Thirty photos in `sightings/` are copies of iNaturalist observers' photos from the week of July 13, 2026: the three Recent photos shows at each of the 19 meadows without the designs' samples (fewer where fewer were posted). `scripts/backfill/sample-day.ts` kept them so the Claude preview, which can't load photos from other sites, shows them too. Each is credited where the app shows it, in the photo viewer, with its licence and a link to the observation; the records are in `public/data/sightings/<meadow>.json`.
+
+They keep the licences their observers chose: 24 are CC BY-NC 4.0 and 6 CC BY 4.0, which allow this non-commercial use with credit. They were only recompressed for the web (same size, JPEG quality 85), not cropped or graded. The nightly job doesn't keep copies: it links to iNaturalist's own.

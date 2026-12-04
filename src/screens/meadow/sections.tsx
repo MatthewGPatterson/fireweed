@@ -4,7 +4,7 @@ import { Suspense, use, useMemo } from 'react';
 import { Link } from 'react-router';
 import { BloomMeter, chartTrend, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
 import type { CoreData } from '../../lib/data.ts';
-import { loadSightings, photoUrl, assetUrl, shownPhotos } from '../../lib/data.ts';
+import { loadSightings, photoUrl, shownPhotos, sightingPhotoSrc } from '../../lib/data.ts';
 import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
 import { addDays, mondayOf, monthDay, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
@@ -148,7 +148,17 @@ export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
   );
 }
 
-const FACT_ICONS: Record<string, IconName> = { mountain: 'mountain', footprints: 'footprints', car: 'car', 'trending-up': 'trending-up' };
+const FACT_ICONS: Record<string, IconName> = {
+  mountain: 'mountain',
+  footprints: 'footprints',
+  car: 'car',
+  'trending-up': 'trending-up',
+  'cable-car': 'cable-car',
+  bus: 'bus',
+  route: 'route',
+  clock: 'clock',
+  'map-pin': 'map-pin',
+};
 
 /** The meadow's facts card (elevation, trails, access), with no heading: the designs' facts where a meadow has them, else the drive and the trailhead. */
 export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string }) {
@@ -217,7 +227,11 @@ export function Flowering({ v, data, carousel }: { v: MeadowView; data: CoreData
 }
 
 function FlowerTile({ f, s }: { f: MeadowFlower; s: Species }) {
-  const meta = f.usually ? `${f.lastYear ?? 0} in ${'2025'}` : `${count(f.sightingsThisWeek)} ${f.sightingsThisWeek === 1 ? 'sighting' : 'sightings'}`;
+  const meta = f.usually
+    ? `${f.lastYear ?? 0} in ${'2025'}`
+    : f.sightingsThisWeek
+      ? `${count(f.sightingsThisWeek)} ${f.sightingsThisWeek === 1 ? 'sighting' : 'sightings'}`
+      : `Last seen ${shortDate(f.lastSeen)}`;
   return (
     <li className="flower-tile">
       <img src={photoUrl(s.photo.file)} alt={s.photo.alt} />
@@ -301,7 +315,7 @@ function RecentPhotosInner({ id, name }: { id: string; name: string }) {
       </div>
       <ul className="photo-strip">
         {photos.map((r, i) => {
-          const url = /^https?:/.test(r.photo!.url) ? r.photo!.url : assetUrl(r.photo!.url);
+          const url = sightingPhotoSrc(r.photo!.url)!;
           return (
             <li key={i}>
               <Link to={`/meadows/${id}/photos/${i + 1}`} aria-label={`Photo ${i + 1} of ${photos.length} at ${name}, by ${r.photo!.credit}`}>

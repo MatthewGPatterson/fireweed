@@ -128,11 +128,20 @@ export function loadCore(): Promise<CoreData> {
 const REMOTE_PHOTOS = import.meta.env.VITE_TARGET !== 'artifact';
 
 /**
+ * Where a sighting's photo loads from: iNaturalist's address, or the copy kept with the app. Null in the preview for a
+ * photo hosted elsewhere, so it shows as an empty thumbnail rather than a broken image.
+ */
+export function sightingPhotoSrc(url: string): string | null {
+  if (!/^https?:/.test(url)) return assetUrl(url);
+  return REMOTE_PHOTOS ? url : null;
+}
+
+/**
  * The photos Recent photos and the photo viewer show, newest first: Creative Commons ones only, never all rights
- * reserved, and in the preview only those kept with the app.
+ * reserved, and only ones that can load here.
  */
 export function shownPhotos(records: SightingRecord[]): SightingRecord[] {
-  return records.filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence) && (REMOTE_PHOTOS || !/^https?:/.test(r.photo.url))).slice(0, 12);
+  return records.filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence) && sightingPhotoSrc(r.photo.url) != null).slice(0, 12);
 }
 
 /** This week's records at one meadow, or null before the nightly job has written them. */

@@ -29,7 +29,8 @@ npm run dev
 The app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` sets `VITE_DEMO_DATE=2026-07-18`, and a banner says so.
 
 - **Real:** meadows, home areas, drive times, usual timing, people and sightings per week, species and trails (from the export kit), and every stage, which `scripts/build-status.ts` works out with the bloom rules.
-- **Samples from the designs:** `meadow-flowers.json`, `conditions.json` and `sightings/*.json`. They show what the nightly job writes, and their `about` field says so.
+- **Real for the 19 meadows the designs don't show:** what's flowering, that week's sightings and their photos, from iNaturalist as the nightly job would have seen that Saturday (`scripts/backfill/sample-day.ts`, run as Backfill › sample-day; Recent photos' three per meadow are kept in `public/photos/sightings/` so the Claude preview can show them). Their facts (elevation, trails, access, tips) come from BC Parks, Parks Canada, the resorts and hiking guides.
+- **Samples from the designs:** `conditions.json` (notices and weather), and for the nine meadows the designs show, their flowers and `sightings/*.json`. They show what the nightly job writes, and their `about` field says so.
 
 ## Nightly data
 

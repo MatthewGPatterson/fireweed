@@ -1,0 +1,42 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "arrowsmith",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "scouler's harebell",
+      "observer": "@meganbuers",
+      "observedAt": "2026-07-18T16:36:26-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/383786457"
+    },
+    {
+      "species": "hood's sedge",
+      "observer": "@jeremargay",
+      "observedAt": "2026-07-18T15:42:22-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382816872"
+    },
+    {
+      "species": "Pacific stonecrop",
+      "observer": "@fr_georgi",
+      "observedAt": "2026-07-18T12:36:13-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382756058"
+    },
+    {
+      "species": "spreading phlox",
+      "observer": "@fr_georgi",
+      "observedAt": "2026-07-18T12:14:52-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382692480"
+    },
+    {
+      "species": "Pacific stonecrop",
+      "observer": "@fr_georgi",
+      "observedAt": "2026-07-18T11:07:56-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382665357"
+    }
+  ]
+}

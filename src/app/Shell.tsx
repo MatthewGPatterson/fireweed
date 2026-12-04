@@ -51,7 +51,7 @@ function ToastHost() {
 }
 
 function DemoBanner() {
-  const text = `Preview data for ${longDate(DEMO_DATE!)}, ${DEMO_DATE!.slice(0, 4)}. Stages, drive times and people counts are real; flowers, photos, notices and weather are samples from the designs.`;
+  const text = `Preview data for ${longDate(DEMO_DATE!)}, ${DEMO_DATE!.slice(0, 4)}. Notices, weather, and the flowers and photos at the nine meadows the designs show are samples from the designs; the rest is real.`;
   return (
     <p className="demo-banner caption" title={text}>
       {text}

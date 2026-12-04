@@ -1,297 +1,968 @@
 {
- "about": "Facts the meadow pages show under Getting there, the tips under them, and Plan a visit's last stretch, from the designs. Check each with its park before launch.",
- "meadows": {
-  "mits": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "1,938 m",
-     "icon": "mountain"
+  "about": "Facts the meadow pages show under Getting there, the tips under them, and Plan a visit’s last stretch: from the designs for nine meadows, and for the other 19 from BC Parks, Parks Canada, the resorts and hiking guides, December 2026. Check each with its park before launch.",
+  "meadows": {
+    "mits": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "1,938 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Summit trails",
+          "value": "1 to 12 km return",
+          "icon": "footprints",
+          "to": "trails"
+        },
+        {
+          "label": "Access",
+          "value": "Meadows in the Sky Parkway",
+          "icon": "car"
+        }
+      ],
+      "tips": [],
+      "weatherWhere": "up top",
+      "lastStretch": {
+        "label": "Parkway to the summit",
+        "value": "26 km"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
     },
-    {
-     "label": "Summit trails",
-     "value": "1 to 12 km return",
-     "icon": "footprints",
-     "to": "trails"
+    "trophy": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,900 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Meadow trails",
+          "value": "2 to 10 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "11 km gravel road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Snow is possible any month",
+          "text": "Pack a warm layer, even in July."
+        }
+      ],
+      "planTip": "Snow is possible any month up here",
+      "lastStretch": {
+        "label": "Gravel road to the trailhead",
+        "value": "11 km"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
     },
-    {
-     "label": "Access",
-     "value": "Meadows in the Sky Parkway",
-     "icon": "car"
+    "cheam": {
+      "rows": [
+        {
+          "label": "Summit",
+          "value": "2,112 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Elevation gain",
+          "value": "About 670 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Summit trail",
+          "value": "About 9 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "High-clearance 4×4 only",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Rough road to the trailhead",
+          "text": "Deep cross ditches on the forest road. Bring a high-clearance 4×4."
+        }
+      ],
+      "weatherWhere": "on the summit",
+      "planTip": "Start early: 670 m of climbing",
+      "lastStretch": {
+        "label": "Last stretch",
+        "value": "High-clearance 4×4 only"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "bigwhite": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 2,000 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trails",
+          "value": "2 to 10 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Paved road to the village",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Snow lingers up high",
+          "text": "Upper trails can hold snow patches into July."
+        }
+      ],
+      "weatherWhere": "up top",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Big White village"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "cathedral": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 2,000 to 2,600 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Best for flowers",
+          "value": "Rim Trail",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Lodge shuttle or 16 km hike",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Plan the last stretch",
+          "text": "The road to the lakes is private. Book the lodge shuttle or hike in."
+        }
+      ],
+      "weatherWhere": "at the lakes",
+      "planTip": "Book the lodge shuttle ahead",
+      "lastStretch": {
+        "label": "To the lakes",
+        "value": "Shuttle or 16 km hike"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "heather": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 2,000 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Day hike",
+          "value": "First Brother, 20 km",
+          "icon": "footprints",
+          "to": "trails"
+        },
+        {
+          "label": "Overnight",
+          "value": "Full route, 44 km",
+          "icon": "footprints",
+          "to": "trails"
+        },
+        {
+          "label": "Access",
+          "value": "Blackwall Road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Bear country",
+          "text": "Carry bear spray and make noise on the trail."
+        }
+      ],
+      "weatherWhere": "on the ridge",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Blackwall Peak"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "sunpeaks": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "1,850 to 2,152 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Best for flowers",
+          "value": "Juniper Ridge Loop",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Sunburst Express chairlift",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Lift ticket needed",
+          "text": "The flower trails start at mid-mountain, at the top of the chairlift."
+        }
+      ],
+      "weatherWhere": "on Tod Mountain",
+      "planTip": "Lift ticket needed for the trails",
+      "lastStretch": {
+        "label": "Chairlift",
+        "value": "Sunburst Express"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "taylor": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,500 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "7.5 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Rubble Creek trailhead",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Day-use pass",
+          "text": "Garibaldi can need a free day-use pass on busy days. Check BC Parks first."
+        }
+      ],
+      "weatherWhere": "in the meadows",
+      "planTip": "Busy on weekends. Start early.",
+      "lastStretch": {
+        "label": "Trail to the meadows",
+        "value": "7.5 km one way"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "paradise": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,400 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trails",
+          "value": "2 to 15 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Paved road, Mount Washington",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Stay on the boardwalks",
+          "text": "The meadows are wet and fragile. Boardwalks keep them that way."
+        }
+      ],
+      "weatherWhere": "in the meadows",
+      "planTip": "Book the ferry ahead on weekends",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Mount Washington"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "whistler": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "1,850 to 2,182 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Easy loop",
+          "value": "Harmony Lake Loop, 1.9 km",
+          "icon": "footprints"
+        },
+        {
+          "label": "Full day",
+          "value": "High Note Trail, 9.4 km",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Whistler Village Gondola",
+          "icon": "cable-car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Lift ticket needed",
+          "text": "The alpine trails start at the top of the gondola. No dogs on the mountain, except registered aid dogs."
+        }
+      ],
+      "weatherWhere": "up top",
+      "planTip": "Lift ticket needed for the trails",
+      "lastStretch": {
+        "label": "Gondola",
+        "value": "Whistler Village Gondola"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "blackcomb": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "From 1,860 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Easy loop",
+          "value": "Alpine Loop, 1.4 km",
+          "icon": "footprints"
+        },
+        {
+          "label": "Best for flowers",
+          "value": "Overlord Trail to Lakeside Loop",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Blackcomb Gondola",
+          "icon": "cable-car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Lift ticket needed",
+          "text": "The trails start at the Rendezvous Lodge, at the top of the Blackcomb Gondola. No dogs on the mountain, except registered aid dogs."
+        }
+      ],
+      "weatherWhere": "up top",
+      "planTip": "Lift ticket needed for the trails",
+      "lastStretch": {
+        "label": "Gondola",
+        "value": "Blackcomb Gondola"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "frosty": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 2,000 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "To the larch plateau",
+          "value": "18 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "To the summit",
+          "value": "22 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Lightning Lake day-use area",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "A long climb",
+          "text": "About 800 m of climbing to the meadows on the plateau. Start early."
+        }
+      ],
+      "weatherWhere": "on the plateau",
+      "planTip": "Start early: 800 m of climbing",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Lightning Lake"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "brandywine": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,460 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "About 7 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 540 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Rough gravel road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Rough road",
+          "text": "Park at the lower lot unless you have a high-clearance 4×4. The road to the upper lot is 4×4 only."
+        }
+      ],
+      "weatherWhere": "in the meadows",
+      "planTip": "Upper lot is 4×4 only",
+      "lastStretch": {
+        "label": "Last stretch",
+        "value": "Rough gravel road"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "elk": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,400 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "8 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 800 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Elk Mountain trail parking",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Bring water",
+          "text": "There is little or no water on the trail, and bears are common here."
+        }
+      ],
+      "weatherWhere": "at the lookout",
+      "planTip": "Bring plenty of water",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Elk Mountain trail parking"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "silverstar": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "1,609 to 1,915 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Meadow trails",
+          "value": "About 10 km of trails",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Silver Star Road from Vernon",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Hiking ticket",
+          "text": "Hikers need a ticket to be on the mountain. It has been free, but it doesn’t include the lifts."
+        }
+      ],
+      "weatherWhere": "up top",
+      "planTip": "Pick up a hiking ticket first",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Silver Star village"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "arrowsmith": {
+      "rows": [
+        {
+          "label": "Summit",
+          "value": "1,819 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Judges Route",
+          "value": "About 7 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 1,000 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Logging roads",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Steep, rough route",
+          "text": "The upper half is steep with some easy scrambling. Logging can close the roads on weekdays, so check before you go."
+        }
+      ],
+      "weatherWhere": "on the summit",
+      "planTip": "Steep: 1,000 m of climbing",
+      "lastStretch": {
+        "label": "Last stretch",
+        "value": "Logging road"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "ohara": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "2,020 m at the lake",
+          "icon": "mountain"
+        },
+        {
+          "label": "Shoreline trail",
+          "value": "2.8 km loop",
+          "icon": "footprints"
+        },
+        {
+          "label": "Bus to the lake",
+          "value": "Reservation needed",
+          "icon": "bus"
+        },
+        {
+          "label": "Or walk",
+          "value": "11 km road",
+          "icon": "route"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Book the bus ahead",
+          "text": "The 11 km road is closed to cars. Day-use seats on the Parks Canada bus are booked months ahead, or you can walk the road."
+        }
+      ],
+      "weatherWhere": "at the lake",
+      "planTip": "Book the bus months ahead",
+      "lastStretch": {
+        "label": "To the lake",
+        "value": "Bus or 11 km walk"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "berg": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,640 m at the lake",
+          "icon": "mountain"
+        },
+        {
+          "label": "To Berg Lake",
+          "value": "About 21 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Day hike",
+          "value": "Kinney Lake, 7 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "Kinney Lake Road, off Highway 16",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Camping by reservation",
+          "text": "Campsites along the trail must be booked ahead for summer. Most people take 3 to 5 days."
+        }
+      ],
+      "weatherWhere": "at the lake",
+      "planTip": "Book campsites ahead",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Berg Lake trailhead"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "zoa": {
+      "rows": [
+        {
+          "label": "Summit",
+          "value": "1,869 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "About 9 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 690 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Falls Lake Road, Coquihalla exit 221",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Lock up",
+          "text": "Cars have been broken into at the Falls Lake parking area. Leave nothing valuable inside."
+        }
+      ],
+      "weatherWhere": "on the ridge",
+      "lastStretch": {
+        "label": "Highway exit",
+        "value": "Coquihalla exit 221"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "kokanee": {
+      "rows": [
+        {
+          "label": "Trailhead",
+          "value": "1,536 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "To Kokanee Lake",
+          "value": "4.5 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 445 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "16 km gravel road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "No dogs",
+          "text": "Dogs are not allowed anywhere in Kokanee Glacier Park."
+        }
+      ],
+      "weatherWhere": "at the lake",
+      "planTip": "No dogs in the park",
+      "lastStretch": {
+        "label": "Gravel road to Gibson Lake",
+        "value": "16 km"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "assiniboine": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 2,180 m at Lake Magog",
+          "icon": "mountain"
+        },
+        {
+          "label": "Hike in",
+          "value": "About 27 km from Mount Shark",
+          "icon": "footprints"
+        },
+        {
+          "label": "Or fly in",
+          "value": "Helicopter from Canmore or Mount Shark",
+          "icon": "route"
+        }
+      ],
+      "tips": [
+        {
+          "title": "No road in",
+          "text": "The park has no road. Hike in from Alberta, about 27 km from the Mount Shark trailhead, or book a helicopter."
+        }
+      ],
+      "weatherWhere": "at Lake Magog",
+      "planTip": "Plan two days or more",
+      "lastStretch": {
+        "label": "To Lake Magog",
+        "value": "Hike 27 km or fly"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "hudson": {
+      "rows": [
+        {
+          "label": "Crater Lake Trail",
+          "value": "About 6 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 300 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "To the summit",
+          "value": "About 11 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Access",
+          "value": "15 km gravel road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Slow road up",
+          "text": "The gravel road to the ski area suits most cars, but it’s slow, with sharp turns and washboard."
+        }
+      ],
+      "weatherWhere": "at Crater Lake",
+      "lastStretch": {
+        "label": "Gravel road to the ski area",
+        "value": "15 km"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "elfin": {
+      "rows": [
+        {
+          "label": "Elevation",
+          "value": "About 1,600 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "11 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 600 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Diamond Head trailhead",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Day-use pass",
+          "text": "Diamond Head can need a free day-use pass on summer weekends. Check BC Parks first."
+        }
+      ],
+      "weatherWhere": "at the lakes",
+      "planTip": "Long day: 22 km return",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Diamond Head"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "floe": {
+      "rows": [
+        {
+          "label": "Trail",
+          "value": "10.5 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "1,110 m up, 415 m down",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Highway 93 parking lot",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "A long day",
+          "text": "Allow about 7 hours there and back."
+        }
+      ],
+      "weatherWhere": "at the lake",
+      "planTip": "Allow about 7 hours",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Highway 93"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "oldglory": {
+      "rows": [
+        {
+          "label": "Summit",
+          "value": "2,376 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "On top",
+          "value": "An old fire lookout",
+          "icon": "map-pin"
+        },
+        {
+          "label": "Access",
+          "value": "Highway 3B",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "A big day",
+          "text": "The usual routes climb about 1,100 m, much of it along alpine meadows and ridges."
+        }
+      ],
+      "weatherWhere": "on the summit",
+      "planTip": "Start early: about 1,100 m of climbing",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Highway 3B"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "rogers": {
+      "rows": [
+        {
+          "label": "Balu Pass Trail",
+          "value": "13 km return",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 780 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Rogers Pass Discovery Centre",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Grizzly country",
+          "text": "Parks Canada often requires a tight group of four or more on this trail in summer. Check the trail report first."
+        }
+      ],
+      "weatherWhere": "at the pass",
+      "planTip": "Check for a group-of-four rule",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Rogers Pass Discovery Centre"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "gimli": {
+      "rows": [
+        {
+          "label": "Trailhead",
+          "value": "About 1,700 m",
+          "icon": "mountain"
+        },
+        {
+          "label": "Trail",
+          "value": "4 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Climb",
+          "value": "About 600 m",
+          "icon": "trending-up"
+        },
+        {
+          "label": "Access",
+          "value": "Logging roads, high clearance",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Rough road in",
+          "text": "About 28 km of logging roads from Slocan. A high-clearance vehicle is recommended. No dogs or fires."
+        }
+      ],
+      "weatherWhere": "on the ridge",
+      "planTip": "High-clearance vehicle recommended",
+      "lastStretch": {
+        "label": "Logging roads from Slocan",
+        "value": "About 28 km"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
+    },
+    "babine": {
+      "rows": [
+        {
+          "label": "Silver King Basin Trail",
+          "value": "9.2 km one way",
+          "icon": "footprints"
+        },
+        {
+          "label": "Time",
+          "value": "2 to 3 hours each way",
+          "icon": "clock"
+        },
+        {
+          "label": "Access",
+          "value": "Driftwood Road",
+          "icon": "car"
+        }
+      ],
+      "tips": [
+        {
+          "title": "Cabin in the basin",
+          "text": "The Joe L’Orsa Cabin sleeps 15 to 20, first come, first served."
+        }
+      ],
+      "weatherWhere": "in the basin",
+      "planTip": "Long day: about 18 km return",
+      "lastStretch": {
+        "label": "Trailhead",
+        "value": "Silver King, Driftwood Road"
+      },
+      "reminder": "Stay on the trail to keep the meadow blooming."
     }
-   ],
-   "tips": [],
-   "weatherWhere": "up top",
-   "lastStretch": {
-    "label": "Parkway to the summit",
-    "value": "26 km"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "trophy": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 1,900 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Meadow trails",
-     "value": "2 to 10 km return",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "11 km gravel road",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Snow is possible any month",
-     "text": "Pack a warm layer, even in July."
-    }
-   ],
-   "planTip": "Snow is possible any month up here",
-   "lastStretch": {
-    "label": "Gravel road to the trailhead",
-    "value": "11 km"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "cheam": {
-   "rows": [
-    {
-     "label": "Summit",
-     "value": "2,112 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Elevation gain",
-     "value": "About 670 m",
-     "icon": "trending-up"
-    },
-    {
-     "label": "Summit trail",
-     "value": "About 9 km return",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "High-clearance 4×4 only",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Rough road to the trailhead",
-     "text": "Deep cross ditches on the forest road. Bring a high-clearance 4×4."
-    }
-   ],
-   "weatherWhere": "on the summit",
-   "planTip": "Start early: 670 m of climbing",
-   "lastStretch": {
-    "label": "Last stretch",
-    "value": "High-clearance 4×4 only"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "bigwhite": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 2,000 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Trails",
-     "value": "2 to 10 km return",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "Paved road to the village",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Snow lingers up high",
-     "text": "Upper trails can hold snow patches into July."
-    }
-   ],
-   "weatherWhere": "up top",
-   "lastStretch": {
-    "label": "Trailhead",
-    "value": "Big White village"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "cathedral": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 2,000 to 2,600 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Best for flowers",
-     "value": "Rim Trail",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "Lodge shuttle or 16 km hike",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Plan the last stretch",
-     "text": "The road to the lakes is private. Book the lodge shuttle or hike in."
-    }
-   ],
-   "weatherWhere": "at the lakes",
-   "planTip": "Book the lodge shuttle ahead",
-   "lastStretch": {
-    "label": "To the lakes",
-    "value": "Shuttle or 16 km hike"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "heather": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 2,000 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Day hike",
-     "value": "First Brother, 20 km",
-     "icon": "footprints",
-     "to": "trails"
-    },
-    {
-     "label": "Overnight",
-     "value": "Full route, 44 km",
-     "icon": "footprints",
-     "to": "trails"
-    },
-    {
-     "label": "Access",
-     "value": "Blackwall Road",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Bear country",
-     "text": "Carry bear spray and make noise on the trail."
-    }
-   ],
-   "weatherWhere": "on the ridge",
-   "lastStretch": {
-    "label": "Trailhead",
-    "value": "Blackwall Peak"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "sunpeaks": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "1,850 to 2,152 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Best for flowers",
-     "value": "Juniper Ridge Loop",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "Sunburst Express chairlift",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Lift ticket needed",
-     "text": "The flower trails start at mid-mountain, at the top of the chairlift."
-    }
-   ],
-   "weatherWhere": "on Tod Mountain",
-   "planTip": "Lift ticket needed for the trails",
-   "lastStretch": {
-    "label": "Chairlift",
-    "value": "Sunburst Express"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "taylor": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 1,500 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Trail",
-     "value": "7.5 km one way",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "Rubble Creek trailhead",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Day-use pass",
-     "text": "Garibaldi can need a free day-use pass on busy days. Check BC Parks first."
-    }
-   ],
-   "weatherWhere": "in the meadows",
-   "planTip": "Busy on weekends. Start early.",
-   "lastStretch": {
-    "label": "Trail to the meadows",
-    "value": "7.5 km one way"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
-  },
-  "paradise": {
-   "rows": [
-    {
-     "label": "Elevation",
-     "value": "About 1,400 m",
-     "icon": "mountain"
-    },
-    {
-     "label": "Trails",
-     "value": "2 to 15 km return",
-     "icon": "footprints"
-    },
-    {
-     "label": "Access",
-     "value": "Paved road, Mount Washington",
-     "icon": "car"
-    }
-   ],
-   "tips": [
-    {
-     "title": "Stay on the boardwalks",
-     "text": "The meadows are wet and fragile. Boardwalks keep them that way."
-    }
-   ],
-   "weatherWhere": "in the meadows",
-   "planTip": "Book the ferry ahead on weekends",
-   "lastStretch": {
-    "label": "Trailhead",
-    "value": "Mount Washington"
-   },
-   "reminder": "Stay on the trail to keep the meadow blooming."
   }
- }
 }

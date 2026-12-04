@@ -122,7 +122,7 @@ if (mode === '--fetch') {
   for (const [id, f] of Object.entries(got.meadows)) {
     const stage = status[id] ? badgeStage(status[id]!.stage) : 'not-yet';
     const tracked = f.tracked.map((o) => ({ ...o, id: 0, user: '', observedAt: null, grade: '', url: '', commonName: null, photo: null }));
-    flowersFile.meadows[id] = { speciesThisSeason: f.speciesThisSeason, sightingsThisWeek: f.sightingsThisWeek, species: meadowFlowers(tracked, weekStart, stage, speciesByLatin) };
+    flowersFile.meadows[id] = { speciesThisSeason: f.speciesThisSeason, sightingsThisWeek: f.sightingsThisWeek, species: meadowFlowers(tracked, weekStart, stage, speciesByLatin, f.sightingsThisWeek > 0) };
   }
   flowersFile.about = 'Fireweed’s flowers at each meadow on the preview day (Saturday, July 18, 2026): samples from the designs for the nine meadows they show, and iNaturalist sightings for the rest (scripts/backfill/sample-day.ts). The nightly job replaces the file.';
   writeJson(join(dataDir, 'meadow-flowers.json'), flowersFile);

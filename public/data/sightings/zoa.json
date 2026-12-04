@@ -1,0 +1,47 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "zoa",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "horned butterwort",
+      "observer": "@daniahrens",
+      "observedAt": "2026-07-18T17:52:25-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/385878665"
+    },
+    {
+      "species": "western columbine",
+      "observer": "@daniahrens",
+      "observedAt": "2026-07-18T17:48:26-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/385878706"
+    },
+    {
+      "species": "Shinyleaf Meadowsweet",
+      "observer": "@anisse_mc",
+      "observedAt": "2026-07-16T13:30:15-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382179538",
+      "photo": {
+        "url": "photos/sightings/zoa-382179538.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Anisse McAusland",
+        "alt": "Shinyleaf Meadowsweet, photographed by Anisse McAusland"
+      }
+    },
+    {
+      "species": "Salmonberry",
+      "observer": "@twiggyelk",
+      "observedAt": "2026-07-16T10:14:44-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384893875",
+      "photo": {
+        "url": "photos/sightings/zoa-384893875.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Isa Scott",
+        "alt": "Salmonberry, photographed by Isa Scott"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "ohara",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "horned butterwort",
+      "observer": "@currenfrasch",
+      "observedAt": "2026-07-18T15:04:53-06:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383670728",
+      "photo": {
+        "url": "photos/sightings/ohara-383670728.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Curren Frasch",
+        "alt": "horned butterwort, photographed by Curren Frasch"
+      }
+    },
+    {
+      "species": "Arctic Butterbur",
+      "observer": "@hakuna_mayata",
+      "observedAt": "2026-07-15T14:30:56-06:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381827021"
+    },
+    {
+      "species": "Eggleaf Beardtongue",
+      "observer": "@hakuna_mayata",
+      "observedAt": "2026-07-15T14:19:50-06:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381826993"
+    },
+    {
+      "species": "alpine groundsel",
+      "observer": "@hakuna_mayata",
+      "observedAt": "2026-07-15T14:08:49-06:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381827554"
+    },
+    {
+      "species": "Eggleaf Beardtongue",
+      "observer": "@marianne026",
+      "observedAt": "2026-07-15T12:46:57-06:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382142919"
+    },
+    {
+      "species": "roundleaf alumroot",
+      "observer": "@marianne026",
+      "observedAt": "2026-07-15T12:46:29-06:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382142843"
+    }
+  ]
+}

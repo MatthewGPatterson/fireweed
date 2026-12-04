@@ -105,7 +105,7 @@ for (const m of meadows) {
   flowers.meadows[m.id] = {
     speciesThisSeason: seasonSpecies,
     sightingsThisWeek: thisWeek.sightings,
-    species: meadowFlowers(tracked, weekStart, badgeStage(s.stage), speciesByLatin),
+    species: meadowFlowers(tracked, weekStart, badgeStage(s.stage), speciesByLatin, thisWeek.sightings > 0),
   };
   const records = sightingRecords(
     recent.filter((o) => o.observedOn >= weekStart),

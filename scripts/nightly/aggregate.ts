@@ -82,9 +82,11 @@ export function sightingRecords(obs: Obs[], speciesByLatin: Map<string, Species>
 
 /**
  * Fireweed's flowers seen at a meadow this season. Seen this week: the meadow's stage (a flower seen before the
- * usual start counts as Starting). Seen earlier but not this week: Fading, with the last date it was seen.
+ * usual start counts as Starting). Seen earlier but not this week: Fading, with the last date it was seen. When no
+ * one posted at the meadow this week, not being seen says nothing, so a flower seen in the two weeks before keeps
+ * the meadow's stage; only older ones fade.
  */
-export function meadowFlowers(trackedObs: Obs[], weekStart: string, meadowStage: BadgeStage, speciesByLatin: Map<string, Species>): MeadowFlower[] {
+export function meadowFlowers(trackedObs: Obs[], weekStart: string, meadowStage: BadgeStage, speciesByLatin: Map<string, Species>, postedThisWeek = true): MeadowFlower[] {
   const byId = new Map<string, { week: number; last: string }>();
   for (const o of trackedObs) {
     const s = o.taxonName ? speciesByLatin.get(binomial(o.taxonName)) : undefined;
@@ -95,8 +97,10 @@ export function meadowFlowers(trackedObs: Obs[], weekStart: string, meadowStage:
     byId.set(s.id, e);
   }
   const live: BadgeStage = meadowStage === 'not-yet' ? 'starting' : meadowStage;
+  const recently = addDays(weekStart, -14);
+  const stillOut = (e: { week: number; last: string }) => e.week > 0 || (!postedThisWeek && e.last >= recently);
   return [...byId.entries()]
-    .map(([id, e]) => ({ id, stage: e.week > 0 ? live : ('fading' as BadgeStage), sightingsThisWeek: e.week, lastSeen: e.last }))
+    .map(([id, e]) => ({ id, stage: stillOut(e) ? live : ('fading' as BadgeStage), sightingsThisWeek: e.week, lastSeen: e.last }))
     .sort((a, b) => b.sightingsThisWeek - a.sightingsThisWeek || b.lastSeen.localeCompare(a.lastSeen));
 }
 

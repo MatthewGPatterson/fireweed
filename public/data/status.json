@@ -31,13 +31,16 @@
     },
     "whistler": {
       "stage": "peak",
-      "source": "usual",
+      "source": "live",
       "since": "2026-07-13",
       "likelyUntil": "2026-08-16",
       "window": [
         "2026-08-09",
         "2026-08-16"
-      ]
+      ],
+      "people": 8,
+      "peopleLastWeek": 7,
+      "sightings": 47
     },
     "mits": {
       "stage": "peak",
@@ -73,7 +76,10 @@
       "window": [
         "2026-08-02",
         "2026-08-09"
-      ]
+      ],
+      "people": 4,
+      "peopleLastWeek": 5,
+      "sightings": 29
     },
     "frosty": {
       "stage": "peak",
@@ -83,7 +89,10 @@
       "window": [
         "2026-07-12",
         "2026-07-19"
-      ]
+      ],
+      "people": 2,
+      "peopleLastWeek": 2,
+      "sightings": 49
     },
     "trophy": {
       "stage": "peak",
@@ -106,7 +115,10 @@
       "window": [
         "2026-07-19",
         "2026-07-26"
-      ]
+      ],
+      "people": 0,
+      "peopleLastWeek": 1,
+      "sightings": 0
     },
     "elk": {
       "stage": "fading",
@@ -116,7 +128,10 @@
       "window": [
         "2026-08-02",
         "2026-08-09"
-      ]
+      ],
+      "people": 0,
+      "peopleLastWeek": 2,
+      "sightings": 0
     },
     "silverstar": {
       "stage": "peak",
@@ -126,7 +141,10 @@
       "window": [
         "2026-08-02",
         "2026-08-09"
-      ]
+      ],
+      "people": 4,
+      "peopleLastWeek": 4,
+      "sightings": 39
     },
     "arrowsmith": {
       "stage": "peak",
@@ -136,7 +154,10 @@
       "window": [
         "2026-07-19",
         "2026-07-26"
-      ]
+      ],
+      "people": 3,
+      "peopleLastWeek": 0,
+      "sightings": 5
     },
     "sunpeaks": {
       "stage": "peak",
@@ -159,7 +180,10 @@
       "window": [
         "2026-08-02",
         "2026-08-09"
-      ]
+      ],
+      "people": 3,
+      "peopleLastWeek": 1,
+      "sightings": 6
     },
     "berg": {
       "stage": "peak",
@@ -169,7 +193,10 @@
       "window": [
         "2026-07-12",
         "2026-07-19"
-      ]
+      ],
+      "people": 1,
+      "peopleLastWeek": 1,
+      "sightings": 4
     },
     "zoa": {
       "stage": "peak",
@@ -179,7 +206,10 @@
       "window": [
         "2026-07-19",
         "2026-07-26"
-      ]
+      ],
+      "people": 3,
+      "peopleLastWeek": 2,
+      "sightings": 4
     },
     "kokanee": {
       "stage": "starting",
@@ -189,7 +219,10 @@
       "window": [
         "2026-07-12",
         "2026-07-19"
-      ]
+      ],
+      "people": 4,
+      "peopleLastWeek": 5,
+      "sightings": 35
     },
     "assiniboine": {
       "stage": "peak",
@@ -199,7 +232,10 @@
       "window": [
         "2026-07-19",
         "2026-07-26"
-      ]
+      ],
+      "people": 1,
+      "peopleLastWeek": 1,
+      "sightings": 2
     },
     "hudson": {
       "stage": "peak",

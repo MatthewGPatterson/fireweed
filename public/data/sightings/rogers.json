@@ -1,0 +1,20 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "rogers",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "glacier-lily",
+      "observer": "@matthewes",
+      "observedAt": "2026-07-13T12:13:00-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381526059",
+      "photo": {
+        "url": "photos/sightings/rogers-381526059.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Matthew Syvenky",
+        "alt": "Glacier lily, photographed by Matthew Syvenky"
+      }
+    }
+  ]
+}

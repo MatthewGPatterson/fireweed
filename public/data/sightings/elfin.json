@@ -1,0 +1,21 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "elfin",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "Pacific silver fir",
+      "observer": "@sjofna",
+      "observedAt": "2026-07-15T14:22:49-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382787341"
+    },
+    {
+      "species": "Partridgefoot",
+      "observer": "@sjofna",
+      "observedAt": "2026-07-15T11:55:40-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382787123"
+    }
+  ]
+}

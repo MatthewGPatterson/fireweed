@@ -1,0 +1,540 @@
+{
+  "about": "From iNaturalist: the week of 2026-07-13 up to 2026-07-18, the preview's day.",
+  "meadowId": "whistler",
+  "weekOf": "2026-07-13",
+  "records": [
+    {
+      "species": "dwarf-fireweed",
+      "observer": "@vacook",
+      "observedAt": "2026-07-17T12:25:35-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382449425",
+      "photo": {
+        "url": "photos/sightings/whistler-382449425.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vacook",
+        "alt": "Dwarf fireweed, photographed by vacook"
+      }
+    },
+    {
+      "species": "Silky Phacelia",
+      "observer": "@vacook",
+      "observedAt": "2026-07-17T12:10:54-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/382449290",
+      "photo": {
+        "url": "photos/sightings/whistler-382449290.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vacook",
+        "alt": "Silky Phacelia, photographed by vacook"
+      }
+    },
+    {
+      "species": "Paintbrushes",
+      "observer": "@xavier82264",
+      "observedAt": "2026-07-16T15:56:27-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382121674",
+      "photo": {
+        "url": "photos/sightings/whistler-382121674.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Xavier Landry",
+        "alt": "Paintbrushes, photographed by Xavier Landry"
+      }
+    },
+    {
+      "species": "blueberries, cranberries, and allies",
+      "observer": "@xavier82264",
+      "observedAt": "2026-07-16T15:56:07-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/382121567",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/699261905/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Xavier Landry",
+        "alt": "blueberries, cranberries, and allies, photographed by Xavier Landry"
+      }
+    },
+    {
+      "species": "Arrowleaf Senecio",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T13:02:57-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384172350",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213205/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Arrowleaf Senecio, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Subalpine Fleabane",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T13:02:54-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384172344",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213172/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Subalpine Fleabane, photographed by vivistu"
+      }
+    },
+    {
+      "species": "hairy arnica",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T12:50:01-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171880",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703212016/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "hairy arnica, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Davidson's Penstemon",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T12:42:22-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384172327",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703213110/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Davidson's Penstemon, photographed by vivistu"
+      }
+    },
+    {
+      "species": "dwarf-fireweed",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T12:30:10-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384171578",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703211396/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Dwarf fireweed, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Silky Phacelia",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T12:17:57-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384171643",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703211522/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Silky Phacelia, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Rocky Mountain pussytoes",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:43:14-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171494",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703211485/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Rocky Mountain pussytoes, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Whitebark Pine",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:39:27-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171318",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210739/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Whitebark Pine, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Moss Campion",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:38:41-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384171298",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210709/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Moss Campion, photographed by vivistu"
+      }
+    },
+    {
+      "species": "spreading phlox",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:38:36-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171285",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210681/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "spreading phlox, photographed by vivistu"
+      }
+    },
+    {
+      "species": "snow fleabane",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:36:59-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171273",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210656/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "snow fleabane, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Mat Saxifrage",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:36:41-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384171252",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210630/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Mat Saxifrage, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Blueleaf Cinquefoil",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:36:02-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171239",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210602/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Blueleaf Cinquefoil, photographed by vivistu"
+      }
+    },
+    {
+      "species": "Yellow Mountain-heath",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:35:46-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384171228",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210580/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Yellow Mountain-heath, photographed by vivistu"
+      }
+    },
+    {
+      "species": "alpine sorrel",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:35:32-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171211",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210554/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "alpine sorrel, photographed by vivistu"
+      }
+    },
+    {
+      "species": "spreading phlox",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:35:16-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/384171200",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703210528/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "spreading phlox, photographed by vivistu"
+      }
+    },
+    {
+      "species": "pink-mountain-heather",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:14:28-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384170798",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703209815/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Pink mountain heather, photographed by vivistu"
+      }
+    },
+    {
+      "species": "white-mountain-heather",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:13:50-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384170765",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703209696/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "White mountain heather, photographed by vivistu"
+      }
+    },
+    {
+      "species": "fireweed",
+      "observer": "@vivistu",
+      "observedAt": "2026-07-15T11:13:14-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/384170659",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703209498/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "vivistu",
+        "alt": "Fireweed, photographed by vivistu"
+      }
+    },
+    {
+      "species": "fireweed",
+      "observer": "@dflic",
+      "observedAt": "2026-07-14T11:29:43-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381455375"
+    },
+    {
+      "species": "deer fern",
+      "observer": "@dflic",
+      "observedAt": "2026-07-14T10:52:05-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381455747"
+    },
+    {
+      "species": "stream violet",
+      "observer": "@dflic",
+      "observedAt": "2026-07-14T10:51:32-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381455476"
+    },
+    {
+      "species": "Slender Bog Orchid",
+      "observer": "@dflic",
+      "observedAt": "2026-07-14T10:51:18-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381455546"
+    },
+    {
+      "species": "Rhizomnium",
+      "observer": "@dflic",
+      "observedAt": "2026-07-14T10:36:00-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381892925"
+    },
+    {
+      "species": "Pimpernel Willowherb",
+      "observer": "@cour10eygrace",
+      "observedAt": "2026-07-13T16:29:01-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381223228",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697524611/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Courtney G Collins",
+        "alt": "Pimpernel Willowherb, photographed by Courtney G Collins"
+      }
+    },
+    {
+      "species": "Mat Saxifrage",
+      "observer": "@cour10eygrace",
+      "observedAt": "2026-07-13T15:40:47-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381224093",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697526204/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Courtney G Collins",
+        "alt": "Mat Saxifrage, photographed by Courtney G Collins"
+      }
+    },
+    {
+      "species": "mountain paintbrush",
+      "observer": "@edwardplants",
+      "observedAt": "2026-07-13T15:38:43-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/390712831",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715837166/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "edwardplants",
+        "alt": "mountain paintbrush, photographed by edwardplants"
+      }
+    },
+    {
+      "species": "green-false-hellebore",
+      "observer": "@cour10eygrace",
+      "observedAt": "2026-07-13T15:33:04-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381595367",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698250463/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Courtney G Collins",
+        "alt": "Green false hellebore, photographed by Courtney G Collins"
+      }
+    },
+    {
+      "species": "western-anemone",
+      "observer": "@cour10eygrace",
+      "observedAt": "2026-07-13T15:32:32-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381595999",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698251742/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "Courtney G Collins",
+        "alt": "Western anemone, photographed by Courtney G Collins"
+      }
+    },
+    {
+      "species": "Sickletop Lousewort",
+      "observer": "@bean39",
+      "observedAt": "2026-07-13T15:27:41-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/385332370",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/705422675/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "bean39",
+        "alt": "Sickletop Lousewort, photographed by bean39"
+      }
+    },
+    {
+      "species": "Sickletop Lousewort",
+      "observer": "@bean39",
+      "observedAt": "2026-07-13T15:27:28-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/383399028",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701722607/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "bean39",
+        "alt": "Sickletop Lousewort, photographed by bean39"
+      }
+    },
+    {
+      "species": "Western Bunchberry",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T15:13:53-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381525726"
+    },
+    {
+      "species": "western hemlock",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T15:12:28-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381475303"
+    },
+    {
+      "species": "Twinflower",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T15:11:39-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381474033"
+    },
+    {
+      "species": "Western Rattlesnake Plantain",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T15:10:47-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381457111"
+    },
+    {
+      "species": "spreading wood fern",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T15:09:26-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381478166"
+    },
+    {
+      "species": "Pacific coralroot",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T14:47:37-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/381473830"
+    },
+    {
+      "species": "Silky Phacelia",
+      "observer": "@naturewithniall",
+      "observedAt": "2026-07-13T14:12:30-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381391724",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697850391/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "naturewithniall",
+        "alt": "Silky Phacelia, photographed by naturewithniall"
+      }
+    },
+    {
+      "species": "thimbleberry",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T13:21:49-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381525774"
+    },
+    {
+      "species": "pearly-everlasting",
+      "observer": "@dflic",
+      "observedAt": "2026-07-13T13:21:43-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/381457274"
+    },
+    {
+      "species": "pink-mountain-heather",
+      "observer": "@bean39",
+      "observedAt": "2026-07-13T12:41:39-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383399120",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701722771/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "bean39",
+        "alt": "Pink mountain heather, photographed by bean39"
+      }
+    },
+    {
+      "species": "Davidson's Penstemon",
+      "observer": "@bean39",
+      "observedAt": "2026-07-13T11:27:48-07:00",
+      "grade": "research",
+      "url": "https://www.inaturalist.org/observations/385331331",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/705420589/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "bean39",
+        "alt": "Davidson's Penstemon, photographed by bean39"
+      }
+    },
+    {
+      "species": "Davidson's Penstemon",
+      "observer": "@bean39",
+      "observedAt": "2026-07-13T11:27:45-07:00",
+      "grade": "needs_id",
+      "url": "https://www.inaturalist.org/observations/383399170",
+      "photo": {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701722890/medium.jpg",
+        "licence": "CC BY-NC 4.0",
+        "credit": "bean39",
+        "alt": "Davidson's Penstemon, photographed by bean39"
+      }
+    }
+  ]
+}

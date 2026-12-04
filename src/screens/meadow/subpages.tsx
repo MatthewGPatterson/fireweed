@@ -5,7 +5,7 @@ import { Button, Icon, IconButton, Notice, StatusGlyph, UsualTiming, type IconNa
 import { useLayout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { BackButton, PageTitle, useTitle } from '../../components/page.tsx';
-import { loadCore, loadPeakYears, loadSightings, photoUrl, assetUrl, resetData, type CoreData } from '../../lib/data.ts';
+import { loadCore, loadPeakYears, loadSightings, photoUrl, resetData, sightingPhotoSrc, type CoreData } from '../../lib/data.ts';
 import { pastRange, peakLengths, PeakYears, thisYearPeak } from './PeakYears.tsx';
 import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
@@ -336,7 +336,7 @@ function SightingsList({ data, v }: { data: CoreData; v: MeadowView }) {
 function SightingRow({ r, species }: { r: SightingRecord; species: Map<string, Species> }) {
   const g = gradeOf(r);
   const name = r.species ? (species.get(r.species)?.common ?? r.species) : 'Sample photo';
-  const src = r.photo ? (/^https?:/.test(r.photo.url) ? r.photo.url : assetUrl(r.photo.url)) : null;
+  const src = r.photo ? sightingPhotoSrc(r.photo.url) : null;
   return (
     <li>
       <a href={r.url} target="_blank" rel="noreferrer" className="sg-row">
