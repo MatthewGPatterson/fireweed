@@ -21,6 +21,8 @@ import type {
   WeeklyFile,
 } from './types.ts';
 
+import { copyAt, srcSetFor } from './photos.ts';
+
 const cache = new Map<string, Promise<unknown>>();
 
 export function dataUrl(path: string): string {
@@ -29,6 +31,16 @@ export function dataUrl(path: string): string {
 
 export function photoUrl(file: string): string {
   return `${import.meta.env.BASE_URL}photos/${file}`;
+}
+
+/** A photo's copies for srcset, smallest first: its WebP copies in photos/sized/, then the original JPEG. */
+export function photoSrcSet(file: string): string | undefined {
+  return srcSetFor(file, photoUrl);
+}
+
+/** The smallest copy at least `min` pixels wide, for a photo that can't take srcset (a map pin drawn as HTML). */
+export function photoAt(file: string, min: number): string {
+  return copyAt(file, min, photoUrl);
 }
 
 export function assetUrl(path: string): string {
@@ -44,10 +56,15 @@ export class DataError extends Error {
   }
 }
 
+/** Requests index.html started before the app's code arrived, by path under data/. Each is taken once. */
+const early = (globalThis as { fireweedEarly?: Record<string, Promise<Response>> }).fireweedEarly ?? {};
+
 async function fetchJSON<T>(path: string, optional: boolean): Promise<T | null> {
   let res: Response;
   try {
-    res = await fetch(dataUrl(path), { cache: 'no-cache' });
+    const started = early[path];
+    delete early[path];
+    res = await (started ?? fetch(dataUrl(path), { cache: 'no-cache' }));
   } catch {
     throw new DataError(path, typeof navigator !== 'undefined' && !navigator.onLine);
   }
@@ -56,10 +73,20 @@ async function fetchJSON<T>(path: string, optional: boolean): Promise<T | null> 
   return (await res.json()) as T;
 }
 
+/**
+ * Notes a promise's value on it once it arrives, the way React's use() reads it, so a page drawn after its data is in
+ * shows straight away. Otherwise use() waits a moment on a promise it hasn't seen, and React then holds the page back
+ * for up to 300 ms after the loading state it showed meanwhile.
+ */
+function settled<T>(p: Promise<T>): Promise<T> {
+  p.then((value) => Object.assign(p, { status: 'fulfilled', value }), () => {});
+  return p;
+}
+
 function load<T>(path: string, optional = false): Promise<T | null> {
   let p = cache.get(path) as Promise<T | null> | undefined;
   if (!p) {
-    p = fetchJSON<T>(path, optional);
+    p = settled(fetchJSON<T>(path, optional));
     cache.set(path, p);
     // A failed load can be tried again.
     p.catch(() => cache.delete(path));
@@ -92,7 +119,7 @@ let core: Promise<CoreData> | null = null;
 /** Everything Discover and the meadow pages need, about 70 KB in all. */
 export function loadCore(): Promise<CoreData> {
   if (!core) {
-    core = Promise.all([
+    core = settled(Promise.all([
       required<MeadowsFile>('meadows.json'),
       required<StatusFile>('status.json'),
       required<UsualTimingFile>('usual-timing.json'),
@@ -116,7 +143,7 @@ export function loadCore(): Promise<CoreData> {
       facts,
       flowers,
       conditions,
-    }));
+    })));
     core.catch(() => {
       core = null;
     });
@@ -147,6 +174,15 @@ export function shownPhotos(records: SightingRecord[]): SightingRecord[] {
 /** This week's records at one meadow, or null before the nightly job has written them. */
 export function loadSightings(meadowId: string): Promise<SightingsFile | null> {
   return load<SightingsFile>(`sightings/${meadowId}.json`, true);
+}
+
+/**
+ * Reads the data the page at this address opens with: everything loadCore() reads, and on a meadow page that meadow's
+ * sightings. index.html has usually fetched these already, so this mostly waits on reading the JSON.
+ */
+export function warmData(address: string): Promise<unknown> {
+  const meadow = /\/meadows\/([a-z0-9-]+)/.exec(address)?.[1];
+  return Promise.all([loadCore(), meadow ? loadSightings(meadow) : null]);
 }
 
 /** Flowering sightings across BC for the last 12 months (the off-season chart), or null before they're fetched. */

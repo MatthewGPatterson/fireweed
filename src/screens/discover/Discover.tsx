@@ -2,7 +2,8 @@ import { Suspense, use, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Icon } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
-import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
+import { loadCore, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { discoverLists, homeArea, nearLabel, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { longDate, updatedAgo } from '../../lib/dates.ts';
@@ -116,7 +117,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
   return (
     <div className={`disc-portrait is-${layout}`}>
       <header className="disc-hero">
-        <img className="disc-hero-img" src={photoUrl(HERO)} alt="" />
+        <PhotoImg className="disc-hero-img" file={HERO} size="hero" alt="" fetchPriority="high" />
         <div className="disc-hero-scrim" aria-hidden="true" />
         <div className="disc-hero-top">
           <AreaButton label={m.area} tone="glass" />

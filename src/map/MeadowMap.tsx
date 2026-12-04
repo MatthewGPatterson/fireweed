@@ -15,7 +15,7 @@ import { Link } from 'react-router';
 import type { HomeArea } from '../lib/types.ts';
 import type { MeadowView } from '../lib/derive.ts';
 import { badgeStage, STAGE_WORD, BADGE_STAGES } from '../lib/bloom.ts';
-import { photoUrl } from '../lib/data.ts';
+import { photoAt } from '../lib/data.ts';
 import { cx } from '../lib/format.ts';
 import { boldMapLabels, reduceMotion, useSettings } from '../lib/settings.ts';
 import { useTheme, type Theme } from './useTheme.ts';
@@ -87,7 +87,7 @@ function palette(theme: Theme): Palette {
 
 const kind = (k: string): ExpressionSpecification => ['==', ['get', 'kind'], k];
 
-/** The keyless base map's layers, drawn from public/map/bc.geojson. */
+/** The keyless base map's layers, drawn from public/map/bc.json. */
 function naturalEarthLayers(c: Palette, homeName: string | null): { below: LayerSpecification[]; above: LayerSpecification[] } {
   const label = { 'text-halo-color': c.land, 'text-halo-width': 1.4, 'text-halo-blur': 0.4 };
   const place = (id: string, maxRank: number, minRank: number, minzoom: number, size: number): LayerSpecification => ({
@@ -233,7 +233,7 @@ function baseStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
     const at = base.findIndex((l) => l.id === 'water');
     style.layers.push(...base.slice(0, at < 0 ? 1 : at), ...(HILLSHADE ? [hillshade] : []), ...base.slice(at < 0 ? 1 : at));
   } else {
-    style.sources.base = { type: 'geojson', data: local('map/bc.geojson'), attribution: NATURAL_EARTH };
+    style.sources.base = { type: 'geojson', data: local('map/bc.json'), attribution: NATURAL_EARTH };
     const ne = naturalEarthLayers(c, homeName);
     style.layers.push(...(HILLSHADE ? [hillshade] : []), ...ne.below, ...ne.above);
   }
@@ -570,7 +570,8 @@ function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_ST
   el.dataset.key = key;
   const glyph = { 'not-yet': '', starting: '<path d="M7 7 L7 1.75 A5.25 5.25 0 0 1 12.25 7 Z" fill="currentColor"/>', peak: '<circle cx="7" cy="7" r="5.25" fill="currentColor"/>', fading: '<path d="M7 1.75 A5.25 5.25 0 0 0 7 12.25 Z" fill="currentColor"/>' }[stage];
   const dot = `<span class="fw-pin-dot fw-pin-glyph"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/>${glyph}</svg></span>`;
-  const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoUrl(v.meadow.photo.file)}" alt="" />` : dot;
+  // A pin is 40 px: the 240 px copy stays sharp on any screen.
+  const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoAt(v.meadow.photo.file, 120)}" alt="" />` : dot;
   el.innerHTML = `<span class="fw-pin-ring">${img}</span>`;
 }
 

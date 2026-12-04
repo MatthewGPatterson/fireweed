@@ -5,7 +5,8 @@ import { Button, Icon, IconButton, Notice, StatusGlyph, UsualTiming, type IconNa
 import { useLayout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { BackButton, PageTitle, useTitle } from '../../components/page.tsx';
-import { loadCore, loadPeakYears, loadSightings, photoUrl, resetData, sightingPhotoSrc, type CoreData } from '../../lib/data.ts';
+import { loadCore, loadPeakYears, loadSightings, resetData, sightingPhotoSrc, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { pastRange, peakLengths, PeakYears, thisYearPeak } from './PeakYears.tsx';
 import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
@@ -427,7 +428,7 @@ function FlowersAll() {
               return (
                 <li key={f.id}>
                   <Link to={`/flowers/${s.id}`} className="result-row fa-row">
-                    <img className="result-thumb" src={photoUrl(s.photo.file)} alt="" loading="lazy" />
+                    <PhotoImg className="result-thumb" file={s.photo.file} size="thumb" alt="" loading="lazy" />
                     <span className="set-text">
                       <span className="body">{s.common}</span>
                       <span className="caption muted">

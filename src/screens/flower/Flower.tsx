@@ -7,7 +7,8 @@ import { Link, useParams } from 'react-router';
 import { Icon, StatusBadge, StatusGlyph, type IconName } from '../../ds/components.tsx';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { useTitle } from '../../components/page.tsx';
-import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
+import { loadCore, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { findView, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { STAGE_WORD, stageSpan } from '../../lib/bloom.ts';
@@ -65,7 +66,7 @@ function Flower() {
     <DetailPage
       label={species.common}
       backTo="/search?type=flowers"
-      photo={{ src: photoUrl(species.photo.file), alt: species.photo.alt }}
+      photo={{ file: species.photo.file, alt: species.photo.alt }}
       badge={top ? <StatusBadge status={top.f.stage}>{`${STAGE_WORD[top.f.stage]} at ${top.v.meadow.name}`}</StatusBadge> : undefined}
       overline={<i>{species.latin}</i>}
       title={species.common}
@@ -234,7 +235,7 @@ function FloweringNow({ where }: { where: Where[] }) {
       <ul className="flower-tiles">
         {list.slice(0, 6).map(({ v, f }) => (
           <li key={v.meadow.id} className="flower-tile">
-            {v.meadow.photo ? <img src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="thumb-ph flower-tile-ph" aria-hidden="true" />}
+            {v.meadow.photo ? <PhotoImg file={v.meadow.photo.file} size="tile" alt={v.meadow.photo.alt} loading="lazy" /> : <span className="thumb-ph flower-tile-ph" aria-hidden="true" />}
             <span className="flower-tile-scrim" aria-hidden="true" />
             <StatusBadge status={f.stage} className="flower-tile-badge" />
             <span className="flower-tile-body">

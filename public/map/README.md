@@ -1,8 +1,9 @@
 # Map files
 
-- `bc.geojson`: the keyless base map (water, rivers, highways, borders, places and peaks around BC), clipped and
+- `bc.json`: the keyless base map (water, rivers, highways, borders, places and peaks around BC), clipped and
   simplified from [Natural Earth](https://www.naturalearthdata.com) 1:10m, which is in the public domain. Rebuild it
-  with `scripts/basemap/build_basemap.py`.
+  with `scripts/basemap/build_basemap.py`. It is GeoJSON, named `.json` so that hosts compress it (771 KB, 216 KB
+  gzipped).
 - `fonts/`: map label glyphs for Noto Sans Regular, Medium and Italic (Latin ranges), from
   [protomaps/basemaps-assets](https://github.com/protomaps/basemaps-assets). Noto Sans is under the SIL Open Font
   License 1.1.

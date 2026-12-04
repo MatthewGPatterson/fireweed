@@ -3,7 +3,8 @@ import { Suspense, use } from 'react';
 import { Link } from 'react-router';
 import { Button, Icon, Notice, SightingsChart } from '../../ds/components.tsx';
 import type { Layout } from '../../app/layout.ts';
-import { loadBcMonths, photoUrl, refreshData, type CoreData } from '../../lib/data.ts';
+import { loadBcMonths, refreshData, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { savedViews, type MeadowView, allViews, byDrive } from '../../lib/derive.ts';
 import type { Settings } from '../../lib/settings.ts';
 import { usuallyPeaks } from '../../lib/bloom.ts';
@@ -56,7 +57,7 @@ export function OffSeason({ data, settings, area, layout }: { data: CoreData; se
   return (
     <div className={cx('off-season', `is-${layout}`)}>
       <header className="off-hero">
-        <img className="off-hero-img" src={photoUrl('fireweed-light-03-alpenglow-peak.jpg')} alt="" />
+        <PhotoImg className="off-hero-img" file="fireweed-light-03-alpenglow-peak.jpg" size="hero" alt="" fetchPriority="high" />
         <div className="off-hero-scrim" aria-hidden="true" />
         <div className="off-hero-top">
           <AreaButton label={area} tone="glass" />
@@ -114,7 +115,7 @@ export function OffSeason({ data, settings, area, layout }: { data: CoreData; se
             {plan.map((v) => (
               <li key={v.meadow.id} className="meadow-row">
                 <Link to={`/meadows/${v.meadow.id}`} className="meadow-row-link">
-                  {v.meadow.photo ? <img className="meadow-row-thumb" src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="meadow-row-thumb thumb-ph" aria-hidden="true" />}
+                  {v.meadow.photo ? <PhotoImg className="meadow-row-thumb" file={v.meadow.photo.file} size="thumb" alt="" loading="lazy" /> : <span className="meadow-row-thumb thumb-ph" aria-hidden="true" />}
                   <span className="meadow-row-text">
                     <span className="meadow-row-name">{v.meadow.name}</span>
                     <span className="caption muted">{usuallyPeaks(v.timing, nextYear)}</span>

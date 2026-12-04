@@ -103,6 +103,8 @@ The workflow builds with the repository name as the base path and writes a page 
 - **A photo for every meadow**: 18 new header photos from Wikimedia Commons and iNaturalist (of the meadow or its park), graded to match the kit, with Babine Mountains on a stand-in. Credits live on one page, About › Licences › **Photo credits**: each meadow and flower photo with its photographer, licence and original, and which are stand-ins. The pages that show the photos carry no credit line. See `public/photos/CREDITS.md`.
 - **Chart tooltips**: pointing at, tapping or focusing a week on a meadow's chart tints its column and shows that week's people, sightings and last year's count. The weeks are one tab stop (arrow keys, Home, End; Esc closes), each reads its numbers to screen readers, and the chart's summary states the trend and the usual peak in words.
 
+- **Lighter pages**: every photo has WebP copies at the widths the app draws (`scripts/photos/variants.py`), and each image asks for the copy that fits its box and the screen's density; header photos ask first, and on the Pages build each page's header photo is preloaded from its HTML. The fonts are cut to Latin-1 (English and French), with every other character in files that load only when a page needs them (`scripts/fonts/subset.py`). Screens other than Discover, the meadow page and Plan a visit load the first time they're opened. index.html asks for the bloom data while the app's code downloads, and the first page draws once that data is read, so it appears whole. A phone's first Discover page went from 7.9 MB to 3.0 MB and a meadow page from 4.1 MB to 1.9 MB.
+
 - **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.
 
 - **Nightly data job** (see Nightly data above), off until switched on, including BC Parks advisories and campfire bans for meadows in provincial parks, shown on meadow pages and in the peek panel with a link to the park.
@@ -117,7 +119,7 @@ The workflow builds with the repository name as the base path and writes a page 
 | `src/components/` | Pieces several screens share: meadow cards and rows, dialogs, the toast, page titles |
 | `src/screens/` | One folder per screen: Discover, Meadow, Plan a visit, the lists and Saved |
 | `src/map/` | The MapLibre map, loaded only where a map shows |
-| `scripts/` | The nightly data job (`nightly/`), the backfills (`backfill/`), the photo search and fetch (`photos/`), the status step for the sample day, and the Pages route writer |
+| `scripts/` | The nightly data job (`nightly/`), the backfills (`backfill/`), the photo search and fetch and the WebP copies (`photos/`), the font subsetter (`fonts/`, with the full fonts in `fonts/source/`), the status step for the sample day, and the Pages route writer |
 | `public/data/` | The data the app reads; see the export kit's data README |
 
 ## Licences

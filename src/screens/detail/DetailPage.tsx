@@ -8,11 +8,13 @@ import { IconButton } from '../../ds/components.tsx';
 import { useLayout } from '../../app/layout.ts';
 import { useBack } from '../../components/page.tsx';
 import { cx } from '../../lib/format.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import '../meadow/meadow.css';
 import './detail.css';
 
 export interface DetailPhoto {
-  src: string | null;
+  /** A file in public/photos, or null for the placeholder. */
+  file: string | null;
   alt: string;
 }
 
@@ -56,7 +58,7 @@ export function DetailPage({
   return (
     <article className={cx('m-page detail-page', `is-${layout}`, phoneActions != null && 'has-actionbar', className)} aria-label={label}>
       <header className="m-photo">
-        {photo.src ? <img className="m-photo-img" src={photo.src} alt={photo.alt} /> : <span className="m-photo-img thumb-ph" aria-hidden="true" />}
+        {photo.file ? <PhotoImg className="m-photo-img" file={photo.file} size="hero" alt={photo.alt} fetchPriority="high" /> : <span className="m-photo-img thumb-ph" aria-hidden="true" />}
         <span className="m-photo-scrim" aria-hidden="true" />
         <div className="m-photo-top">
           <IconButton icon="chevron-left" label="Back" onClick={back} />

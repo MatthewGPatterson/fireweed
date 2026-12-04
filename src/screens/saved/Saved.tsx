@@ -9,7 +9,8 @@ import { useLayout, type Layout } from '../../app/layout.ts';
 import { Dialog } from '../../components/Dialog.tsx';
 import { driveText, MeadowCard, MeadowRow, SectionHead, untilLine } from '../../components/meadows.tsx';
 import { ButtonLink, PageTitle, Toast, useTitle } from '../../components/page.tsx';
-import { loadCore, photoUrl } from '../../lib/data.ts';
+import { loadCore } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { peakNotSaved, planViews, savedViews, type MeadowView, type PlanView } from '../../lib/derive.ts';
 import { toggleSaved, useSettings } from '../../lib/settings.ts';
 import { badgeStage } from '../../lib/bloom.ts';
@@ -317,7 +318,7 @@ function PastTrip({ p }: { p: PlanView }) {
   return (
     <li>
       <Link to={`/meadows/${m.id}`} className="past-trip">
-        {m.photo ? <img className="past-trip-thumb" src={photoUrl(m.photo.file)} alt="" /> : <span className="past-trip-thumb thumb-ph" aria-hidden="true" />}
+        {m.photo ? <PhotoImg className="past-trip-thumb" file={m.photo.file} size="thumb" alt="" loading="lazy" /> : <span className="past-trip-thumb thumb-ph" aria-hidden="true" />}
         <span className="plan-item-text">
           <span className="title-sm">{m.name}</span>
           <span className="body-sm muted">
@@ -337,7 +338,7 @@ function NextTrip({ p }: { p: PlanView }) {
   const weather = weatherText(p);
   return (
     <Link to={planLink(p)} className="next-trip">
-      {m.photo ? <img className="next-trip-thumb" src={photoUrl(m.photo.file)} alt="" /> : <span className="next-trip-thumb thumb-ph" aria-hidden="true" />}
+      {m.photo ? <PhotoImg className="next-trip-thumb" file={m.photo.file} size="thumb" alt="" /> : <span className="next-trip-thumb thumb-ph" aria-hidden="true" />}
       <span className="plan-item-text">
         <span className="caption muted next-trip-when">
           <Icon name="calendar" size={14} />

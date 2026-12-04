@@ -3,7 +3,8 @@ import { Outlet, useLocation, useNavigate, useParams } from 'react-router';
 import { Button, Icon, IconButton, StatusBadge } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
-import { loadCore, photoUrl } from '../../lib/data.ts';
+import { loadCore } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { setSetting, toggleSaved, useSettings } from '../../lib/settings.ts';
 import { badgeSource, badgeStage } from '../../lib/bloom.ts';
@@ -81,7 +82,7 @@ function PhotoHeader({ v, layout, areaName, onSave }: { v: MeadowView; layout: L
   const actionsInHeader = layout === 'desktop' || layout === 'large' || layout === 'tablet-landscape';
   return (
     <header className="m-photo">
-      {v.meadow.photo ? <img className="m-photo-img" src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="m-photo-img thumb-ph" aria-hidden="true" />}
+      {v.meadow.photo ? <PhotoImg className="m-photo-img" file={v.meadow.photo.file} size="hero" alt={v.meadow.photo.alt} fetchPriority="high" /> : <span className="m-photo-img thumb-ph" aria-hidden="true" />}
       <span className="m-photo-scrim" aria-hidden="true" />
       <div className="m-photo-top">
         <IconButton icon="chevron-left" label="Back" onClick={back} />

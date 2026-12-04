@@ -4,7 +4,8 @@ import { Icon, StatusGlyph, type IconName } from '../ds/components.tsx';
 import { hasBottomNav, hasSideNav, useLayout, type Layout } from './layout.ts';
 import { Logo } from './Logo.tsx';
 import { DEMO_DATE, longDate } from '../lib/dates.ts';
-import { loadCore, photoUrl, refreshData, useDataVersion, useOnline } from '../lib/data.ts';
+import { loadCore, refreshData, useDataVersion, useOnline } from '../lib/data.ts';
+import { PhotoImg } from '../components/PhotoImg.tsx';
 import { useSettings } from '../lib/settings.ts';
 import { badgeStage, STAGE_WORD } from '../lib/bloom.ts';
 import { cx } from '../lib/format.ts';
@@ -165,7 +166,7 @@ function SavedMeadows() {
             return (
               <li key={m.id}>
                 <NavLink to={`/meadows/${m.id}`} className={({ isActive }) => cx('sidenav-saved-item', isActive && 'is-active')}>
-                  {m.photo ? <img src={photoUrl(m.photo.file)} alt="" /> : <span className="thumb-ph" aria-hidden="true" />}
+                  {m.photo ? <PhotoImg file={m.photo.file} size="thumb" alt="" /> : <span className="thumb-ph" aria-hidden="true" />}
                   <span className="sidenav-saved-text">
                     <span className="sidenav-saved-name">{m.name}</span>
                     <span className={cx('sidenav-saved-stage caption', `fw-pin-${stage}`)}>

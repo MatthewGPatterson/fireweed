@@ -9,7 +9,8 @@ import { ButtonLink } from '../../components/page.tsx';
 import { driveText } from '../../components/meadows.tsx';
 import { ConditionsNoticeView, floweringHeading, StageCard } from '../meadow/sections.tsx';
 import { badgeStage, STAGE_WORD } from '../../lib/bloom.ts';
-import { photoUrl, type CoreData } from '../../lib/data.ts';
+import type { CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import type { MeadowView } from '../../lib/derive.ts';
 import { shortDate } from '../../lib/dates.ts';
 import type { MeadowFlower } from '../../lib/types.ts';
@@ -32,7 +33,7 @@ export function MapPeek({ v, data, areaName, onClose }: { v: MeadowView; data: C
   return (
     <aside className="disc-peek" aria-labelledby={titleId}>
       <div className="peek-photo">
-        {v.meadow.photo ? <img src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="thumb-ph" aria-hidden="true" />}
+        {v.meadow.photo ? <PhotoImg file={v.meadow.photo.file} size="panel" alt={v.meadow.photo.alt} /> : <span className="thumb-ph" aria-hidden="true" />}
         <span className="peek-photo-scrim" aria-hidden="true" />
         <StatusBadge status={stage} className="peek-badge" />
         <IconButton icon="x" label="Close" variant="glass" className="peek-close" onClick={onClose} />
@@ -66,7 +67,7 @@ export function MapPeek({ v, data, areaName, onClose }: { v: MeadowView; data: C
               return (
                 <li key={f.id}>
                   <Link to={`/flowers/${s.id}`} className="peek-flower">
-                    <img src={photoUrl(s.photo.file)} alt="" loading="lazy" />
+                    <PhotoImg file={s.photo.file} size="thumb" alt="" loading="lazy" />
                     <span className="peek-flower-text">
                       <span className="body peek-flower-name">{s.common}</span>
                       <span className="body-sm muted peek-flower-meta">

@@ -8,7 +8,8 @@ import { Icon, IconButton, SegmentedControl, StatusGlyph } from '../../ds/compon
 import { useLayout } from '../../app/layout.ts';
 import { SectionHead } from '../../components/meadows.tsx';
 import { useBack, useTitle } from '../../components/page.tsx';
-import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
+import { loadCore, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { byDrive, discoverLists, findView, shortPark } from '../../lib/derive.ts';
 import { addRecent, useSettings, type RecentItem } from '../../lib/settings.ts';
 import { search, total, trailTitle, type Range, type SearchResults, type SearchType } from '../../lib/search.ts';
@@ -283,7 +284,7 @@ function Results({
               {results.flowers.map((h) => (
                 <li key={h.species.id}>
                   <Link to={`/flowers/${h.species.id}`} className="result-row" onClick={() => addRecent({ kind: 'flower', id: h.species.id })}>
-                    <img className="result-thumb" src={photoUrl(h.species.photo.file)} alt="" />
+                    <PhotoImg className="result-thumb" file={h.species.photo.file} size="thumb" alt="" loading="lazy" />
                     <span className="result-text">
                       <span className="result-name">
                         <Marked text={h.species.common} ranges={h.ranges} />
@@ -311,7 +312,7 @@ function MeadowResult({ data, id, ranges, via }: { data: CoreData; id: string; r
   return (
     <li>
       <Link to={`/meadows/${id}`} className="result-row" onClick={() => addRecent({ kind: 'meadow', id })}>
-        {v.meadow.photo ? <img className="result-thumb" src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="result-thumb thumb-ph" aria-hidden="true" />}
+        {v.meadow.photo ? <PhotoImg className="result-thumb" file={v.meadow.photo.file} size="thumb" alt="" loading="lazy" /> : <span className="result-thumb thumb-ph" aria-hidden="true" />}
         <span className="result-text">
           <span className="result-name">
             <Marked text={v.meadow.name} ranges={ranges} />

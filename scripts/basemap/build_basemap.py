@@ -1,9 +1,9 @@
-"""Builds public/map/bc.geojson, the keyless base map: water, rivers, highways, borders, places, peaks and regions
+"""Builds public/map/bc.json, the keyless base map: water, rivers, highways, borders, places, peaks and regions
 around BC, clipped and simplified from Natural Earth 1:10m (public domain, https://www.naturalearthdata.com).
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector.git
   (cd natural-earth-vector && git sparse-checkout set --no-cone '/geojson/ne_10m_*')
-  python3 scripts/basemap/build_basemap.py path/to/natural-earth-vector/geojson public/map/bc.geojson
+  python3 scripts/basemap/build_basemap.py path/to/natural-earth-vector/geojson public/map/bc.json
 
 Needs shapely 2. The output is one FeatureCollection; each feature's `kind` says which map layer draws it."""
 import json, sys

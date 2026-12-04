@@ -5,7 +5,7 @@ import { Icon, IconButton, StatusBadge, StatusGlyph, type IconName } from '../ds
 import type { MeadowView } from '../lib/derive.ts';
 import { shortPark } from '../lib/derive.ts';
 import { badgeSource, badgeStage, stageStart, STAGE_WORD } from '../lib/bloom.ts';
-import { photoUrl } from '../lib/data.ts';
+import { PhotoImg } from './PhotoImg.tsx';
 import { cx, driveTime, people } from '../lib/format.ts';
 import { partOfMonth, shortDate } from '../lib/dates.ts';
 import './components.css';
@@ -80,7 +80,7 @@ export function MeadowCard({
       onMouseEnter={onFocusPin ? () => onFocusPin(v.meadow.id) : undefined}
       onMouseLeave={onFocusPin ? () => onFocusPin(null) : undefined}
     >
-      {v.meadow.photo ? <img className="meadow-card-img" src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="meadow-card-img thumb-ph" aria-hidden="true" />}
+      {v.meadow.photo ? <PhotoImg className="meadow-card-img" file={v.meadow.photo.file} size="card" alt={v.meadow.photo.alt} /> : <span className="meadow-card-img thumb-ph" aria-hidden="true" />}
       <span className="meadow-card-scrim" aria-hidden="true" />
       <StatusBadge status={stage} className="meadow-card-badge" />
       <span className="meadow-card-open fw-iconbtn fw-iconbtn-glass" aria-hidden="true">
@@ -149,7 +149,7 @@ export function MeadowRow({
   return (
     <li className={cx('meadow-row', selected && 'is-selected', action != null && 'has-action')}>
       <Link to={to ?? `/meadows/${v.meadow.id}`} className="meadow-row-link">
-        {v.meadow.photo ? <img className="meadow-row-thumb" src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="meadow-row-thumb thumb-ph" aria-hidden="true" />}
+        {v.meadow.photo ? <PhotoImg className="meadow-row-thumb" file={v.meadow.photo.file} size="thumb" alt="" loading="lazy" /> : <span className="meadow-row-thumb thumb-ph" aria-hidden="true" />}
         <span className="meadow-row-text">
           <span className="meadow-row-name">{v.meadow.name}</span>
           <span className="meadow-row-stage caption">
@@ -174,7 +174,7 @@ export function MapMeadowCard({ v, onClose }: { v: MeadowView; onClose?: () => v
   return (
     <div className="map-meadow-card">
       <Link to={`/meadows/${v.meadow.id}`} className="map-meadow-card-link">
-        {v.meadow.photo ? <img src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="thumb-ph" aria-hidden="true" />}
+        {v.meadow.photo ? <PhotoImg file={v.meadow.photo.file} size="thumb" alt="" /> : <span className="thumb-ph" aria-hidden="true" />}
         <span className="map-meadow-card-text">
           <span className={cx('map-meadow-card-stage caption', `fw-pin-${stage}`)}>
             <StatusGlyph status={stage} size={12} />

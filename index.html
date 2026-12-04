@@ -16,6 +16,21 @@
         if (t === '"light"' || t === '"dark"') document.documentElement.setAttribute('data-theme', JSON.parse(t));
       } catch (e) {}
     </script>
+    <script>
+      // Ask for the bloom data now, while the app's code is still on its way: the app takes these answers instead of
+      // asking again (src/lib/data.ts). The same files loadCore() reads, and on a meadow page that meadow's sightings.
+      (function () {
+        var early = (window.fireweedEarly = {});
+        var files = ['meadows', 'status', 'usual-timing', 'weekly', 'drive-times', 'home-areas', 'species', 'trails', 'meadow-facts', 'meadow-flowers', 'conditions'];
+        var meadow = (location.pathname + location.hash).match(/\/meadows\/([a-z0-9-]+)/);
+        if (meadow) files.push('sightings/' + meadow[1]);
+        files.forEach(function (f) {
+          var res = fetch('%BASE_URL%data/' + f + '.json', { cache: 'no-cache' });
+          res.catch(function () {});
+          early[f + '.json'] = res;
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

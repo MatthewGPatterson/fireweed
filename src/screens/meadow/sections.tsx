@@ -4,7 +4,8 @@ import { Suspense, use, useMemo } from 'react';
 import { Link } from 'react-router';
 import { BloomMeter, chartTrend, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
 import type { CoreData } from '../../lib/data.ts';
-import { loadSightings, photoUrl, shownPhotos, sightingPhotoSrc } from '../../lib/data.ts';
+import { loadSightings, shownPhotos, sightingPhotoSrc } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
 import { addDays, mondayOf, monthDay, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
@@ -234,7 +235,7 @@ function FlowerTile({ f, s }: { f: MeadowFlower; s: Species }) {
       : `Last seen ${shortDate(f.lastSeen)}`;
   return (
     <li className="flower-tile">
-      <img src={photoUrl(s.photo.file)} alt={s.photo.alt} />
+      <PhotoImg file={s.photo.file} size="tile" alt={s.photo.alt} loading="lazy" />
       <span className="flower-tile-scrim" aria-hidden="true" />
       {f.usually ? (
         <span className="fw-status fw-status-not-yet label flower-tile-badge">

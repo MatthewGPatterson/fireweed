@@ -4,7 +4,8 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Button, Icon, Notice, StatusBadge, StatusGlyph } from '../../ds/components.tsx';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { useTitle } from '../../components/page.tsx';
-import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
+import { loadCore, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { findView, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { badgeSource, badgeStage, STAGE_WORD } from '../../lib/bloom.ts';
@@ -72,7 +73,7 @@ function TrailContent() {
     <DetailPage
       label={title}
       backTo={`/meadows/${v.meadow.id}/trails`}
-      photo={{ src: v.meadow.photo ? photoUrl(v.meadow.photo.file) : null, alt: v.meadow.photo?.alt ?? '' }}
+      photo={{ file: v.meadow.photo?.file ?? null, alt: v.meadow.photo?.alt ?? '' }}
       badge={<StatusBadge status={stage} source={badgeSource(v.status)} />}
       eyebrow={[v.meadow.name, trailsLabel(v), trail.difficulty].join(' · ')}
       title={title}
@@ -94,7 +95,7 @@ function TrailContent() {
               return (
                 <li key={fa.speciesId} className="meadow-row">
                   <Link to={`/flowers/${s.id}`} className="meadow-row-link">
-                    <img className="meadow-row-thumb tr-thumb" src={photoUrl(s.photo.file)} alt="" />
+                    <PhotoImg className="meadow-row-thumb tr-thumb" file={s.photo.file} size="thumb" alt="" loading="lazy" />
                     <span className="meadow-row-text">
                       <span className="meadow-row-name">{s.common}</span>
                       <span className="meadow-row-stage caption">
@@ -276,7 +277,7 @@ function TrailsContent() {
     <DetailPage
       label={`${label}, ${v.meadow.name}`}
       backTo={`/meadows/${v.meadow.id}`}
-      photo={{ src: v.meadow.photo ? photoUrl(v.meadow.photo.file) : null, alt: v.meadow.photo?.alt ?? '' }}
+      photo={{ file: v.meadow.photo?.file ?? null, alt: v.meadow.photo?.alt ?? '' }}
       overline={v.meadow.name}
       title={label}
       sub={trails.length ? `${trails.length} ${trails.length === 1 ? 'trail' : 'trails'} · ${range}` : undefined}

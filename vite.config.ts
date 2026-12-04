@@ -33,7 +33,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-        globIgnores: ['**/node_modules/**', 'data/**', 'photos/**', 'map/**'],
+        // Photos, data and map files are cached as they're seen; a font's extra characters only when a page needs them.
+        globIgnores: ['**/node_modules/**', 'data/**', 'photos/**', 'map/**', 'fonts/*-ext.woff2'],
         navigateFallback: `${base}index.html`,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
@@ -45,7 +46,13 @@ export default defineConfig({
           {
             urlPattern: ({ url }) => url.pathname.includes('/photos/'),
             handler: 'CacheFirst',
-            options: { cacheName: 'fireweed-photos', expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 } },
+            // Each photo comes in up to five sizes (scripts/photos/variants.py); a screen loads one of them.
+            options: { cacheName: 'fireweed-photos', expiration: { maxEntries: 160, maxAgeSeconds: 60 * 60 * 24 * 60 } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/fonts/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'fireweed-fonts', expiration: { maxEntries: 20 } },
           },
           {
             urlPattern: ({ url }) => url.pathname.includes('/map/'),

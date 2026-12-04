@@ -8,7 +8,8 @@ import { Button, Icon, IconButton, SegmentedControl } from '../../ds/components.
 import { useLayout } from '../../app/layout.ts';
 import { Logo } from '../../app/Logo.tsx';
 import { useTitle } from '../../components/page.tsx';
-import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
+import { loadCore, type CoreData } from '../../lib/data.ts';
+import { PhotoImg } from '../../components/PhotoImg.tsx';
 import { ANY_DRIVE, setSetting, useSettings } from '../../lib/settings.ts';
 import { cx } from '../../lib/format.ts';
 import './welcome.css';
@@ -83,7 +84,7 @@ function Welcome({ data }: { data: CoreData }) {
   const areas = data.homeAreas.areas.filter((a) => AREAS.includes(a.id));
   const photo = (
     <div className="wl-photo">
-      <img src={photoUrl('fireweed-regrowth-02-wildflowers-burned-hillside.jpg')} alt="Wildflowers blooming on a hillside of burned trees" />
+      <PhotoImg file="fireweed-regrowth-02-wildflowers-burned-hillside.jpg" size="hero" alt="Wildflowers blooming on a hillside of burned trees" fetchPriority="high" />
       <span className="wl-scrim" aria-hidden="true" />
       <div className="wl-photo-text">
         <Logo height={26} onPhoto />
@@ -227,7 +228,7 @@ function Rings() {
       ))}
       <span className="wl-me" />
       {pins.map((p) => (
-        <img key={p.file} className="wl-pin" src={photoUrl(p.file)} alt="" style={{ left: `${p.x}%`, top: `${p.y}%` }} />
+        <PhotoImg key={p.file} className="wl-pin" file={p.file} size="thumb" alt="" style={{ left: `${p.x}%`, top: `${p.y}%` }} />
       ))}
     </div>
   );
