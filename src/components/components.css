@@ -351,16 +351,6 @@
   margin-top: 0;
 }
 
-/* "Photo: name, edited · licence · Source" under a meadow or a flower. */
-.photo-credit {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-.photo-credit .fw-icon {
-  flex: none;
-}
-
 /* ---------- Plain pages: lists, Saved, Search and Settings ---------- */
 
 /* One centred column: up to 1110 px on desktop, 1490 px on large, 16 to 45 (95 on large) px from the edges. */

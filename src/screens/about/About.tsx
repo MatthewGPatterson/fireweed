@@ -1,12 +1,14 @@
-/** About and legal: how bloom status works, privacy and data, the accessibility statement, policy, terms, licences. */
-import type { ReactNode } from 'react';
+/** About and legal: how bloom status works, privacy and data, the accessibility statement, policy, terms, licences, photo credits. */
+import { Suspense, use, type ReactNode } from 'react';
 import { useParams } from 'react-router';
 import { Icon, StatusGlyph, type IconName } from '../../ds/components.tsx';
 import { useLayout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { BackButton, ButtonLink, PageTitle, useTitle } from '../../components/page.tsx';
 import { FLOWERING_PEOPLE, LIVE_PEOPLE, STAGE_WORD } from '../../lib/bloom.ts';
-import { cx } from '../../lib/format.ts';
+import { loadCore } from '../../lib/data.ts';
+import { countWord, creditNote, cx, licenceUrl } from '../../lib/format.ts';
+import type { Photo } from '../../lib/types.ts';
 import { Group, LinkList, NoteCard } from '../settings/controls.tsx';
 import { VERSION } from '../settings/Settings.tsx';
 import '../settings/settings.css';
@@ -19,6 +21,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'privacy-policy': PrivacyPolicy,
   terms: Terms,
   licences: Licences,
+  photos: PhotoCredits,
 };
 
 export function AboutPage() {
@@ -344,6 +347,7 @@ function Licences() {
         <LinkList
         label="Licences"
         rows={[
+          { to: '/about/photos', label: 'Photo credits', note: 'Who took each meadow and flower photo, and its licence', icon: 'camera' },
           ext('https://github.com/rsms/inter/blob/master/LICENSE.txt', 'Inter and Inter Display', 'Typeface · SIL Open Font License 1.1', 'type'),
           ext('https://lucide.dev/license', 'Lucide', 'Icons · ISC License', 'leaf'),
           ext('https://www.naturalearthdata.com/about/terms-of-use/', 'Natural Earth', 'Map data · Public domain', 'map'),
@@ -355,11 +359,61 @@ function Licences() {
           ext('https://github.com/facebook/react/blob/main/LICENSE', 'React and React Router', 'The app’s framework · MIT License', 'file-text'),
           ext('https://www.inaturalist.org/pages/terms', 'iNaturalist observations', 'Sightings and photos · the licence each observer chose', 'camera'),
           ext('https://www.pexels.com/license/', 'Pexels', 'Sample photos in this prototype · Pexels License', 'camera'),
-          ext('https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia', 'Wikimedia Commons', 'Meadow photos · CC BY and CC BY-SA, credited on each meadow', 'camera'),
+          ext('https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia', 'Wikimedia Commons', 'Meadow photos · CC BY and CC BY-SA, listed under Photo credits', 'camera'),
         ]}
       />
         <p className="caption muted about-foot">{VERSION}</p>
       </div>
     </AboutLayout>
+  );
+}
+
+/* ---------- Photo credits ---------- */
+
+/** Who took each meadow and flower photo, under what licence, with the original one tap away: the credit the licences ask for, kept off the pages that show the photos. */
+function PhotoCredits() {
+  return (
+    <AboutLayout
+      title="Photo credits."
+      sub="Who took the photos."
+      lead="Each photo is cropped and colour-graded to match the others. Open a row to see the original."
+      wide
+    >
+      <Suspense fallback={<div aria-busy="true" />}>
+        <PhotoCreditLists />
+      </Suspense>
+    </AboutLayout>
+  );
+}
+
+function PhotoCreditLists() {
+  const data = use(loadCore());
+  const rows = (items: { name: string; photo?: Photo }[]) =>
+    items.flatMap(({ name, photo }) => (photo?.credit && photo.source ? [ext(photo.source, name, creditNote(photo))] : []));
+  const photos = [...data.meadows.meadows.map((m) => m.photo), ...data.species.species.map((s) => s.photo)];
+  const shareAlike = photos.filter((p) => p?.licence?.startsWith('CC BY-SA')).length;
+  const used = new Map<string, number>();
+  for (const p of photos) if (p?.licence) used.set(p.licence, (used.get(p.licence) ?? 0) + 1);
+  const licences = [...used].sort(([a], [b]) => a.localeCompare(b)).flatMap(([licence, n]) => {
+    const url = licenceUrl(licence);
+    return url ? [ext(url, licence, `${n} ${n === 1 ? 'photo' : 'photos'}`, 'file-text')] : [];
+  });
+  return (
+    <>
+      <Group title="Meadows" id="pc-meadows">
+        <LinkList label="Meadow photos" rows={rows(data.meadows.meadows.map((m) => ({ name: m.name, photo: m.photo })))} />
+      </Group>
+      <Group title="Flowers" id="pc-flowers">
+        <LinkList label="Flower photos" rows={rows(data.species.species.map((s) => ({ name: s.common, photo: s.photo })))} />
+      </Group>
+      <Group title="Licences" id="pc-licences">
+        <LinkList label="Photo licences" rows={licences} />
+        {shareAlike > 0 && (
+          <p className="caption muted about-foot">
+            {countWord(shareAlike)} {shareAlike === 1 ? 'photo is' : 'photos are'} shared under CC BY-SA, so {shareAlike === 1 ? 'its edited version is' : 'their edited versions are'} too.
+          </p>
+        )}
+      </Group>
+    </>
   );
 }

@@ -562,10 +562,6 @@
   flex-shrink: 0;
   margin-top: 12px;
 }
-.peek-credit {
-  flex-shrink: 0;
-  margin-top: 16px;
-}
 /* Open meadow and Plan a visit stay in view however far the panel scrolls. */
 .peek-actions {
   position: sticky;

@@ -51,6 +51,12 @@ export function licenceUrl(licence: string | undefined): string | null {
   return null;
 }
 
+/** A photo's credit for the Photo credits page: "Ruth Hartnup · CC BY 2.0", plus "· Stand-in taken near Revelstoke" for a photo not of its meadow. */
+export function creditNote(p: { credit?: string; licence?: string; standIn?: string }): string {
+  const standIn = p.standIn == null ? '' : p.standIn ? ` · Stand-in taken ${p.standIn}` : ' · Stand-in';
+  return `${p.credit ?? ''}${p.licence ? ` · ${p.licence}` : ''}${standIn}`;
+}
+
 export function cx(...names: (string | false | null | undefined)[]): string {
   return names.filter(Boolean).join(' ');
 }

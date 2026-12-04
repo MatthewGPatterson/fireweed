@@ -54,6 +54,7 @@ const fixed: [string, string][] = [
   ['about/privacy-policy', 'Privacy policy'],
   ['about/terms', 'Terms of use'],
   ['about/licences', 'Open-source licences'],
+  ['about/photos', 'Photo credits'],
   ['feedback', 'Send feedback'],
   ['welcome', 'Welcome'],
 ];

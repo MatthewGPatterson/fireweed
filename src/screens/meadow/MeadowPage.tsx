@@ -8,7 +8,7 @@ import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { setSetting, toggleSaved, useSettings } from '../../lib/settings.ts';
 import { badgeSource, badgeStage } from '../../lib/bloom.ts';
 import { cx, driveTime } from '../../lib/format.ts';
-import { PhotoCredit, Toast } from '../../components/page.tsx';
+import { Toast } from '../../components/page.tsx';
 import { Flowering, GettingThere, MeadowNotices, NextSeasonCard, PeopleOrTiming, RecentPhotos, Reminder, StageCard } from './sections.tsx';
 import './meadow.css';
 
@@ -52,10 +52,7 @@ function MeadowContent() {
       <MeadowNotices v={v} />
       <RecentPhotos v={v} />
       <Reminder v={v} />
-      <footer className="m-credits">
-        <PhotoCredit photo={v.meadow.photo} />
-        <p className="caption muted">Bloom data from iNaturalist. Drive times © OpenStreetMap contributors.</p>
-      </footer>
+      <p className="caption muted m-credit">Bloom data from iNaturalist. Drive times © OpenStreetMap contributors.</p>
     </>
   );
   return (

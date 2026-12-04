@@ -5,7 +5,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { Icon, IconButton, StatusBadge, StatusGlyph } from '../../ds/components.tsx';
-import { ButtonLink, PhotoCredit } from '../../components/page.tsx';
+import { ButtonLink } from '../../components/page.tsx';
 import { driveText } from '../../components/meadows.tsx';
 import { ConditionsNoticeView, floweringHeading, StageCard } from '../meadow/sections.tsx';
 import { badgeStage, STAGE_WORD } from '../../lib/bloom.ts';
@@ -89,7 +89,6 @@ export function MapPeek({ v, data, areaName, onClose }: { v: MeadowView; data: C
       {notices.map((n) => (
         <ConditionsNoticeView key={n.title} n={n} className="peek-notice" />
       ))}
-      <PhotoCredit photo={v.meadow.photo} className="peek-credit" />
       <div className="peek-actions">
         <ButtonLink to={`/meadows/${id}`} size="lg" className="peek-open">
           Open meadow

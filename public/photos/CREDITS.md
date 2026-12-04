@@ -2,7 +2,7 @@
 
 Photos 1 to 21 come from Pexels under the Pexels License: free to use, and attribution is not required. Photos 22 to 26 come from iNaturalist and 27 to 44 from Wikimedia Commons and iNaturalist, under Creative Commons licences (see their sections below).
 
-The app credits every photo where it shows it large, in the brand's `caption` style: "Photo: Ruth Hartnup, edited · CC BY 2.0 · Source" under each meadow page and flower page, and in the map's peek panel on large screens. The licence and Source are links. "Edited" is there because every photo was cropped and graded (Creative Commons asks for changes to be marked). Cards, rows and map pins show the same photos small, one tap from that credit.
+The app credits the photos on one page, About › Licences › Photo credits (`/about/photos`), not under each photo. It lists every meadow and flower photo with the photographer and licence, links each row to the original and each licence to its terms, and marks the stand-ins. The page says the photos were cropped and colour-graded, since Creative Commons asks for changes to be marked.
 
 | # | File | Photographer | Pexels title | Location (as listed on Pexels) | Link |
 | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ The app credits every photo where it shows it large, in the brand's `caption` st
 
 Only photos 6, 8, 9, 10, 11 and 19 are listed on Pexels as taken in BC (Revelstoke, Prince George, BC). The others come from Russia, Utah, Kazakhstan, Switzerland, Oregon and Washington State, or have no location listed. Use those as mood imagery or species photos, and never caption them with a BC place name.
 
-Nine meadow headers are stand-ins from this set: Paradise Meadows and Taylor Meadows (flowers photographed somewhere in BC), Heather Trail (near Prince George), Trophy Meadows, Sun Peaks, Big White, Mount Cheam and Cathedral Lakes (near Revelstoke), and Babine Mountains (photo 7, no place listed). Their entries in `meadows.json` carry `standIn`, so the credit line says "a stand-in" and, where Pexels lists one, where it was taken.
+Nine meadow headers are stand-ins from this set: Paradise Meadows and Taylor Meadows (flowers photographed somewhere in BC), Heather Trail (near Prince George), Trophy Meadows, Sun Peaks, Big White, Mount Cheam and Cathedral Lakes (near Revelstoke), and Babine Mountains (photo 7, no place listed). Their entries in `meadows.json` carry `standIn`, so the Photo credits page says "Stand-in" and, where Pexels lists one, where it was taken.
 
 ## Naming notes
 
@@ -57,8 +57,8 @@ Added on December 3, 2026 for the five flower pages that had no photo. Unlike ph
 
 | # | Licence | What the licence asks |
 |---|---|---|
-| 22, 23, 24 | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Credit the photographer, link the licence, and say what was changed. Each flower page shows "Photo: name, edited · CC BY 4.0 · Source". |
-| 25, 26 | CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | Nothing; the pages credit them anyway. |
+| 22, 23, 24 | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Credit the photographer, link the licence, and say what was changed. The Photo credits page lists them with the licence and a link to the observation. |
+| 25, 26 | CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | Nothing; the Photo credits page lists them anyway. |
 
 Changes made to all five: cropped to 2:3 from the observer's original upload, then put through the same grade as photos 1 to 21 (grade3.py, against the same set averages), with film grain. All five were taken in BC and are research-grade identifications on iNaturalist, so they can be captioned with their places.
 
@@ -107,7 +107,7 @@ Added on December 4, 2026, so every meadow has its own header photo. Eleven come
 | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) | 40 | The same. |
 | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | 31, 33, 36, 39, 44 | The same. |
 | CC BY-SA 2.0, 3.0 and 4.0 (https://creativecommons.org/licenses/by-sa/2.0/, /3.0/ and /4.0/) | 35 (2.0); 37, 41 (3.0); 29, 38, 43 (4.0) | The same, and the edited photos are shared alike: these six files are under the BY-SA licence of their original, not the repository's MIT licence, and anyone may reuse them on those terms. |
-| CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | 32, 42 | Nothing; the app credits the observers anyway. |
+| CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | 32, 42 | Nothing; the Photo credits page names the observers anyway. |
 
 Changes made to all 18: cropped to 3:2 at 1680 × 1120 (or 2:3 at 1120 × 1680 for the four upright ones: 28, 32, 33 and 39), then put through the same grade as photos 1 to 26, against the same set averages: white balance, exposure, tone and colour matched to the set, a light vignette, the kit's look and film grain. The Columbia lily (31) and the columbine (36) were first cut to a landscape frame centred on the flower, so cards that crop to the middle keep it in view.
 

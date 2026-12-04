@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { licenceUrl } from '../src/lib/format.ts';
+import { creditNote, licenceUrl } from '../src/lib/format.ts';
 import type { MeadowsFile, Photo, SpeciesFile } from '../src/lib/types.ts';
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(process.cwd(), 'public', 'data', name), 'utf8')) as T;
@@ -20,6 +20,17 @@ describe('licence links', () => {
     expect(licenceUrl('Pexels License')).toBe('https://www.pexels.com/license/');
     expect(licenceUrl('All rights reserved')).toBeNull();
     expect(licenceUrl(undefined)).toBeNull();
+  });
+});
+
+describe('credit notes on the Photo credits page', () => {
+  it('names the photographer and the licence', () => {
+    expect(creditNote({ credit: 'Ruth Hartnup', licence: 'CC BY 2.0' })).toBe('Ruth Hartnup · CC BY 2.0');
+  });
+
+  it('says when a photo is a stand-in, and where it was taken when that is known', () => {
+    expect(creditNote({ credit: 'Ali Kazal', licence: 'Pexels License', standIn: 'near Revelstoke' })).toBe('Ali Kazal · Pexels License · Stand-in taken near Revelstoke');
+    expect(creditNote({ credit: 'Taylen Lundequam', licence: 'Pexels License', standIn: '' })).toBe('Taylen Lundequam · Pexels License · Stand-in');
   });
 });
 

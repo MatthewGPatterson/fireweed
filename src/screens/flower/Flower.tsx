@@ -6,7 +6,7 @@ import { Suspense, use, useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { Icon, StatusBadge, StatusGlyph, type IconName } from '../../ds/components.tsx';
 import { NotFound } from '../../app/Placeholder.tsx';
-import { PhotoCredit, useTitle } from '../../components/page.tsx';
+import { useTitle } from '../../components/page.tsx';
 import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
 import { findView, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
@@ -75,7 +75,6 @@ function Flower() {
       <Spotting species={species} />
       {top && <WhenItBlooms top={top} where={where} asOf={asOf} />}
       {where.length > 0 && <FloweringNow where={where} />}
-      <PhotoCredit photo={species.photo} />
       <p className="m-reminder body-sm muted">
         <Icon name="leaf" size={18} />
         Don’t pick. Meadows take years to recover.
