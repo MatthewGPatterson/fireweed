@@ -77,7 +77,7 @@ export function chartWeeks(v: MeadowView, asOf: string) {
     const label = d.getUTCMonth() !== lastMonth ? shortDate(day) : String(d.getUTCDate());
     lastMonth = d.getUTCMonth();
     const future = i > at;
-    data.push({ label, value: future ? undefined : (w.people2026[i] ?? 0), lastYear: w.people2025[i] ?? 0, future });
+    data.push({ label, value: future ? undefined : (w.people[i] ?? 0), lastYear: w.peopleLastYear[i] ?? 0, future });
     const weekEnd = addDays(day, 6);
     if (peakTo && weekEnd >= peakFrom && day <= peakTo) {
       const k = data.length - 1;

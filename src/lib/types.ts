@@ -75,16 +75,20 @@ export interface UsualTimingFile {
 }
 
 export interface WeeklyMeadow {
-  /** Monday of each week, ISO date. */
+  /** Mondays, BC time. */
   weekStarts: string[];
-  people2026: number[];
-  sightings2026: number[];
-  people2025: number[];
+  /** People who posted plant sightings each week of the file's year. */
+  people: number[];
+  sightings: number[];
+  /** People the same weeks last year. */
+  peopleLastYear: number[];
+  /** The smoothed 2016–2025 people-per-week curve, weekly from firstWeek. */
   usualCurve: { firstWeek: string; people: number[] };
 }
 
 export interface WeeklyFile {
-  about: string;
+  about?: string;
+  year: number;
   meadows: Record<string, WeeklyMeadow>;
 }
 

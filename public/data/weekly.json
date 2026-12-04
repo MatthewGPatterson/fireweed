@@ -1,5 +1,6 @@
 {
-  "about": "People who posted plant sightings each week (bars), sightings that week, and last year's people (line) for the meadows the designs chart. usualCurve is the smoothed 2016-2025 people-per-week curve, weekly from firstWeek. The nightly job writes the same shape for every live meadow.",
+  "about": "People who posted plant sightings each week of `year` (bars), sightings that week, and the same weeks last year (line), for the meadows with live counts. usualCurve is the smoothed 2016-2025 people-per-week curve, weekly from firstWeek. The nightly job writes this shape for every live meadow.",
+  "year": 2026,
   "meadows": {
     "mits": {
       "weekStarts": [
@@ -32,7 +33,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -62,7 +63,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -92,7 +93,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -185,7 +186,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -215,7 +216,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -245,7 +246,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -338,7 +339,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         1,
         6,
@@ -368,7 +369,7 @@
         1,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         1,
         38,
@@ -398,7 +399,7 @@
         13,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -491,7 +492,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -521,7 +522,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -551,7 +552,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         1,
@@ -644,7 +645,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -674,7 +675,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -704,7 +705,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -797,7 +798,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -827,7 +828,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -857,7 +858,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -950,7 +951,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         0,
@@ -980,7 +981,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         0,
@@ -1010,7 +1011,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -1103,7 +1104,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         1,
@@ -1133,7 +1134,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         1,
@@ -1163,7 +1164,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,
@@ -1256,7 +1257,7 @@
         "2026-10-19",
         "2026-10-26"
       ],
-      "people2026": [
+      "people": [
         0,
         0,
         1,
@@ -1286,7 +1287,7 @@
         0,
         0
       ],
-      "sightings2026": [
+      "sightings": [
         0,
         0,
         1,
@@ -1316,7 +1317,7 @@
         0,
         0
       ],
-      "people2025": [
+      "peopleLastYear": [
         0,
         0,
         0,

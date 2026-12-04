@@ -82,7 +82,7 @@ function Why() {
   const sure = live ? 2 : 1;
   const counts = weekCounts(v.weekly, asOf);
   const i = v.weekly?.weekStarts.indexOf(counts?.weekOf ?? '') ?? -1;
-  const lastYear = i >= 0 ? (v.weekly!.people2025[i] ?? 0) : null;
+  const lastYear = i >= 0 ? (v.weekly!.peopleLastYear[i] ?? 0) : null;
   const reasons: { icon: IconName; title: string; text: string }[] = [];
   if (live && counts) {
     const word = lastYear == null ? null : counts.people > lastYear ? 'More people than last year' : counts.people < lastYear ? 'Fewer people than last year' : 'As many people as last year';

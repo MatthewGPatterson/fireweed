@@ -25,10 +25,21 @@ npm run dev
 
 ## Preview data
 
-Until the nightly job exists, the app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` sets `VITE_DEMO_DATE=2026-07-18`, and a banner says so. Remove that line once the job writes `status.json` every night.
+The app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` sets `VITE_DEMO_DATE=2026-07-18`, and a banner says so.
 
 - **Real:** meadows, home areas, drive times, usual timing, people and sightings per week, species and trails (from the export kit), and every stage, which `scripts/build-status.ts` works out with the bloom rules.
-- **Samples from the designs:** `meadow-flowers.json`, `conditions.json` and `sightings/*.json`. They show what the nightly job will write, and their `about` field says so. Replace them when the job runs.
+- **Samples from the designs:** `meadow-flowers.json`, `conditions.json` and `sightings/*.json`. They show what the nightly job writes, and their `about` field says so.
+
+## Nightly data
+
+`scripts/nightly/run.ts` reads this week's plant sightings and flowering tags from iNaturalist and a 5-day forecast from Open-Meteo, works out every meadow's stage with the bloom rules, and writes `weekly.json`, `status.json`, `meadow-flowers.json`, `sightings/*.json` and `conditions.json`. Neither source needs a key. It makes about 90 requests to iNaturalist, one a second, so a run takes under two minutes. `node scripts/nightly/run.ts --dry-run` does everything but write.
+
+`.github/workflows/nightly.yml` runs it and commits the data. It's off until you choose:
+
+1. **Try it once:** Actions › Nightly data › Run workflow. This commits live data for today, replacing the July sample.
+2. **Every night:** add the repository variable `NIGHTLY_ENABLED` = `true` (Settings › Secrets and variables › Actions › Variables). It runs at 8:40 a.m. BC time in summer. With `PAGES_ENABLED` = `true` too, each run republishes the app, and the Pages build leaves preview mode so the app shows today.
+
+The nightly commit counts as activity, so GitHub won't switch the schedule off after 60 quiet days. The job hasn't been run against the live APIs from the build environment (it can't reach them), so watch the first run's log. Park advisories and winter closures still need a source; until then `conditions.json` keeps only notices that name one.
 
 ## Feedback
 
@@ -78,7 +89,7 @@ The workflow builds with the repository name as the base path and writes a page 
 
 - **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.
 
-The nightly data job is next.
+- **Nightly data job** (see Nightly data above), off until switched on.
 
 ## Code map
 
@@ -90,7 +101,7 @@ The nightly data job is next.
 | `src/components/` | Pieces several screens share: meadow cards and rows, dialogs, the toast, page titles |
 | `src/screens/` | One folder per screen: Discover, Meadow, Plan a visit, the lists and Saved |
 | `src/map/` | The MapLibre map, loaded only where a map shows |
-| `scripts/` | The nightly job's status step and the Pages route writer |
+| `scripts/` | The nightly data job (`nightly/`), the status step for the sample day, and the Pages route writer |
 | `public/data/` | The data the app reads; see the export kit's data README |
 
 ## Licences

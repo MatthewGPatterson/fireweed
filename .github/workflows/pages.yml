@@ -24,6 +24,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # With the nightly job on, the data is live: leave preview mode, which freezes the clock at the sample's date.
+      - name: Use live data when the nightly job is on
+        if: vars.NIGHTLY_ENABLED == 'true'
+        run: echo "VITE_DEMO_DATE=" > .env.production.local
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

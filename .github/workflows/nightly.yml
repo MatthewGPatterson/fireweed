@@ -1,0 +1,60 @@
+# The nightly data job: this week's iNaturalist sightings and flowering tags, the forecast, and every meadow's
+# stage, written to public/data and committed. Off until you switch it on:
+#   - by hand any time: Actions > Nightly data > Run workflow
+#   - every night: add the repository variable NIGHTLY_ENABLED = true (Settings > Secrets and variables > Actions)
+# With PAGES_ENABLED = true as well, each run publishes the app afterwards.
+# GitHub turns scheduled workflows off after 60 days without activity in a public repository; the nightly commit is
+# that activity, so this keeps itself running.
+name: Nightly data
+
+on:
+  schedule:
+    # 15:40 UTC: 8:40 a.m. in summer, 7:40 a.m. in winter, BC time.
+    - cron: '40 15 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Day to work out (YYYY-MM-DD). Leave empty for today in BC.
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nightly-data
+  cancel-in-progress: false
+
+jobs:
+  data:
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Fetch and work out the data
+        env:
+          DAY: ${{ inputs.date }}
+        run: node scripts/nightly/run.ts "$DAY"
+      - name: Commit the new data
+        run: |
+          git config user.name "fireweed-nightly"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Nightly data for $(TZ=America/Vancouver date +%F)"
+          git push
+      - name: Publish the app
+        if: vars.PAGES_ENABLED == 'true'
+        run: gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"
+        env:
+          GH_TOKEN: ${{ github.token }}

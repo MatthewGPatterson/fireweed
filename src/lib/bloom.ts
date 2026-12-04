@@ -73,9 +73,9 @@ export function weekCounts(w: WeeklyMeadow | undefined, iso: string): WeekCounts
   const i = w.weekStarts.indexOf(monday);
   if (i < 0) return null;
   return {
-    people: w.people2026[i] ?? 0,
-    peopleLastWeek: i > 0 ? (w.people2026[i - 1] ?? 0) : 0,
-    sightings: w.sightings2026[i] ?? 0,
+    people: w.people[i] ?? 0,
+    peopleLastWeek: i > 0 ? (w.people[i - 1] ?? 0) : 0,
+    sightings: w.sightings[i] ?? 0,
     weekOf: monday,
   };
 }

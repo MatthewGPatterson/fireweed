@@ -1,0 +1,142 @@
+/**
+ * The nightly job: reads this week's sightings and flowering tags from iNaturalist and the forecast from
+ * Open-Meteo, works out every meadow's stage with the bloom rules, and writes the data files the app reads.
+ *
+ *   node scripts/nightly/run.ts                # today in BC
+ *   node scripts/nightly/run.ts 2027-07-17     # a given day
+ *   node scripts/nightly/run.ts --dry-run      # fetch and work it out, but write nothing
+ *
+ * Writes public/data/: weekly.json, status.json, meadow-flowers.json, sightings/<meadow>.json, conditions.json.
+ * About 90 requests to iNaturalist (three per meadow, plus one per tracked flower), one a second: under two minutes.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { badgeStage, statusOn } from '../../src/lib/bloom.ts';
+import { addDays, isoInZone, mondayOf } from '../../src/lib/dates.ts';
+import type {
+  ConditionsFile,
+  MeadowFlowersFile,
+  MeadowsFile,
+  SightingsFile,
+  Species,
+  SpeciesFile,
+  StatusFile,
+  UsualTimingFile,
+  WeeklyFile,
+} from '../../src/lib/types.ts';
+import { binomial, distinctPeople, forecastDays, meadowFlowers, rollWeekly, setWeek, sightingRecords, weekCounts } from './aggregate.ts';
+import { forecasts, observations, speciesCount, taxonId } from './sources.ts';
+
+const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public', 'data');
+const read = <T>(name: string): T => JSON.parse(readFileSync(join(dataDir, name), 'utf8')) as T;
+const args = process.argv.slice(2);
+const dryRun = args.includes('--dry-run');
+const day = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) ?? isoInZone(new Date());
+const year = Number(day.slice(0, 4));
+const write = (name: string, value: unknown) => {
+  if (dryRun) return;
+  const path = join(dataDir, name);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
+};
+
+const meadows = read<MeadowsFile>('meadows.json').meadows;
+const timing = read<UsualTimingFile>('usual-timing.json').meadows;
+const species = read<SpeciesFile>('species.json').species;
+const speciesByLatin = new Map<string, Species>(species.map((s) => [binomial(s.latin), s]));
+let weekly = rollWeekly(read<WeeklyFile>('weekly.json'), year);
+let previousConditions: ConditionsFile | null = null;
+try {
+  previousConditions = read<ConditionsFile>('conditions.json');
+} catch {
+  /* First run: no conditions yet. */
+}
+
+const weekStart = mondayOf(day);
+const lastWeek = addDays(weekStart, -7);
+const seasonStart = `${year}-05-01`;
+const updated = new Date().toISOString();
+
+console.log(`Nightly data for ${day}${dryRun ? ' (dry run)' : ''}: week of ${weekStart}`);
+
+// iNaturalist's ids for the flowers Fireweed tracks, so one request per meadow finds them all.
+const taxonIds: number[] = [];
+for (const s of species) {
+  const id = await taxonId(s.latin);
+  if (id) taxonIds.push(id);
+  else console.warn(`No iNaturalist taxon for ${s.latin}`);
+}
+
+const status: StatusFile = {
+  about: 'Each meadow’s bloom stage on asOf, from the nightly job: usual timing first, live counts when 5 or more people posted that week, the stage moved only by flowering tags.',
+  updated,
+  asOf: day,
+  meadows: {},
+};
+const flowers: MeadowFlowersFile = { about: 'Fireweed’s tracked flowers seen at each meadow this season, from the nightly job.', updated, meadows: {} };
+
+for (const m of meadows) {
+  const t = timing[m.id];
+  if (!t) {
+    console.warn(`No usual timing for ${m.id}; skipped`);
+    continue;
+  }
+  const circle = { lat: m.point.lat, lon: m.point.lon, radiusKm: m.radiusKm };
+  // This week and last, for people and sightings; this week's records for the sightings page.
+  const recent = await observations(circle, lastWeek, day);
+  const thisWeek = weekCounts(recent, weekStart);
+  const prev = weekCounts(recent, lastWeek);
+  weekly = setWeek(weekly, m.id, weekStart, thisWeek);
+  weekly = setWeek(weekly, m.id, lastWeek, prev);
+  // Rule 3: people who tagged flowers in the last 14 days.
+  const tagged = await observations(circle, addDays(day, -13), day, { term_id: '12', term_value_id: '13' });
+  const floweringPeople = distinctPeople(tagged);
+  const s = statusOn({ coverage: m.coverage, timing: t, weekly: weekly.meadows[m.id], floweringPeople }, day);
+  status.meadows[m.id] = s;
+  // The flowers Fireweed tracks, seen here this season.
+  const tracked = taxonIds.length ? await observations(circle, seasonStart, day, { taxon_id: taxonIds.join(',') }) : [];
+  const seasonSpecies = await speciesCount(circle, seasonStart, day);
+  flowers.meadows[m.id] = {
+    speciesThisSeason: seasonSpecies,
+    sightingsThisWeek: thisWeek.sightings,
+    species: meadowFlowers(tracked, weekStart, badgeStage(s.stage), speciesByLatin),
+  };
+  const records = sightingRecords(
+    recent.filter((o) => o.observedOn >= weekStart),
+    speciesByLatin,
+  );
+  const sightingsFile: SightingsFile = { meadowId: m.id, weekOf: weekStart, records };
+  write(`sightings/${m.id}.json`, sightingsFile);
+  console.log(`  ${m.id}: ${thisWeek.people} people, ${thisWeek.sightings} sightings, ${floweringPeople} tagged flowers → ${s.stage} (${s.source})`);
+}
+
+// Five days of weather for every meadow, in one request.
+const conditions: ConditionsFile = { about: 'Forecasts from Open-Meteo, from the nightly job. Notices need a park advisories source.', updated, meadows: {} };
+try {
+  const days = await forecasts(
+    meadows.map((m) => m.point),
+    day,
+    addDays(day, 4),
+  );
+  meadows.forEach((m, i) => {
+    const before = previousConditions?.meadows[m.id];
+    conditions.meadows[m.id] = {
+      // Only notices with a named source carry over; the designs' samples don't.
+      notices: (before?.notices ?? []).filter((n) => n.source),
+      access: before?.access ?? 'open',
+      forecast: days[i] ? forecastDays(days[i]!) : [],
+    };
+  });
+} catch (e) {
+  console.warn(`Forecast skipped: ${(e as Error).message}`);
+  if (previousConditions) Object.assign(conditions.meadows, previousConditions.meadows);
+}
+
+write('weekly.json', weekly);
+write('status.json', status);
+write('meadow-flowers.json', flowers);
+write('conditions.json', conditions);
+
+const counts = Object.values(status.meadows).reduce<Record<string, number>>((acc, s) => ((acc[s.stage] = (acc[s.stage] ?? 0) + 1), acc), {});
+console.log(`Done${dryRun ? ' (nothing written)' : ''}:`, counts);

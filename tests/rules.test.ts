@@ -64,11 +64,11 @@ describe('rule 2: live only when 5 or more people posted that week', () => {
 
 describe('rule 3: the stage moves only on flowering evidence', () => {
   it('3 people tagging flowers moves a live Not yet meadow to Starting', () => {
-    const s = statusOn({ ...input('mits'), floweringPeople: 3, weekly: { ...weekly.mits!, people2026: weekly.mits!.people2026.map(() => 6) } }, '2026-06-20');
+    const s = statusOn({ ...input('mits'), floweringPeople: 3, weekly: { ...weekly.mits!, people: weekly.mits!.people.map(() => 6) } }, '2026-06-20');
     expect(s.stage).toBe('starting');
   });
   it('2 people are not enough', () => {
-    const s = statusOn({ ...input('mits'), floweringPeople: 2, weekly: { ...weekly.mits!, people2026: weekly.mits!.people2026.map(() => 6) } }, '2026-06-20');
+    const s = statusOn({ ...input('mits'), floweringPeople: 2, weekly: { ...weekly.mits!, people: weekly.mits!.people.map(() => 6) } }, '2026-06-20');
     expect(s.stage).toBe('not-yet');
   });
 });
