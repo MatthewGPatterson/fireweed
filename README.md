@@ -32,7 +32,7 @@ The app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` se
 
 ## Nightly data
 
-`scripts/nightly/run.ts` reads this week's plant sightings and flowering tags from iNaturalist and a 5-day forecast from Open-Meteo, works out every meadow's stage with the bloom rules, and writes `weekly.json`, `status.json`, `meadow-flowers.json`, `sightings/*.json` and `conditions.json`. Neither source needs a key. It makes about 90 requests to iNaturalist, one a second, so a run takes under two minutes. `node scripts/nightly/run.ts --dry-run` does everything but write.
+`scripts/nightly/run.ts` reads this week's plant sightings and flowering tags from iNaturalist and a 5-day forecast from Open-Meteo, works out every meadow's stage with the bloom rules, and writes `weekly.json`, `status.json`, `meadow-flowers.json`, `sightings/*.json`, `conditions.json` and `bc-months.json` (flowering sightings across BC by month, one more request). Neither source needs a key. It makes about 90 requests to iNaturalist, one a second, so a run takes under two minutes. `node scripts/nightly/run.ts --dry-run` does everything but write.
 
 `.github/workflows/nightly.yml` runs it and commits the data. It's off until you choose:
 
@@ -96,6 +96,7 @@ The workflow builds with the repository name as the base path and writes a page 
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 - **Map peek panel** (large screens): choosing a pin opens a panel beside the map with the meadow's photo, stage, what's flowering, any notice, Open meadow and Plan a visit; the map keeps its left edge as the panel opens, Esc or Close shuts it and focus returns to the pin. Smaller windows keep the label card. Pointing at a card in the list points out its pin without opening anything.
 - **Count bubbles on the map**: pins that would hide most of each other merge into a bubble with their count (the map boards' bubble); choosing it zooms in until they part, and focus moves to the first of them. The selected meadow always shows as its own pin, and pointing at a card lights the bubble that holds it.
+- **Flowering sightings in BC** on the off-season screen (the DiscoverOffSeason board): the last 12 months of plant sightings tagged as flowering across BC against the year before, when the season peaked and when it usually picks up again, with tooltips by month. The nightly job keeps `bc-months.json` current; the copy in the repository was fetched on December 4, 2026.
 - **Peak in other years** on Why this date (the ForecastWhy board): each of the last five seasons' peak on one calendar beside this year's, where three or more seasons have enough sightings (Paradise Meadows, Heather Trail and Trophy Meadows have all five), with "Peak lasted 1 to 3 weeks here" and the range past peaks ended in. Other meadows keep the usual timing chart. See Backfill below.
 - **Chart tooltips**: pointing at, tapping or focusing a week on a meadow's chart tints its column and shows that week's people, sightings and last year's count. The weeks are one tab stop (arrow keys, Home, End; Esc closes), each reads its numbers to screen readers, and the chart's summary states the trend and the usual peak in words.
 

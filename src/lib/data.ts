@@ -4,6 +4,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import type {
+  BcMonthsFile,
   ConditionsFile,
   DriveTimesFile,
   HomeAreasFile,
@@ -125,6 +126,11 @@ export function loadCore(): Promise<CoreData> {
 /** This week's records at one meadow, or null before the nightly job has written them. */
 export function loadSightings(meadowId: string): Promise<SightingsFile | null> {
   return load<SightingsFile>(`sightings/${meadowId}.json`, true);
+}
+
+/** Flowering sightings across BC for the last 12 months (the off-season chart), or null before they're fetched. */
+export function loadBcMonths(): Promise<BcMonthsFile | null> {
+  return load<BcMonthsFile>('bc-months.json', true);
 }
 
 /** When peak fell at each meadow in each of the last five seasons, or null before the backfill has written it. */

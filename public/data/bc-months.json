@@ -1,0 +1,66 @@
+{
+  "about": "Plant sightings tagged as flowering on iNaturalist across BC, by month. Fetched December 4, 2026 by the Backfill check; the nightly job keeps it current once switched on.",
+  "updated": "2026-12-04T18:14:18.045Z",
+  "months": [
+    {
+      "month": "2025-12",
+      "count": 99,
+      "lastYear": 116
+    },
+    {
+      "month": "2026-01",
+      "count": 116,
+      "lastYear": 162
+    },
+    {
+      "month": "2026-02",
+      "count": 273,
+      "lastYear": 115
+    },
+    {
+      "month": "2026-03",
+      "count": 1277,
+      "lastYear": 1277
+    },
+    {
+      "month": "2026-04",
+      "count": 2775,
+      "lastYear": 6151
+    },
+    {
+      "month": "2026-05",
+      "count": 3408,
+      "lastYear": 8275
+    },
+    {
+      "month": "2026-06",
+      "count": 3798,
+      "lastYear": 5843
+    },
+    {
+      "month": "2026-07",
+      "count": 4330,
+      "lastYear": 4782
+    },
+    {
+      "month": "2026-08",
+      "count": 2162,
+      "lastYear": 2570
+    },
+    {
+      "month": "2026-09",
+      "count": 742,
+      "lastYear": 1282
+    },
+    {
+      "month": "2026-10",
+      "count": 236,
+      "lastYear": 412
+    },
+    {
+      "month": "2026-11",
+      "count": 100,
+      "lastYear": 182
+    }
+  ]
+}

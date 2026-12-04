@@ -1,12 +1,13 @@
 /** Discover's other states: offline, and out of season ("Resting under snow"). */
+import { Suspense, use } from 'react';
 import { Link } from 'react-router';
-import { Button, Icon, Notice } from '../../ds/components.tsx';
+import { Button, Icon, Notice, SightingsChart } from '../../ds/components.tsx';
 import type { Layout } from '../../app/layout.ts';
-import { photoUrl, refreshData, type CoreData } from '../../lib/data.ts';
+import { loadBcMonths, photoUrl, refreshData, type CoreData } from '../../lib/data.ts';
 import { savedViews, type MeadowView, allViews, byDrive } from '../../lib/derive.ts';
 import type { Settings } from '../../lib/settings.ts';
 import { usuallyPeaks } from '../../lib/bloom.ts';
-import { isoInZone, longDate, shortDate, weekdayShort } from '../../lib/dates.ts';
+import { isoInZone, longDate, monthName, shortDate, weekdayShort } from '../../lib/dates.ts';
 import { cx } from '../../lib/format.ts';
 import { SectionHead } from '../../components/meadows.tsx';
 import { AreaButton } from './panels.tsx';
@@ -104,6 +105,9 @@ export function OffSeason({ data, settings, area, layout }: { data: CoreData; se
             Snow lingers on high trails into summer. Check Avalanche Canada before you go.
           </Notice>
         )}
+        <Suspense fallback={null}>
+          <BcMonths />
+        </Suspense>
         <section aria-labelledby="off-plan">
           <SectionHead id="off-plan" title="Plan next summer" to="/saved" count={saved.length ? 'Saved' : undefined} />
           <ul className="row-list">
@@ -123,5 +127,43 @@ export function OffSeason({ data, settings, area, layout }: { data: CoreData; se
         </section>
       </div>
     </div>
+  );
+}
+
+/**
+ * Flowering sightings across BC by month, this year's 12 against the year before (DiscoverOffSeason board): when
+ * the season peaked, and when it usually picks up again, from the months just past.
+ */
+function BcMonths() {
+  const file = use(loadBcMonths());
+  const months = file?.months ?? [];
+  if (months.length < 2) return null;
+  const last = months[months.length - 1]!;
+  const before = months[months.length - 2]!;
+  const name = (m: string) => monthName(`${m}-01`);
+  const top = months.reduce((a, b) => (b.count > a.count ? b : a));
+  // It picks up in the first month that reached a quarter of the peak, a year ago; only worth saying while it's quiet.
+  const quiet = last.count < top.count / 4;
+  const again = quiet ? months.find((m) => m.count >= top.count / 4) : undefined;
+  const lead = `Peaked in ${name(top.month)}.${again ? ` Picks up again in ${name(again.month)}.` : ''}`;
+  const data = months.map((m) => ({ label: name(m.month).charAt(0), name: `${name(m.month)} ${m.month.slice(0, 4)}`, value: m.count, lastYear: m.lastYear }));
+  return (
+    <section className="off-card off-chart" aria-label="Flowering sightings in BC">
+      <SightingsChart
+        data={data}
+        highlight={months.length - 1}
+        title="Flowering sightings in BC"
+        period="By month"
+        total={last.count.toLocaleString('en-CA')}
+        delta={last.count - before.count}
+        deltaFrom={name(before.month)}
+        unit={['sighting', 'sightings']}
+        stepsLabel="Month by month"
+        ariaLabel={`${lead} ${last.count.toLocaleString('en-CA')} flowering sightings across BC in ${name(last.month)}, against ${last.lastYear.toLocaleString('en-CA')} a year before.`}
+        lead={lead}
+      >
+        <p className="caption muted">From iNaturalist observations across BC</p>
+      </SightingsChart>
+    </section>
   );
 }
