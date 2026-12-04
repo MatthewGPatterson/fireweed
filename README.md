@@ -21,6 +21,7 @@ npm run dev
 | `npm run dev` | Starts the dev server |
 | `npm run build` | Typechecks, then builds into `dist/` |
 | `npm test` | Runs the unit tests |
+| `npm run build:artifact` | Builds a copy to publish as a Claude artifact into `dist-artifact/`: hash routes, relative paths, no service worker or hillshade, and the map's label glyphs packed into `map/glyphs.json` |
 | `npm run data:status -- 2026-07-18` | Works out every meadow's stage for a day and writes `public/data/status.json` |
 
 ## Preview data

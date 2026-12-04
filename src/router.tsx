@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, createHashRouter } from 'react-router';
 import { Shell } from './app/Shell.tsx';
 import { NotFound, RouteError } from './app/Placeholder.tsx';
 import { Discover } from './screens/discover/Discover.tsx';
@@ -16,8 +16,14 @@ import { DirectionsPage, FlowersAllPage, SightingsPage, WhyPage } from './screen
 import { PhotoViewerPage } from './screens/meadow/PhotoViewer.tsx';
 import { WelcomePage } from './screens/welcome/Welcome.tsx';
 
-/** Routes from the build spec's "Screens and routes". Panels, menus and dialogs have no route of their own. */
-export const router = createBrowserRouter(
+/**
+ * Routes from the build spec's "Screens and routes". Panels, menus and dialogs have no route of their own.
+ * Built as a Claude artifact (VITE_TARGET=artifact), the app routes on the hash: the artifact is served under a path
+ * of its own and its frame keeps only the hash.
+ */
+const createRouter = import.meta.env.VITE_TARGET === 'artifact' ? createHashRouter : createBrowserRouter;
+
+export const router = createRouter(
   [
     {
       path: '/',
@@ -59,5 +65,6 @@ export const router = createBrowserRouter(
       ],
     },
   ],
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
+  // Paths sit under the site's base (/fireweed/ on GitHub Pages); hash routes start at the hash, whatever the base.
+  { basename: import.meta.env.VITE_TARGET === 'artifact' ? '/' : import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

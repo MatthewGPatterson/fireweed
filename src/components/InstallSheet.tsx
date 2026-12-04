@@ -13,7 +13,8 @@ export function InstallOffer() {
   useEffect(() => {
     const onFirst = () => {
       keepStorage();
-      if (isInstalled() || getSettings().installAsked) return;
+      // An artifact preview can't be installed as the app.
+      if (import.meta.env.VITE_TARGET === 'artifact' || isInstalled() || getSettings().installAsked) return;
       setSetting('installAsked', true);
       // Without an install prompt or Safari's Share menu there's nothing to offer.
       if (canPrompt || isAppleMobile()) setOpen(true);

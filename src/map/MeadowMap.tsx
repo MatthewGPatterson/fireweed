@@ -24,14 +24,35 @@ import { clusterPoints, CLUSTER_PX, NO_CLUSTER_ZOOM } from './cluster.ts';
 // Bundled apps can't find MapLibre's worker beside its module, so point to the copy Vite emits.
 maplibregl.setWorkerUrl(workerUrl);
 
+/**
+ * A Claude artifact serves no .pbf files, so its build packs the label glyphs into map/glyphs.json (base64 by
+ * "fontstack/range"), and the map reads them through this protocol instead of fetching map/fonts/.
+ */
+const PACKED_GLYPHS = import.meta.env.VITE_TARGET === 'artifact';
+if (PACKED_GLYPHS) {
+  let packed: Promise<Record<string, string>> | null = null;
+  maplibregl.addProtocol('fwglyphs', async (params) => {
+    packed ??= fetch(local('map/glyphs.json')).then((r) => r.json() as Promise<Record<string, string>>);
+    const key = decodeURIComponent(params.url.slice('fwglyphs://'.length));
+    const b64 = (await packed)[key];
+    if (!b64) throw new Error(`No glyphs for ${key}`);
+    return { data: Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)).buffer };
+  });
+}
+
 const KEY = import.meta.env.VITE_PROTOMAPS_KEY;
 const TERRAIN = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+/** A Claude artifact can't load outside tiles, so its build draws the map without hillshade. */
+const HILLSHADE = import.meta.env.VITE_TARGET !== 'artifact';
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 const NATURAL_EARTH = '<a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>';
 
-/** The app's own files, as absolute URLs (MapLibre resolves glyph templates against the style, not the page). */
+/**
+ * The app's own files, as absolute URLs (MapLibre resolves glyph templates against the style, not the page). Only
+ * the base is resolved, against the page, so a relative base works and {fontstack} and {range} stay unencoded.
+ */
 function local(path: string): string {
-  return `${window.location.origin}${import.meta.env.BASE_URL}${path}`;
+  return `${new URL(import.meta.env.BASE_URL, document.baseURI).href}${path}`;
 }
 
 interface Palette {
@@ -164,9 +185,13 @@ function baseStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
   const homeName = home ? home.routedFrom.replace(/^Downtown /, '') : null;
   const style: StyleSpecification = {
     version: 8,
-    glyphs: KEY ? 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf' : local('map/fonts/{fontstack}/{range}.pbf'),
+    glyphs: KEY
+      ? 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf'
+      : PACKED_GLYPHS
+        ? 'fwglyphs://{fontstack}/{range}'
+        : local('map/fonts/{fontstack}/{range}.pbf'),
     sources: {
-      dem: { type: 'raster-dem', tiles: [TERRAIN], encoding: 'terrarium', tileSize: 256, maxzoom: 13, attribution: 'Terrain: Mapzen Terrain Tiles on AWS' },
+      ...(HILLSHADE ? { dem: { type: 'raster-dem' as const, tiles: [TERRAIN], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 13, attribution: 'Terrain: Mapzen Terrain Tiles on AWS' } } : {}),
       places: {
         type: 'geojson',
         data: {
@@ -206,11 +231,11 @@ function baseStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
     const base = basemapLayers('protomaps', flavor, { lang: 'en' }).filter((l) => l.id !== 'background');
     // Relief sits on the land and under water, roads and labels.
     const at = base.findIndex((l) => l.id === 'water');
-    style.layers.push(...base.slice(0, at < 0 ? 1 : at), hillshade, ...base.slice(at < 0 ? 1 : at));
+    style.layers.push(...base.slice(0, at < 0 ? 1 : at), ...(HILLSHADE ? [hillshade] : []), ...base.slice(at < 0 ? 1 : at));
   } else {
     style.sources.base = { type: 'geojson', data: local('map/bc.geojson'), attribution: NATURAL_EARTH };
     const ne = naturalEarthLayers(c, homeName);
-    style.layers.push(hillshade, ...ne.below, ...ne.above);
+    style.layers.push(...(HILLSHADE ? [hillshade] : []), ...ne.below, ...ne.above);
   }
   style.layers.push(
     { id: 'home-dot', type: 'circle', source: 'places', paint: { 'circle-radius': 5, 'circle-color': c.ink, 'circle-stroke-color': c.land, 'circle-stroke-width': 2 } },

@@ -25,4 +25,5 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // The service worker keeps the app and the last bloom data on the device, and updates itself on the next visit.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) registerSW({ immediate: true });
+// Not in a Claude artifact, whose sandboxed frame refuses service workers.
+if (import.meta.env.PROD && import.meta.env.VITE_TARGET !== 'artifact' && 'serviceWorker' in navigator) registerSW({ immediate: true });

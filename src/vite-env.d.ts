@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly VITE_PROTOMAPS_KEY?: string;
   /** Where Send feedback posts its note as JSON, such as a form service's endpoint. Without one, notes aren't sent. */
   readonly VITE_FEEDBACK_URL?: string;
+  /** "artifact" when built to publish as a Claude artifact: hash routes, no service worker. */
+  readonly VITE_TARGET?: string;
 }
 
 interface ImportMeta {
