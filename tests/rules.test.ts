@@ -101,7 +101,7 @@ describe('the sightings chart', () => {
   it('reads each week the way the design board words it, with the trend and usual peak as its summary', () => {
     const v = { meadow: meadows.find((m) => m.id === 'mits')!, timing: timing.mits!, weekly: weekly.mits!, status: statusOn(input('mits'), '2026-07-18') } as MeadowView;
     const { data, summary } = chartWeeks(v, '2026-07-18');
-    const text = data.map(chartWeekText);
+    const text = data.map((d) => chartWeekText(d));
     expect(text[0]).toBe('Week of June 8: 0 people, last year 0');
     expect(text[5]).toBe('This week, July 13: 11 people posted 146 sightings, last year 5 people');
     expect(text[6]).toBe('Week of July 20: last year 8 people');

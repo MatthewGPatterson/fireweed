@@ -363,32 +363,46 @@ export interface SightingsChartProps {
   lead?: ReactNode;
   /** The chart's text summary. Defaults to the trend in words (see chartTrend). */
   ariaLabel?: string;
+  /** What the bars count, one and many: people by default, or sightings. */
+  unit?: [string, string];
+  /** What the change is measured from: "last week" by default, or a month ("October"). */
+  deltaFrom?: string;
+  /** The steps' name for screen readers: "Week by week" by default. */
+  stepsLabel?: string;
   className?: string;
   /** Extra content under the lead, such as the source line. */
   children?: ReactNode;
 }
 
 function niceStep(mx: number): number {
-  for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * 3 >= mx) return s;
-  return 1000;
+  for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000]) if (s * 3 >= mx) return s;
+  return 100000;
 }
+
+/** Axis numbers stay short: 1500 is "1.5k". */
+const tickText = (n: number) => (n >= 1000 ? `${n / 1000}k` : String(n));
 
 const PLOT_W = 318;
 const PLOT_H = 124;
 const pctX = (x: number) => `${(x / PLOT_W) * 100}%`;
 const pctY = (y: number) => `${(y / PLOT_H) * 100}%`;
+const PEOPLE: [string, string] = ['person', 'people'];
 const peopleWord = (n: number) => `${n} ${n === 1 ? 'person' : 'people'}`;
+const unitWord = (n: number, unit: [string, string]) => `${n.toLocaleString('en-CA')} ${n === 1 ? unit[0] : unit[1]}`;
 const sightingsWord = (n: number) => `${n} ${n === 1 ? 'sighting' : 'sightings'}`;
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-/** One week in words, as its column reads to screen readers: "Week of June 8: 0 people, last year 0". */
-export function chartWeekText(d: SightingsChartDatum): string {
+/**
+ * One step in words, as its column reads to screen readers: "Week of June 8: 0 people, last year 0", or with
+ * another unit, "December 2025: 10 sightings, last year 8".
+ */
+export function chartWeekText(d: SightingsChartDatum, unit: [string, string] = PEOPLE): string {
   const name = d.name ?? d.label;
-  if (d.future || d.value == null) return d.lastYear != null ? `${name}: last year ${peopleWord(d.lastYear)}` : `${name}: no count yet`;
+  if (d.future || d.value == null) return d.lastYear != null ? `${name}: last year ${unitWord(d.lastYear, unit)}` : `${name}: no count yet`;
   const posted = d.sightings != null && d.value > 0;
-  const now = posted ? `${peopleWord(d.value)} posted ${sightingsWord(d.sightings!)}` : peopleWord(d.value);
+  const now = posted ? `${peopleWord(d.value)} posted ${sightingsWord(d.sightings!)}` : unitWord(d.value, unit);
   if (d.lastYear == null) return `${name}: ${now}`;
-  return `${name}: ${now}, last year ${posted ? peopleWord(d.lastYear) : d.lastYear}`;
+  return `${name}: ${now}, last year ${posted ? unitWord(d.lastYear, unit) : d.lastYear.toLocaleString('en-CA')}`;
 }
 
 /** The trend in words, the chart's text summary (build spec: Accessibility, "Charts get a text summary"). */
@@ -422,6 +436,8 @@ export function chartTrend(data: SightingsChartDatum[], hi: number): string {
  */
 export function SightingsChart(props: SightingsChartProps) {
   const { data, title, period, total, delta, totalLabel, peak, peakLabel, thisLabel, lastLabel, lead, ariaLabel, className, children } = props;
+  const unit = props.unit ?? PEOPLE;
+  const from = props.deltaFrom ?? 'last week';
   const n = Math.max(1, data.length);
   const W = PLOT_W;
   const X0 = 22;
@@ -477,7 +493,13 @@ export function SightingsChart(props: SightingsChartProps) {
   }
   const summary = ariaLabel ?? chartTrend(data, hi);
   const deltaText =
-    delta == null ? null : delta > 0 ? `Up ${delta} from last week` : delta < 0 ? `Down ${-delta} from last week` : 'Same as last week';
+    delta == null
+      ? null
+      : delta > 0
+        ? `Up ${delta.toLocaleString('en-CA')} from ${from}`
+        : delta < 0
+          ? `Down ${(-delta).toLocaleString('en-CA')} from ${from}`
+          : `Same as ${from}`;
   const moveTo = (e: KeyboardEvent<HTMLDivElement>) => {
     const last = data.length - 1;
     const to = e.key === 'ArrowRight' ? Math.min(last, stop + 1) : e.key === 'ArrowLeft' ? Math.max(0, stop - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : null;
@@ -570,7 +592,7 @@ export function SightingsChart(props: SightingsChartProps) {
         <div
           className="fw-chart-weeks"
           role="toolbar"
-          aria-label="Week by week"
+          aria-label={props.stepsLabel ?? 'Week by week'}
           onKeyDown={moveTo}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setShown(null);
@@ -585,7 +607,7 @@ export function SightingsChart(props: SightingsChartProps) {
               type="button"
               className="fw-chart-week"
               tabIndex={i === stop ? 0 : -1}
-              aria-label={chartWeekText(d)}
+              aria-label={chartWeekText(d, unit)}
               style={{ left: pctX(X0 + slot * i), width: pctX(slot) }}
               onFocus={() => {
                 setStop(i);
@@ -603,7 +625,7 @@ export function SightingsChart(props: SightingsChartProps) {
               <span className="fw-chart-tip-row body-sm">
                 <span className={cx('fw-chart-tip-key', tip === hi && 'is-hi')} />
                 <span>
-                  <strong className="fw-num">{td.value}</strong> {td.value === 1 ? 'person' : 'people'}
+                  <strong className="fw-num">{td.value.toLocaleString('en-CA')}</strong> {td.value === 1 ? unit[0] : unit[1]}
                   {td.sightings != null && td.value > 0 && <span className="fw-muted"> · {sightingsWord(td.sightings)}</span>}
                 </span>
               </span>
@@ -612,7 +634,7 @@ export function SightingsChart(props: SightingsChartProps) {
               <span className="fw-chart-tip-row body-sm">
                 <span className="fw-chart-tip-key is-last" />
                 <span>
-                  <strong className="fw-num">{td.lastYear}</strong> {lowerFirst(lastLabel ?? 'Last year')}
+                  <strong className="fw-num">{td.lastYear.toLocaleString('en-CA')}</strong> {lowerFirst(lastLabel ?? 'Last year')}
                 </span>
               </span>
             )}
@@ -643,7 +665,7 @@ function ChartLabels(props: {
     <div className="fw-chart-labels" aria-hidden="true">
       {[107.5, 75.5, 43.5, 11.5].map((y, i) => (
         <span key={y} className="fw-chart-ytick" style={{ top: pctY(y), width: pctX(16) }}>
-          {i * step}
+          {tickText(i * step)}
         </span>
       ))}
       {data.map((d, i) => (
