@@ -1,0 +1,33 @@
+# Photo candidates for the meadows without a photo, from iNaturalist and Wikimedia Commons under open licences.
+# Commits nothing: the previews and candidates.json come back as the run's "photo-candidates" artifact.
+#   Actions > Photos > Run workflow
+name: Photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      meadows:
+        description: Meadow ids, space-separated. Leave empty for every meadow without a photo.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Find candidates
+        env:
+          MEADOWS: ${{ inputs.meadows }}
+        run: node scripts/photos/candidates.ts $MEADOWS
+      - uses: actions/upload-artifact@v5
+        with:
+          name: photo-candidates
+          path: out/
+          retention-days: 7
