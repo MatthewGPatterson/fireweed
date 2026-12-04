@@ -489,19 +489,51 @@ kbd {
   align-items: flex-start;
   gap: 16px;
 }
-.settings-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  margin-top: 12px;
+
+/* ---------- Accessibility settings ---------- */
+
+/* Reduce motion, from Settings or the device: no easing, no press scaling. The map checks it too. */
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  scroll-behavior: auto !important;
 }
-.settings-select {
-  height: 48px;
-  max-width: 420px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
+html[data-motion='reduce'] :is(.fw-btn, .fw-iconbtn):active {
+  transform: none;
+}
+
+/* Stronger outlines: cards, fields and buttons get a clear edge. Focus rings still win. */
+html[data-outlines='strong']
+  :is(
+    .meadow-card,
+    .row-list,
+    .set-list,
+    .set-card,
+    .note-card,
+    .plan-item,
+    .past-trip,
+    .next-trip,
+    .more-row,
+    .more-card,
+    .empty-state,
+    .stage-counts,
+    .weekend-card,
+    .m-card,
+    .map-meadow-card,
+    .area-picker,
+    .locate-row,
+    .plan-card,
+    .plan-day,
+    .fb-input,
+    .fw-chip,
+    .fw-btn,
+    .fw-iconbtn,
+    .fw-seg,
+    .fw-status,
+    .dialog
+  ):not(:focus-visible) {
+  outline: 1.5px solid var(--line-strong);
+  outline-offset: -1.5px;
 }

@@ -10,6 +10,7 @@ import { badgeStage, likelyStageOn, stageSpan } from '../../lib/bloom.ts';
 import { addDays, daysBetween, dayOfMonth, shortDate, weekdayName, weekdayShort } from '../../lib/dates.ts';
 import { cx, driveTime } from '../../lib/format.ts';
 import type { ForecastDay, Stage } from '../../lib/types.ts';
+import { convertText, temp } from '../../lib/units.ts';
 import './plan.css';
 
 /** How far ahead a plan can go: the rest of a summer's flowering, about eight weeks. */
@@ -107,7 +108,7 @@ function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaNa
           <p className="body-sm">
             <Icon name="sun" size={18} />
             {f && f.high != null
-              ? `${f.summary ? `${f.summary}, ` : ''}${f.high}° ${v.facts?.weatherWhere ?? 'up top'}`
+              ? `${f.summary ? `${f.summary}, ` : ''}${temp(f.high)} ${v.facts?.weatherWhere ?? 'up top'}`
               : `Forecast from about ${shortDate(addDays(day, -5))}`}
           </p>
           {(f?.bestLight || v.facts?.planTip) && (
@@ -130,7 +131,7 @@ function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaNa
         <p className="body-sm">
           <Icon name="car" size={18} />
           <span className="grow muted">{v.facts?.lastStretch?.label ?? 'Trailhead'}</span>
-          <span className="plan-drive-value">{v.facts?.lastStretch?.value ?? v.meadow.trailhead.name}</span>
+          <span className="plan-drive-value">{v.facts?.lastStretch ? convertText(v.facts.lastStretch.value) : v.meadow.trailhead.name}</span>
         </p>
       </section>
 
@@ -160,10 +161,10 @@ function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaNa
 
 function DayButton({ day, f, selected, onPick }: { day: string; f?: ForecastDay; selected: boolean; onPick: () => void }) {
   return (
-    <button type="button" className={cx('plan-day', selected && 'is-selected')} aria-pressed={selected} onClick={onPick} aria-label={`${weekdayName(day)} ${shortDate(day)}${f?.high != null ? `, high ${f.high}°` : ''}`}>
+    <button type="button" className={cx('plan-day', selected && 'is-selected')} aria-pressed={selected} onClick={onPick} aria-label={`${weekdayName(day)} ${shortDate(day)}${f?.high != null ? `, high ${temp(f.high)}` : ''}`}>
       <span className="caption">{weekdayShort(day)}</span>
       <span className="plan-day-num">{dayOfMonth(day)}</span>
-      <span className="caption plan-day-temp">{f?.high != null ? `${f.high}°` : '–'}</span>
+      <span className="caption plan-day-temp">{f?.high != null ? temp(f.high) : '–'}</span>
     </button>
   );
 }

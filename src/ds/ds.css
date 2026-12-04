@@ -210,6 +210,6 @@ button.fw-pin { cursor: pointer; }
 
 /* Reduced motion: no press scaling or colour easing. */
 @media (prefers-reduced-motion: reduce) {
-  .fw-btn, .fw-iconbtn { transition: none; }
-  .fw-btn:active, .fw-iconbtn:active { transform: none; }
+  html:not([data-motion="full"]) :is(.fw-btn, .fw-iconbtn) { transition: none; }
+  html:not([data-motion="full"]) :is(.fw-btn, .fw-iconbtn):active { transform: none; }
 }

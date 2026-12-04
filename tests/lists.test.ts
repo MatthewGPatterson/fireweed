@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { CoreData } from '../src/lib/data.ts';
 import { discoverLists, findView, peakNotSaved, planViews, savedViews, stageOnDay } from '../src/lib/derive.ts';
-import { getSettings, setSetting, togglePlan, type Settings } from '../src/lib/settings.ts';
+import { DEFAULTS, getSettings, setSetting, togglePlan, type Settings } from '../src/lib/settings.ts';
 import { comingLine, untilLine } from '../src/components/meadows.tsx';
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(process.cwd(), 'public', 'data', name), 'utf8')) as T;
@@ -21,7 +21,7 @@ const data: CoreData = {
   conditions: read('conditions.json'),
 };
 const asOf = data.status.asOf;
-const base: Settings = { homeArea: 'vancouver', maxDrive: 480, appearance: 'device', saved: [], hidden: [], plans: [] };
+const base: Settings = { ...DEFAULTS, homeArea: 'vancouver', maxDrive: 480 };
 const view = (id: string, s: Settings = base) => findView(data, s, id)!;
 
 describe('the lists behind Discover', () => {
@@ -97,5 +97,22 @@ describe('plans kept on the device', () => {
     expect(JSON.parse(localStorage.getItem('fireweed.plans')!)).toHaveLength(2);
     expect(togglePlan('trophy', '2026-08-01')).toBe(false);
     expect(getSettings().plans).toEqual([{ meadowId: 'mits', date: '2026-07-18' }]);
+  });
+});
+
+describe('units', async () => {
+  const { convertText, dist, height, temp } = await import('../src/lib/units.ts');
+  it('converts distances, heights and temperatures', () => {
+    expect(dist(12, 'imperial')).toBe('7.5 mi');
+    expect(height(300, 'imperial')).toBe('985 ft');
+    expect(temp(18, 'imperial')).toBe('64°');
+    expect(height(1938, 'metric')).toBe('1,938 m');
+  });
+  it('rewrites distances inside sentences', () => {
+    expect(convertText('1 to 12 km return', 'imperial')).toBe('0.6 to 7.5 mi return');
+    expect(convertText('About 2,000 to 2,600 m', 'imperial')).toBe('About 6,560 to 8,530 ft');
+    expect(convertText('Lodge shuttle or 16 km hike', 'imperial')).toBe('Lodge shuttle or 9.9 mi hike');
+    expect(convertText('High-clearance 4×4 only', 'imperial')).toBe('High-clearance 4×4 only');
+    expect(convertText('1,938 m', 'metric')).toBe('1,938 m');
   });
 });

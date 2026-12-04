@@ -1,13 +1,14 @@
 import { createBrowserRouter } from 'react-router';
 import { Shell } from './app/Shell.tsx';
 import { NotFound, Placeholder, RouteError } from './app/Placeholder.tsx';
-import { SettingsPreview } from './app/SettingsPreview.tsx';
 import { Discover } from './screens/discover/Discover.tsx';
 import { MapScreen } from './screens/discover/MapScreen.tsx';
 import { MeadowPage } from './screens/meadow/MeadowPage.tsx';
 import { PlanVisit } from './screens/plan/PlanVisit.tsx';
 import { ComingPage, PeakNowPage } from './screens/lists/Lists.tsx';
 import { PlanTripPage, SavedPage } from './screens/saved/Saved.tsx';
+import { FeedbackPage, SettingsPage, SettingsSubPage } from './screens/settings/Settings.tsx';
+import { AboutPage } from './screens/about/About.tsx';
 
 /** Routes from the build spec's "Screens and routes". Screens not built yet show a placeholder. */
 export const router = createBrowserRouter(
@@ -37,10 +38,10 @@ export const router = createBrowserRouter(
         { path: 'trails/:trailId', element: <Placeholder title="Trail" /> },
         { path: 'flowers/:speciesId', element: <Placeholder title="Flower" /> },
         { path: 'saved', element: <SavedPage /> },
-        { path: 'settings', element: <SettingsPreview /> },
-        { path: 'settings/:page', element: <Placeholder title="Settings" /> },
-        { path: 'about/:page', element: <Placeholder title="About and legal" /> },
-        { path: 'feedback', element: <Placeholder title="Send feedback" /> },
+        { path: 'settings', element: <SettingsPage /> },
+        { path: 'settings/:page', element: <SettingsSubPage /> },
+        { path: 'about/:page', element: <AboutPage /> },
+        { path: 'feedback', element: <FeedbackPage /> },
         { path: 'welcome', element: <Placeholder title="Welcome" /> },
         { path: '*', element: <NotFound /> },
       ],

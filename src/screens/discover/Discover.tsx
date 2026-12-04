@@ -250,7 +250,7 @@ function EmptyList({ filter }: { filter: Filter }) {
   return (
     <div className="empty-list body muted">
       <p>{text}</p>
-      <Link to="/settings" className="text-link">
+      <Link to="/settings/drive-time" className="text-link">
         Change your drive time <Icon name="arrow-right" size={16} />
       </Link>
     </div>

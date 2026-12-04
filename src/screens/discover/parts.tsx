@@ -17,7 +17,7 @@ export const FILTERS: { id: Filter; label: string; title: string }[] = [
 
 export function AreaPicker({ label, tone = 'surface' }: { label: string; tone?: 'surface' | 'glass' }) {
   return (
-    <Link to="/settings" className={cx('area-picker label', tone === 'glass' && 'is-glass')} aria-label={`${label}. Change home area`}>
+    <Link to="/settings/home-area" className={cx('area-picker label', tone === 'glass' && 'is-glass')} aria-label={`${label}. Change home area`}>
       <Icon name="map-pin" size={20} />
       <span>{label}</span>
       <Icon name="chevron-down" size={18} />

@@ -1,4 +1,5 @@
 /** The meadow page's sections, shared by every size. */
+import { convertText } from '../../lib/units.ts';
 import { Suspense, use, useMemo } from 'react';
 import { Link } from 'react-router';
 import { BloomMeter, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
@@ -117,7 +118,7 @@ const FACT_ICONS: Record<string, IconName> = { mountain: 'mountain', footprints:
 export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string }) {
   const rows: { icon: IconName; label: string; value: string; to?: string }[] = v.facts?.rows.length
     ? v.facts.rows.map((r) => {
-        const row: { icon: IconName; label: string; value: string; to?: string } = { icon: FACT_ICONS[r.icon] ?? 'map-pin', label: r.label, value: r.value };
+        const row: { icon: IconName; label: string; value: string; to?: string } = { icon: FACT_ICONS[r.icon] ?? 'map-pin', label: r.label, value: convertText(r.value) };
         if (r.to === 'trails') row.to = `/meadows/${v.meadow.id}/trails`;
         return row;
       })

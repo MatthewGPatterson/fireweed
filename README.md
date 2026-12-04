@@ -30,6 +30,10 @@ Until the nightly job exists, the app runs on **Saturday, July 18, 2026**, the d
 - **Real:** meadows, home areas, drive times, usual timing, people and sightings per week, species and trails (from the export kit), and every stage, which `scripts/build-status.ts` works out with the bloom rules.
 - **Samples from the designs:** `meadow-flowers.json`, `conditions.json` and `sightings/*.json`. They show what the nightly job will write, and their `about` field says so. Replace them when the job runs.
 
+## Feedback
+
+Send feedback posts `{ about, meadow, note, page, sentAt }` as JSON to `VITE_FEEDBACK_URL`. Put the endpoint of a form service that accepts JSON (Formspree, Basin and the like) in `.env.local`, or set it as a repository variable for the Pages build. Without it, nothing leaves the browser.
+
 ## Map
 
 The map is MapLibre GL. With a Protomaps key, it draws the Protomaps basemap in Fireweed's colours; without one it shows terrain relief from AWS Terrain Tiles, your home area and the meadow pins. Put the key in `.env.local` as `VITE_PROTOMAPS_KEY=…` for local work, and as a repository variable called `PROTOMAPS_KEY` for the Pages build. Protomaps' hosted tiles are free for non-commercial use; limit the key to your site's domain.
@@ -61,7 +65,12 @@ The workflow builds with the repository name as the base path and writes a page 
 - **Saved**: saved meadows sorted by bloom, plans coming up and past trips (Meadows and Plans tabs on phone), the empty states, and **Plan a trip**, which picks a meadow and opens Plan a visit on it.
 - Plans: Plan a visit pages through the next eight weeks five days at a time and has **Save to my plans**. The designs show plans on Saved but no control that makes one, so this is the smallest addition that does; plans live in the browser like saved meadows.
 
-Settings is a stand-in with Appearance, home area and drive time. The other screens in the spec are next; their routes show a placeholder for now.
+- **Settings**: home area (with Use my location), drive time with the number of meadows each limit reaches, units, appearance and the **Accessibility** page (Reduce motion, Bolder map labels, Stronger outlines, each following the device until changed). Phone opens each preference as a page; wider windows open it as a dialog over Settings.
+- **About and legal**: How bloom status works, Privacy and data, the accessibility statement, privacy policy, terms and licences. The statement, policy and terms are marked as samples until they're settled before release.
+- **Send feedback**, with "Report a wrong status" filling in the topic and meadow. Set `VITE_FEEDBACK_URL` to a form service's endpoint and Send posts the note there as JSON; without it, the form says nothing is sent.
+- Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
+
+The other screens in the spec are next; their routes show a placeholder for now.
 
 ## Code map
 

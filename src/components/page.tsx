@@ -5,6 +5,17 @@ import { Icon, IconButton, type IconName } from '../ds/components.tsx';
 import { cx } from '../lib/format.ts';
 import './components.css';
 
+/** Sets the tab title while a page is open. */
+export function useTitle(title: string, enabled = true): void {
+  useEffect(() => {
+    if (!enabled) return;
+    document.title = `${title} · Fireweed`;
+    return () => {
+      document.title = 'Fireweed';
+    };
+  }, [title, enabled]);
+}
+
 /** Goes back when there is somewhere to go back to in Fireweed, else to `fallback`. */
 export function useBack(fallback = '/'): () => void {
   const navigate = useNavigate();

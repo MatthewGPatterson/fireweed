@@ -8,11 +8,18 @@ import { loadCore, photoUrl } from '../lib/data.ts';
 import { useSettings } from '../lib/settings.ts';
 import { badgeStage, STAGE_WORD } from '../lib/bloom.ts';
 import { cx } from '../lib/format.ts';
+import { clearToast, useToast } from '../lib/toast.ts';
+import { notePage } from '../lib/history.ts';
+import { Toast } from '../components/page.tsx';
 
 /** The page frame: skip link, the navigation for the window size, and the screen. */
 export function Shell() {
   const layout = useLayout();
+  const { pathname, search } = useLocation();
   useSlashToSearch();
+  useEffect(() => {
+    if (!pathname.startsWith('/feedback')) notePage(pathname + search);
+  }, [pathname, search]);
   return (
     <div className={cx('shell', `layout-${layout}`, DEMO_DATE && 'has-banner')}>
       <a className="skip-link label" href="#content">
@@ -27,8 +34,16 @@ export function Shell() {
         </main>
       </div>
       {hasBottomNav(layout) && <BottomNav layout={layout} />}
+      <ToastHost />
     </div>
   );
+}
+
+/** Toasts a screen leaves behind as it moves on, such as "Thanks. Your feedback is on its way". */
+function ToastHost() {
+  const t = useToast();
+  if (!t) return null;
+  return <Toast key={t.id} text={t.text} {...(t.undo ? { onUndo: t.undo } : {})} onDone={clearToast} />;
 }
 
 function DemoBanner() {

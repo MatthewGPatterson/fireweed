@@ -16,6 +16,7 @@ import type { MeadowView } from '../lib/derive.ts';
 import { badgeStage, STAGE_WORD, BADGE_STAGES } from '../lib/bloom.ts';
 import { photoUrl } from '../lib/data.ts';
 import { cx } from '../lib/format.ts';
+import { boldMapLabels, reduceMotion, useSettings } from '../lib/settings.ts';
 import { useTheme, type Theme } from './useTheme.ts';
 
 // Bundled apps can't find MapLibre's worker beside its module, so point to the copy Vite emits.
@@ -151,7 +152,12 @@ function naturalEarthLayers(c: Palette, homeName: string | null): { below: Layer
   };
 }
 
-function buildStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
+function buildStyle(theme: Theme, home: HomeArea | null, bold = false): StyleSpecification {
+  const style = baseStyle(theme, home);
+  return bold ? boldenLabels(style) : style;
+}
+
+function baseStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
   const c = palette(theme);
   const homeName = home ? home.routedFrom.replace(/^Downtown /, '') : null;
   const style: StyleSpecification = {
@@ -217,8 +223,25 @@ function buildStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
   return style;
 }
 
+/** Settings' Reduce motion, or the device's when Settings follows it: no fly-overs. */
 function reducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  return reduceMotion();
+}
+
+/** Bolder map labels: medium weight and a wider halo on every label. */
+function boldenLabels(style: StyleSpecification): StyleSpecification {
+  for (const layer of style.layers) {
+    if (layer.type !== 'symbol') continue;
+    const layout = (layer.layout ?? {}) as Record<string, unknown>;
+    const font = layout['text-font'];
+    if (Array.isArray(font)) layout['text-font'] = font.map((f) => (typeof f === 'string' ? f.replace(/ Regular$/, ' Medium').replace(/ Italic$/, ' Medium') : f));
+    const paint = (layer.paint ?? {}) as Record<string, unknown>;
+    if (layout['text-field'] != null) {
+      paint['text-halo-width'] = 2.4;
+      layer.paint = paint as typeof layer.paint;
+    }
+  }
+  return style;
 }
 
 export interface MeadowMapProps {
@@ -239,6 +262,7 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
   const [failed, setFailed] = useState(false);
   const theme = useTheme();
+  const bold = boldMapLabels(useSettings());
   const fitted = useRef(false);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -250,7 +274,7 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
     try {
       m = new maplibregl.Map({
         container: box.current,
-        style: buildStyle(theme, home),
+        style: buildStyle(theme, home, bold),
         center: [home?.lon ?? -121.5, home?.lat ?? 50.2],
         zoom: 5.4,
         attributionControl: { compact: true },
@@ -282,12 +306,12 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Restyle on theme or home-area change.
+  // Restyle on theme, home-area or label-weight change.
   useEffect(() => {
     const m = map.current;
     if (!m) return;
-    m.setStyle(buildStyle(theme, home), { diff: false });
-  }, [theme, home]);
+    m.setStyle(buildStyle(theme, home, bold), { diff: false });
+  }, [theme, home, bold]);
 
   // Pins follow the list.
   useEffect(() => {

@@ -8,7 +8,7 @@ import { Icon, IconButton, SegmentedControl, StatusGlyph } from '../../ds/compon
 import { useLayout, type Layout } from '../../app/layout.ts';
 import { Dialog } from '../../components/Dialog.tsx';
 import { driveText, MeadowCard, MeadowRow, SectionHead, untilLine } from '../../components/meadows.tsx';
-import { ButtonLink, PageTitle, Toast } from '../../components/page.tsx';
+import { ButtonLink, PageTitle, Toast, useTitle } from '../../components/page.tsx';
 import { loadCore, photoUrl } from '../../lib/data.ts';
 import { peakNotSaved, planViews, savedViews, type MeadowView, type PlanView } from '../../lib/derive.ts';
 import { toggleSaved, useSettings } from '../../lib/settings.ts';
@@ -16,7 +16,7 @@ import { badgeStage } from '../../lib/bloom.ts';
 import { addDays, dayOfMonth, longDate, monthName, shortDate, weekdayName, weekdayShort } from '../../lib/dates.ts';
 import { countWord, cx } from '../../lib/format.ts';
 import type { Stage } from '../../lib/types.ts';
-import { useTitle } from '../lists/Lists.tsx';
+import { temp } from '../../lib/units.ts';
 import './saved.css';
 
 export function SavedPage() {
@@ -280,7 +280,7 @@ function planLink(p: PlanView): string {
 function weatherText(p: PlanView): string | null {
   const f = p.forecast;
   if (!f || f.high == null) return null;
-  return `${f.summary ? `${f.summary}, ` : ''}${f.high}°`;
+  return `${f.summary ? `${f.summary}, ` : ''}${temp(f.high)}`;
 }
 
 function PlanItem({ p }: { p: PlanView }) {

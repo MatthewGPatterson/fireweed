@@ -28,6 +28,7 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
           VITE_PROTOMAPS_KEY: ${{ vars.PROTOMAPS_KEY }}
+          VITE_FEEDBACK_URL: ${{ vars.FEEDBACK_URL }}
       - run: node scripts/pages-routes.ts
       - uses: actions/upload-pages-artifact@v3
         with:

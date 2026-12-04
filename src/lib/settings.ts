@@ -5,6 +5,12 @@
 import { useSyncExternalStore } from 'react';
 
 export type Appearance = 'device' | 'light' | 'dark';
+export type Units = 'metric' | 'imperial';
+/** Match my device, Reduce motion (no map fly-overs or moving charts) or Full motion whatever the device says. */
+export type Motion = 'device' | 'reduce' | 'full';
+
+/** Drive time's "Any distance", stored as a limit no drive reaches. */
+export const ANY_DRIVE = 100000;
 
 /** A trip someone planned: a meadow and a day. */
 export interface Plan {
@@ -21,9 +27,31 @@ export interface Settings {
   saved: string[];
   hidden: string[];
   plans: Plan[];
+  units: Units;
+  motion: Motion;
+  /** null follows the device (more contrast); true or false once someone sets it. */
+  boldLabels: boolean | null;
+  strongOutlines: boolean | null;
+  /** Whether the home area came from the device's location or was picked from the list. */
+  homeAreaFrom: 'pick' | 'location';
+  /** First run is done: Welcome, then home area and drive time, then the location prompt. */
+  welcomed: boolean;
 }
 
-const DEFAULTS: Settings = { homeArea: 'vancouver', maxDrive: 480, appearance: 'device', saved: [], hidden: [], plans: [] };
+export const DEFAULTS: Settings = {
+  homeArea: 'vancouver',
+  maxDrive: 480,
+  appearance: 'device',
+  saved: [],
+  hidden: [],
+  plans: [],
+  units: 'metric',
+  motion: 'device',
+  boldLabels: null,
+  strongOutlines: null,
+  homeAreaFrom: 'pick',
+  welcomed: false,
+};
 const PREFIX = 'fireweed.';
 const listeners = new Set<() => void>();
 
@@ -40,14 +68,9 @@ function read<K extends keyof Settings>(key: K): Settings[K] {
 let snapshot: Settings = load();
 
 function load(): Settings {
-  return {
-    homeArea: read('homeArea'),
-    maxDrive: read('maxDrive'),
-    appearance: read('appearance'),
-    saved: read('saved'),
-    hidden: read('hidden'),
-    plans: read('plans'),
-  };
+  const out = {} as Record<keyof Settings, unknown>;
+  for (const key of Object.keys(DEFAULTS) as (keyof Settings)[]) out[key] = read(key);
+  return out as unknown as Settings;
 }
 
 export function getSettings(): Settings {
@@ -62,6 +85,7 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
   }
   snapshot = { ...snapshot, [key]: value };
   if (key === 'appearance') applyAppearance(value as Appearance);
+  if (key === 'motion' || key === 'strongOutlines') applyAccessibility(snapshot);
   listeners.forEach((l) => l());
 }
 
@@ -110,3 +134,37 @@ export function applyAppearance(a: Appearance): void {
   if (a === 'device') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', a);
 }
+
+const media = (q: string): boolean => (typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(q).matches : false);
+
+export function deviceReducesMotion(): boolean {
+  return media('(prefers-reduced-motion: reduce)');
+}
+
+export function deviceWantsContrast(): boolean {
+  return media('(prefers-contrast: more)');
+}
+
+/** The motion setting with the device's own choice filled in. */
+export function reduceMotion(s: Settings = snapshot): boolean {
+  return s.motion === 'reduce' || (s.motion === 'device' && deviceReducesMotion());
+}
+
+export function boldMapLabels(s: Settings = snapshot): boolean {
+  return s.boldLabels ?? deviceWantsContrast();
+}
+
+export function strongOutlines(s: Settings = snapshot): boolean {
+  return s.strongOutlines ?? deviceWantsContrast();
+}
+
+/** data-motion and data-outlines on <html>, so CSS can follow the Accessibility settings. */
+export function applyAccessibility(s: Settings = snapshot): void {
+  const root = document.documentElement;
+  if (reduceMotion(s)) root.setAttribute('data-motion', 'reduce');
+  else if (s.motion === 'full') root.setAttribute('data-motion', 'full');
+  else root.removeAttribute('data-motion');
+  if (strongOutlines(s)) root.setAttribute('data-outlines', 'strong');
+  else root.removeAttribute('data-outlines');
+}
+

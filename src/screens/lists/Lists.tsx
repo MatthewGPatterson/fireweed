@@ -1,5 +1,5 @@
 /** Peak now and Coming into bloom: the full lists behind Discover's two sections. */
-import { Suspense, use, useEffect, useMemo, type ReactNode } from 'react';
+import { Suspense, use, useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
@@ -9,7 +9,7 @@ import { useSettings } from '../../lib/settings.ts';
 import { weekdayName } from '../../lib/dates.ts';
 import { countWord, cx, driveTime } from '../../lib/format.ts';
 import { comingLine, driveText, MeadowCard, MeadowRow, MoreRow } from '../../components/meadows.tsx';
-import { BackButton, Footnote, PageTitle } from '../../components/page.tsx';
+import { BackButton, Footnote, PageTitle, useTitle } from '../../components/page.tsx';
 import './lists.css';
 
 export function PeakNowPage() {
@@ -26,15 +26,6 @@ export function ComingPage() {
       <Coming />
     </Suspense>
   );
-}
-
-export function useTitle(title: string): void {
-  useEffect(() => {
-    document.title = `${title} · Fireweed`;
-    return () => {
-      document.title = 'Fireweed';
-    };
-  }, [title]);
 }
 
 /** "Five meadows this weekend." from Friday to Sunday, "this week" on other days. */
