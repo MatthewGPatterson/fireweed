@@ -68,6 +68,7 @@ The workflow builds with the repository name as the base path and writes a page 
 - **Settings**: home area (with Use my location), drive time with the number of meadows each limit reaches, units, appearance and the **Accessibility** page (Reduce motion, Bolder map labels, Stronger outlines, each following the device until changed). Phone opens each preference as a page; wider windows open it as a dialog over Settings.
 - **About and legal**: How bloom status works, Privacy and data, the accessibility statement, privacy policy, terms and licences. The statement, policy and terms are marked as samples until they're settled before release.
 - **Send feedback**, with "Report a wrong status" filling in the topic and meadow. Set `VITE_FEEDBACK_URL` to a form service's endpoint and Send posts the note there as JSON; without it, the form says nothing is sent.
+- **Search** across meadows, trails and flowers, with recent searches, meadows at peak, flowers to browse, a spelling fix when nothing matches ("Showing results for heather") and a no-match page. Meadows also turn up through the flowers in bloom there. Hidden meadows stay in search.
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 
 The other screens in the spec are next; their routes show a placeholder for now.

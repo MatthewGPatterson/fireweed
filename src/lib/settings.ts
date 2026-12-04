@@ -9,6 +9,9 @@ export type Units = 'metric' | 'imperial';
 /** Match my device, Reduce motion (no map fly-overs or moving charts) or Full motion whatever the device says. */
 export type Motion = 'device' | 'reduce' | 'full';
 
+/** Something searched for or opened from search, for Search's Recent list. */
+export type RecentItem = { kind: 'search'; q: string } | { kind: 'meadow' | 'flower' | 'trail'; id: string };
+
 /** Drive time's "Any distance", stored as a limit no drive reaches. */
 export const ANY_DRIVE = 100000;
 
@@ -36,6 +39,7 @@ export interface Settings {
   homeAreaFrom: 'pick' | 'location';
   /** First run is done: Welcome, then home area and drive time, then the location prompt. */
   welcomed: boolean;
+  recent: RecentItem[];
 }
 
 export const DEFAULTS: Settings = {
@@ -51,6 +55,7 @@ export const DEFAULTS: Settings = {
   strongOutlines: null,
   homeAreaFrom: 'pick',
   welcomed: false,
+  recent: [],
 };
 const PREFIX = 'fireweed.';
 const listeners = new Set<() => void>();
@@ -107,6 +112,13 @@ export function togglePlan(meadowId: string, date: string): boolean {
     : [...snapshot.plans, { meadowId, date }].sort((a, b) => a.date.localeCompare(b.date) || a.meadowId.localeCompare(b.meadowId));
   setSetting('plans', plans);
   return !planned;
+}
+
+const sameRecent = (a: RecentItem, b: RecentItem) => a.kind === b.kind && (a.kind === 'search' ? a.q.toLowerCase() === (b as { q: string }).q.toLowerCase() : a.id === (b as { id: string }).id);
+
+/** Puts an item at the top of Recent, keeping the five latest. */
+export function addRecent(item: RecentItem): void {
+  setSetting('recent', [item, ...snapshot.recent.filter((r) => !sameRecent(r, item))].slice(0, 5));
 }
 
 function subscribe(listener: () => void): () => void {

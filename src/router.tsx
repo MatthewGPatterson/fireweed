@@ -9,6 +9,7 @@ import { ComingPage, PeakNowPage } from './screens/lists/Lists.tsx';
 import { PlanTripPage, SavedPage } from './screens/saved/Saved.tsx';
 import { FeedbackPage, SettingsPage, SettingsSubPage } from './screens/settings/Settings.tsx';
 import { AboutPage } from './screens/about/About.tsx';
+import { SearchPage } from './screens/search/Search.tsx';
 
 /** Routes from the build spec's "Screens and routes". Screens not built yet show a placeholder. */
 export const router = createBrowserRouter(
@@ -33,7 +34,7 @@ export const router = createBrowserRouter(
         { path: 'meadows/:meadowId/photos/:n', element: <Placeholder title="Photo" /> },
         { path: 'peak-now', element: <PeakNowPage /> },
         { path: 'coming', element: <ComingPage /> },
-        { path: 'search', element: <Placeholder title="Search" /> },
+        { path: 'search', element: <SearchPage /> },
         { path: 'plan', element: <PlanTripPage /> },
         { path: 'trails/:trailId', element: <Placeholder title="Trail" /> },
         { path: 'flowers/:speciesId', element: <Placeholder title="Flower" /> },

@@ -89,6 +89,13 @@ kbd {
   color: var(--ink-muted);
   border-radius: var(--radius-xs);
 }
+button.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
 .text-link:hover {
   color: var(--ink);
 }
@@ -226,6 +233,14 @@ kbd {
   border: 1px solid var(--glass-line);
   background: var(--surface);
   color: var(--ink-muted);
+}
+.sidenav-search.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.sidenav-search.is-active kbd {
+  display: none;
 }
 .sidenav-search kbd {
   width: 22px;

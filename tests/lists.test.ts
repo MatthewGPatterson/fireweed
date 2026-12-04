@@ -116,3 +116,32 @@ describe('units', async () => {
     expect(convertText('1,938 m', 'metric')).toBe('1,938 m');
   });
 });
+
+describe('search', async () => {
+  const { search, total, distance } = await import('../src/lib/search.ts');
+  it('finds meadows, trails and flowers by the start of a word', () => {
+    const r = search(data, 'hea');
+    expect(r.meadows[0]!.meadow.id).toBe('heather');
+    expect(r.trails.map((t) => t.title)).toEqual(['Heather Lake', 'Heather Trail to First Brother', 'Heather Trail, full route']);
+    expect(r.flowers.map((f) => f.species.common)).toEqual(['Pink mountain heather', 'White mountain heather']);
+    expect(r.meadows[0]!.ranges).toEqual([[0, 3]]);
+  });
+  it('finds a meadow through a flower in bloom there', () => {
+    const r = search(data, 'pink mountain heather');
+    const paradise = r.meadows.find((m) => m.meadow.id === 'paradise');
+    expect(paradise?.via?.species.id).toBe('pink-mountain-heather');
+  });
+  it('fixes spelling when nothing matches', () => {
+    const r = search(data, 'hether');
+    expect(r.corrected).toBe('heather');
+    expect(total(r)).toBeGreaterThan(0);
+    expect(search(data, 'hether', true).corrected).toBeUndefined();
+  });
+  it('says so when nothing is close', () => {
+    expect(total(search(data, 'lavender'))).toBe(0);
+  });
+  it('matches a park and a name together', () => {
+    expect(search(data, 'manning heather').meadows.map((m) => m.meadow.id)).toContain('heather');
+  });
+  it('counts a swap of neighbouring letters as one edit', () => expect(distance('lupnie', 'lupine')).toBe(1));
+});

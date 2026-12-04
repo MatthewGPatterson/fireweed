@@ -71,12 +71,13 @@ function useSlashToSearch() {
   }, [navigate]);
 }
 
-type Section = 'discover' | 'map' | 'saved' | 'settings' | null;
+type Section = 'discover' | 'map' | 'saved' | 'settings' | 'search' | null;
 
 /** Which destination a page belongs to, so its nav item stays lit on the pages under it. */
 function sectionOf(pathname: string, layout: Layout): Section {
   if (pathname === '/map') return layout === 'phone' || layout === 'tablet' ? 'map' : 'discover';
   if (pathname === '/saved' || pathname === '/plan') return 'saved';
+  if (pathname === '/search') return 'search';
   if (/^\/(settings|about|feedback)(\/|$)/.test(pathname)) return 'settings';
   if (pathname === '/' || /^\/(peak-now|coming|meadows|trails|flowers)(\/|$)/.test(pathname)) return 'discover';
   return null;
@@ -104,7 +105,7 @@ function SideNav({ large }: { large: boolean }) {
         <Link to="/" className="sidenav-logo" aria-label="Fireweed, Discover">
           <Logo height={24} />
         </Link>
-        <Link to="/search" className="sidenav-search body-sm">
+        <Link to="/search" className={cx('sidenav-search body-sm', section === 'search' && 'is-active')} aria-current={section === 'search' ? 'page' : undefined}>
           <Icon name="search" size={20} />
           <span className="grow">Search</span>
           <kbd className="caption" aria-label="Shortcut: slash">
