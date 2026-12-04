@@ -355,6 +355,7 @@ function Licences() {
           ext('https://github.com/facebook/react/blob/main/LICENSE', 'React and React Router', 'The app’s framework · MIT License', 'file-text'),
           ext('https://www.inaturalist.org/pages/terms', 'iNaturalist observations', 'Sightings and photos · the licence each observer chose', 'camera'),
           ext('https://www.pexels.com/license/', 'Pexels', 'Sample photos in this prototype · Pexels License', 'camera'),
+          ext('https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia', 'Wikimedia Commons', 'Meadow photos · CC BY and CC BY-SA, credited on each meadow', 'camera'),
         ]}
       />
         <p className="caption muted about-foot">{VERSION}</p>

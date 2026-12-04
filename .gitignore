@@ -6,3 +6,4 @@ dist-artifact/
 coverage/
 .env.local
 .env.*.local
+*.tsbuildinfo

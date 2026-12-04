@@ -99,6 +99,7 @@ The workflow builds with the repository name as the base path and writes a page 
 - **Count bubbles on the map**: pins that would hide most of each other merge into a bubble with their count (the map boards' bubble); choosing it zooms in until they part, and focus moves to the first of them. The selected meadow always shows as its own pin, and pointing at a card lights the bubble that holds it.
 - **Flowering sightings in BC** on the off-season screen (the DiscoverOffSeason board): the last 12 months of plant sightings tagged as flowering across BC against the year before, when the season peaked and when it usually picks up again, with tooltips by month. The nightly job keeps `bc-months.json` current; the copy in the repository was fetched on December 4, 2026.
 - **Peak in other years** on Why this date (the ForecastWhy board): each of the last five seasons' peak on one calendar beside this year's, where three or more seasons have enough sightings (Paradise Meadows, Heather Trail and Trophy Meadows have all five), with "Peak lasted 1 to 3 weeks here" and the range past peaks ended in. Other meadows keep the usual timing chart. See Backfill below.
+- **A photo for every meadow**: 18 new header photos from Wikimedia Commons and iNaturalist (of the meadow or its park), graded to match the kit, with Babine Mountains on a stand-in. Meadow pages, flower pages and the peek panel credit each photo with its licence and original linked, and say when a photo is a stand-in and where it was taken. See `public/photos/CREDITS.md`.
 - **Chart tooltips**: pointing at, tapping or focusing a week on a meadow's chart tints its column and shows that week's people, sightings and last year's count. The weeks are one tab stop (arrow keys, Home, End; Esc closes), each reads its numbers to screen readers, and the chart's summary states the trend and the usual peak in words.
 
 - **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.
@@ -115,9 +116,9 @@ The workflow builds with the repository name as the base path and writes a page 
 | `src/components/` | Pieces several screens share: meadow cards and rows, dialogs, the toast, page titles |
 | `src/screens/` | One folder per screen: Discover, Meadow, Plan a visit, the lists and Saved |
 | `src/map/` | The MapLibre map, loaded only where a map shows |
-| `scripts/` | The nightly data job (`nightly/`), the status step for the sample day, and the Pages route writer |
+| `scripts/` | The nightly data job (`nightly/`), the backfills (`backfill/`), the photo search and fetch (`photos/`), the status step for the sample day, and the Pages route writer |
 | `public/data/` | The data the app reads; see the export kit's data README |
 
 ## Licences
 
-Code: MIT. Photos: see `public/photos/CREDITS.md` (Pexels License, CC BY 4.0 and CC0). Fonts: Inter and Inter Display, SIL Open Font License (`public/fonts/OFL.txt`). Icons: Lucide, ISC. Bloom data from iNaturalist. Map data © OpenStreetMap contributors.
+Code: MIT. Photos: see `public/photos/CREDITS.md` (Pexels License, CC BY, CC BY-SA and CC0; the six CC BY-SA photos stay under CC BY-SA, not MIT). Fonts: Inter and Inter Display, SIL Open Font License (`public/fonts/OFL.txt`). Icons: Lucide, ISC. Bloom data from iNaturalist. Map data © OpenStreetMap contributors.

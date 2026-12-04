@@ -41,6 +41,16 @@ export function km(value: number): string {
   return `${Number.isInteger(value) ? value : value.toFixed(1)} km`;
 }
 
+/** The page a photo's licence lives on: "CC BY-SA 4.0" → the Creative Commons deed, "Pexels License" → Pexels' terms. */
+export function licenceUrl(licence: string | undefined): string | null {
+  if (!licence) return null;
+  if (/^CC0\b/i.test(licence)) return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  const cc = /^CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)$/i.exec(licence.trim());
+  if (cc) return `https://creativecommons.org/licenses/${cc[1]!.toLowerCase()}/${cc[2]}/`;
+  if (/^Pexels License$/i.test(licence)) return 'https://www.pexels.com/license/';
+  return null;
+}
+
 export function cx(...names: (string | false | null | undefined)[]): string {
   return names.filter(Boolean).join(' ');
 }

@@ -1,8 +1,9 @@
-/** Page furniture: the back button, two-part titles, footnotes and the toast. */
+/** Page furniture: the back button, two-part titles, footnotes, photo credits and the toast. */
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Icon, IconButton, type IconName } from '../ds/components.tsx';
-import { cx } from '../lib/format.ts';
+import { cx, licenceUrl } from '../lib/format.ts';
+import type { Photo } from '../lib/types.ts';
 import './components.css';
 
 /** Sets the tab title while a page is open. */
@@ -44,6 +45,47 @@ export function Footnote({ children, icon = 'info' }: { children: ReactNode; ico
       <Icon name={icon} size={16} />
       <span>{children}</span>
     </p>
+  );
+}
+
+/**
+ * "Photo: Ruth Hartnup, edited · CC BY 2.0 · Source": what each photo's licence asks for, with the licence and the original
+ * linked. Every credited photo in the app was cropped and graded, so the line says edited. A stand-in says so, and where it
+ * was taken when its source lists a place.
+ */
+export function PhotoCredit({ photo, className }: { photo: Photo | undefined; className?: string }) {
+  if (!photo?.credit) return null;
+  const deed = licenceUrl(photo.licence);
+  const standIn = photo.standIn == null ? '' : photo.standIn ? `, a stand-in taken ${photo.standIn}` : ', a stand-in';
+  return (
+    <p className={cx('caption muted photo-credit', className)}>
+      <Icon name="camera" size={16} />
+      <span>
+        Photo: {photo.credit}
+        {standIn}, edited
+        {photo.licence && (
+          <>
+            {' · '}
+            {deed ? <NewTab href={deed}>{photo.licence}</NewTab> : photo.licence}
+          </>
+        )}
+        {photo.source && (
+          <>
+            {' · '}
+            <NewTab href={photo.source}>Source</NewTab>
+          </>
+        )}
+      </span>
+    </p>
+  );
+}
+
+function NewTab({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="text-link">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 

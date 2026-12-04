@@ -271,7 +271,9 @@
   gap: 8px;
 }
 
-.m-credit {
+.m-credits {
+  display: grid;
+  gap: 6px;
   margin-top: 8px;
 }
 

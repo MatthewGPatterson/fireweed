@@ -1,5 +1,5 @@
 {
-  "about": "The 28 v1 meadows. point + radiusKm is the circle used to query iNaturalist; trailhead is where the drive ends. coverage: live-most-weeks = 40+ people posted in 2026, live-near-peak = 15 to 39, usual-timing = fewer than 15. people2026/sightings2026: May 15 to Oct 15, 2026. photo: the header photo the designs use.",
+  "about": "The 28 v1 meadows. point + radiusKm is the circle used to query iNaturalist; trailhead is where the drive ends. coverage: live-most-weeks = 40+ people posted in 2026, live-near-peak = 15 to 39, usual-timing = fewer than 15. people2026/sightings2026: May 15 to Oct 15, 2026. photo: the header photo, with its credit, licence and source page. photo.standIn: set when the photo is not of this meadow; where it was taken, or empty when its page lists no place.",
   "pulled": "2026-12-03",
   "meadows": [
     {
@@ -22,7 +22,11 @@
       "sightings2026": 3328,
       "photo": {
         "file": "fireweed-detail-02-dwarf-fireweed-bc.jpg",
-        "alt": "Dwarf fireweed in flower"
+        "alt": "Dwarf fireweed in flower",
+        "credit": "Darius Haberstock",
+        "source": "https://www.pexels.com/photo/9712903/",
+        "licence": "Pexels License",
+        "standIn": ""
       }
     },
     {
@@ -45,7 +49,11 @@
       "sightings2026": 1626,
       "photo": {
         "file": "fireweed-detail-01-paintbrush-prince-george.jpg",
-        "alt": "Red paintbrush in flower"
+        "alt": "Red paintbrush in flower",
+        "credit": "Liz D",
+        "source": "https://www.pexels.com/photo/38195208/",
+        "licence": "Pexels License",
+        "standIn": "near Prince George"
       }
     },
     {
@@ -65,7 +73,14 @@
       },
       "coverage": "live-most-weeks",
       "people2026": 94,
-      "sightings2026": 832
+      "sightings2026": 832,
+      "photo": {
+        "file": "fireweed-meadow-whistler-alpine-slope.jpg",
+        "alt": "Subalpine firs scattered over an open slope on Whistler Mountain, with snowy peaks across the valley",
+        "credit": "Ruth Hartnup",
+        "source": "https://commons.wikimedia.org/wiki/File:Alpine_trees_on_Whistler_Mountain_(30734258548).jpg",
+        "licence": "CC BY 2.0"
+      }
     },
     {
       "id": "mits",
@@ -87,7 +102,10 @@
       "sightings2026": 890,
       "photo": {
         "file": "fireweed-detail-04-purple-daisies-revelstoke.jpg",
-        "alt": "Purple subalpine daisies in a meadow on Mount Revelstoke"
+        "alt": "Purple subalpine daisies in a meadow on Mount Revelstoke",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491812/",
+        "licence": "Pexels License"
       }
     },
     {
@@ -110,7 +128,11 @@
       "sightings2026": 1227,
       "photo": {
         "file": "fireweed-detail-09-arnica-bc.jpg",
-        "alt": "Yellow arnica in flower"
+        "alt": "Yellow arnica in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/11070299/",
+        "licence": "Pexels License",
+        "standIn": ""
       }
     },
     {
@@ -130,7 +152,14 @@
       },
       "coverage": "live-most-weeks",
       "people2026": 45,
-      "sightings2026": 266
+      "sightings2026": 266,
+      "photo": {
+        "file": "fireweed-meadow-blackcomb-flower-meadow.jpg",
+        "alt": "An alpine meadow on Blackcomb thick with blue lupines, white daisies and fluffy anemone seed heads",
+        "credit": "Ruth Hartnup",
+        "source": "https://commons.wikimedia.org/wiki/File:Alpine_flower_meadow_on_Blackcomb_mountain_(7734246612).jpg",
+        "licence": "CC BY 2.0"
+      }
     },
     {
       "id": "frosty",
@@ -149,7 +178,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 36,
-      "sightings2026": 175
+      "sightings2026": 175,
+      "photo": {
+        "file": "fireweed-meadow-frosty-hozameen-ridge.jpg",
+        "alt": "A flowering meadow at treeline, with forested valleys and the peaks of the Hozameen Range beyond",
+        "credit": "Stephen Hui",
+        "source": "https://commons.wikimedia.org/wiki/File:Hozameen_Range.jpg",
+        "licence": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "trophy",
@@ -171,7 +207,11 @@
       "sightings2026": 1399,
       "photo": {
         "file": "fireweed-detail-03-pearly-everlasting-revelstoke.jpg",
-        "alt": "Pearly everlasting in flower"
+        "alt": "Pearly everlasting in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491807/",
+        "licence": "Pexels License",
+        "standIn": "near Revelstoke"
       }
     },
     {
@@ -191,7 +231,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 29,
-      "sightings2026": 331
+      "sightings2026": 331,
+      "photo": {
+        "file": "fireweed-meadow-brandywine-valley.jpg",
+        "alt": "A creek winding through the green floor of Brandywine Meadows, below snowy peaks",
+        "credit": "Jennifer C.",
+        "source": "https://commons.wikimedia.org/wiki/File:Brandywine_Meadows_Hike_(18872254749).jpg",
+        "licence": "CC BY 2.0"
+      }
     },
     {
       "id": "elk",
@@ -210,7 +257,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 26,
-      "sightings2026": 443
+      "sightings2026": 443,
+      "photo": {
+        "file": "fireweed-meadow-elk-columbia-lily.jpg",
+        "alt": "An orange Columbia lily with its petals swept back, among broad green leaves",
+        "credit": "Chris Fluit (iNaturalist: chrisfluit)",
+        "source": "https://www.inaturalist.org/observations/370015087",
+        "licence": "CC BY 4.0"
+      }
     },
     {
       "id": "silverstar",
@@ -229,7 +283,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 24,
-      "sightings2026": 567
+      "sightings2026": 567,
+      "photo": {
+        "file": "fireweed-meadow-silverstar-monkshood.jpg",
+        "alt": "Deep purple monkshood flowers on a tall stem",
+        "credit": "Julia Fitzsimmons (iNaturalist: jewels45)",
+        "source": "https://www.inaturalist.org/observations/232896125",
+        "licence": "CC0 1.0"
+      }
     },
     {
       "id": "arrowsmith",
@@ -248,7 +309,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 23,
-      "sightings2026": 331
+      "sightings2026": 331,
+      "photo": {
+        "file": "fireweed-meadow-arrowsmith-scarlet-paintbrush.jpg",
+        "alt": "Scarlet paintbrush, bright red, among low green plants",
+        "credit": "Bryan Vroom (iNaturalist: bryanvroom)",
+        "source": "https://www.inaturalist.org/observations/227768863",
+        "licence": "CC BY 4.0"
+      }
     },
     {
       "id": "sunpeaks",
@@ -270,7 +338,11 @@
       "sightings2026": 176,
       "photo": {
         "file": "fireweed-crop-01-daisies-foreground-revelstoke.jpg",
-        "alt": "Purple subalpine daisies in flower"
+        "alt": "Purple subalpine daisies in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491812/",
+        "licence": "Pexels License",
+        "standIn": "near Revelstoke"
       }
     },
     {
@@ -290,7 +362,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 22,
-      "sightings2026": 88
+      "sightings2026": 88,
+      "photo": {
+        "file": "fireweed-meadow-ohara-from-yukness-ledge.jpg",
+        "alt": "Lake O'Hara from the Yukness Ledge: a deep blue lake in forest below snowy peaks",
+        "credit": "John Johnston",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg",
+        "licence": "CC BY 2.0"
+      }
     },
     {
       "id": "berg",
@@ -309,7 +388,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 22,
-      "sightings2026": 408
+      "sightings2026": 408,
+      "photo": {
+        "file": "fireweed-meadow-berg-lake-robson.jpg",
+        "alt": "Berg Glacier spilling into Berg Lake below the snowy face of Mount Robson",
+        "credit": "Brian Lang",
+        "source": "https://commons.wikimedia.org/wiki/File:Berg_Lake,_Berg_Glacier_and_Mount_Robson.jpg",
+        "licence": "CC BY-SA 2.0"
+      }
     },
     {
       "id": "zoa",
@@ -328,7 +414,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 18,
-      "sightings2026": 191
+      "sightings2026": 191,
+      "photo": {
+        "file": "fireweed-meadow-zoa-western-columbine.jpg",
+        "alt": "A red and yellow western columbine nodding on a thin stem",
+        "credit": "Melanie Apps (iNaturalist: melanie_apps)",
+        "source": "https://www.inaturalist.org/observations/305437794",
+        "licence": "CC BY 4.0"
+      }
     },
     {
       "id": "kokanee",
@@ -347,7 +440,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 18,
-      "sightings2026": 178
+      "sightings2026": 178,
+      "photo": {
+        "file": "fireweed-meadow-kokanee-trail.jpg",
+        "alt": "A trail through subalpine forest in Kokanee Glacier Park, with a rocky peak beyond",
+        "credit": "CutOffTies",
+        "source": "https://commons.wikimedia.org/wiki/File:Kokaneeglacierprovpark.JPG",
+        "licence": "CC BY-SA 3.0"
+      }
     },
     {
       "id": "assiniboine",
@@ -366,7 +466,14 @@
       },
       "coverage": "live-near-peak",
       "people2026": 17,
-      "sightings2026": 152
+      "sightings2026": 152,
+      "photo": {
+        "file": "fireweed-meadow-assiniboine-lake-magog.jpg",
+        "alt": "Lake Magog below the pyramid of Mount Assiniboine, with forest down to the shore",
+        "credit": "Kurt Stegmüller",
+        "source": "https://commons.wikimedia.org/wiki/File:Lake_Magog_Mount_Assiniboine.jpg",
+        "licence": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "hudson",
@@ -385,7 +492,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 12,
-      "sightings2026": 169
+      "sightings2026": 169,
+      "photo": {
+        "file": "fireweed-meadow-hudson-roseroot.jpg",
+        "alt": "Western roseroot: dark red flower heads on fleshy blue-green leaves",
+        "credit": "Chris Fluit (iNaturalist: chrisfluit)",
+        "source": "https://www.inaturalist.org/observations/304883539",
+        "licence": "CC BY 4.0"
+      }
     },
     {
       "id": "bigwhite",
@@ -407,7 +521,11 @@
       "sightings2026": 154,
       "photo": {
         "file": "fireweed-crop-03-ridge-and-fir-revelstoke.jpg",
-        "alt": "A mountain ridge behind the tip of a young fir"
+        "alt": "A mountain ridge behind the tip of a young fir",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491805/",
+        "licence": "Pexels License",
+        "standIn": "near Revelstoke"
       }
     },
     {
@@ -430,7 +548,11 @@
       "sightings2026": 122,
       "photo": {
         "file": "fireweed-scale-03-young-fir-revelstoke.jpg",
-        "alt": "A young subalpine fir among wildflowers"
+        "alt": "A young subalpine fir among wildflowers",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491805/",
+        "licence": "Pexels License",
+        "standIn": "near Revelstoke"
       }
     },
     {
@@ -450,7 +572,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 9,
-      "sightings2026": 47
+      "sightings2026": 47,
+      "photo": {
+        "file": "fireweed-meadow-elfin-lakes-opal-cone.jpg",
+        "alt": "The Elfin Lakes and their hut, with Opal Cone and glaciers behind",
+        "credit": "Andysonic777 at English Wikipedia",
+        "source": "https://commons.wikimedia.org/wiki/File:Elfin_Lakes,_Opal_Cone.jpg",
+        "licence": "CC BY 3.0"
+      }
     },
     {
       "id": "floe",
@@ -469,7 +598,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 9,
-      "sightings2026": 66
+      "sightings2026": 66,
+      "photo": {
+        "file": "fireweed-meadow-floe-lake.jpg",
+        "alt": "Floe Lake far below the cliffs of the Rockwall, seen from a rocky ridge above patches of snow",
+        "credit": "Christopher Fast",
+        "source": "https://commons.wikimedia.org/wiki/File:Floe_Lake.JPG",
+        "licence": "CC BY-SA 3.0"
+      }
     },
     {
       "id": "oldglory",
@@ -488,7 +624,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 8,
-      "sightings2026": 169
+      "sightings2026": 169,
+      "photo": {
+        "file": "fireweed-meadow-oldglory-bitterroot.jpg",
+        "alt": "A pink bitterroot flower opening low against stony ground",
+        "credit": "Eryne Croquet (iNaturalist: eryne_c)",
+        "source": "https://www.inaturalist.org/observations/170701873",
+        "licence": "CC0 1.0"
+      }
     },
     {
       "id": "rogers",
@@ -507,7 +650,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 6,
-      "sightings2026": 16
+      "sightings2026": 16,
+      "photo": {
+        "file": "fireweed-meadow-rogers-balu-pass.jpg",
+        "alt": "The view from Balu Pass: a green meadow, then a valley between rocky peaks under big clouds",
+        "credit": "Christoph Strässler",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_Balu_Pass,_Glacier_National_Park,_Canada_(54881237804).jpg",
+        "licence": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "gimli",
@@ -526,7 +676,14 @@
       },
       "coverage": "usual-timing",
       "people2026": 6,
-      "sightings2026": 210
+      "sightings2026": 210,
+      "photo": {
+        "file": "fireweed-meadow-gimli-glacier-lilies.jpg",
+        "alt": "Yellow glacier lilies and a few white flowers dotting a slope of new spring growth",
+        "credit": "Caleb Catto (iNaturalist: calebcatto)",
+        "source": "https://www.inaturalist.org/observations/381039720",
+        "licence": "CC BY 4.0"
+      }
     },
     {
       "id": "babine",
@@ -545,7 +702,15 @@
       },
       "coverage": "usual-timing",
       "people2026": 6,
-      "sightings2026": 45
+      "sightings2026": 45,
+      "photo": {
+        "file": "fireweed-scale-04-subalpine-valley.jpg",
+        "alt": "Pink, blue and yellow wildflowers in front of a subalpine valley with patches of snow",
+        "credit": "Taylen Lundequam",
+        "source": "https://www.pexels.com/photo/20041182/",
+        "licence": "Pexels License",
+        "standIn": ""
+      }
     },
     {
       "id": "cathedral",
@@ -567,7 +732,11 @@
       "sightings2026": 47,
       "photo": {
         "file": "fireweed-crop-02-pearly-everlasting-close-revelstoke.jpg",
-        "alt": "Pearly everlasting in flower"
+        "alt": "Pearly everlasting in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491807/",
+        "licence": "Pexels License",
+        "standIn": "near Revelstoke"
       }
     }
   ]

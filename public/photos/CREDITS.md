@@ -1,6 +1,8 @@
 # Photo credits
 
-All 21 photos come from Pexels under the Pexels License: free to use, and attribution is not required. Credit the photographers anyway, in the brand's `caption` style: "Photo: Ali Kazal / Pexels".
+Photos 1 to 21 come from Pexels under the Pexels License: free to use, and attribution is not required. Photos 22 to 26 come from iNaturalist and 27 to 44 from Wikimedia Commons and iNaturalist, under Creative Commons licences (see their sections below).
+
+The app credits every photo where it shows it large, in the brand's `caption` style: "Photo: Ruth Hartnup, edited · CC BY 2.0 · Source" under each meadow page and flower page, and in the map's peek panel on large screens. The licence and Source are links. "Edited" is there because every photo was cropped and graded (Creative Commons asks for changes to be marked). Cards, rows and map pins show the same photos small, one tap from that credit.
 
 | # | File | Photographer | Pexels title | Location (as listed on Pexels) | Link |
 | --- | --- | --- | --- | --- | --- |
@@ -35,6 +37,8 @@ All 21 photos come from Pexels under the Pexels License: free to use, and attrib
 
 Only photos 6, 8, 9, 10, 11 and 19 are listed on Pexels as taken in BC (Revelstoke, Prince George, BC). The others come from Russia, Utah, Kazakhstan, Switzerland, Oregon and Washington State, or have no location listed. Use those as mood imagery or species photos, and never caption them with a BC place name.
 
+Nine meadow headers are stand-ins from this set: Paradise Meadows and Taylor Meadows (flowers photographed somewhere in BC), Heather Trail (near Prince George), Trophy Meadows, Sun Peaks, Big White, Mount Cheam and Cathedral Lakes (near Revelstoke), and Babine Mountains (photo 7, no place listed). Their entries in `meadows.json` carry `standIn`, so the credit line says "a stand-in" and, where Pexels lists one, where it was taken.
+
 ## Naming notes
 
 - light-02 and detail-05 are named fireweed from how the plants look; their Pexels titles only say purple or pink flowers.
@@ -53,7 +57,7 @@ Added on December 3, 2026 for the five flower pages that had no photo. Unlike ph
 
 | # | Licence | What the licence asks |
 |---|---|---|
-| 22, 23, 24 | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Credit the photographer, link the licence, and say what was changed. Each flower page shows "Photo: name, CC BY 4.0, via iNaturalist". |
+| 22, 23, 24 | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Credit the photographer, link the licence, and say what was changed. Each flower page shows "Photo: name, edited · CC BY 4.0 · Source". |
 | 25, 26 | CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | Nothing; the pages credit them anyway. |
 
 Changes made to all five: cropped to 2:3 from the observer's original upload, then put through the same grade as photos 1 to 21 (grade3.py, against the same set averages), with film grain. All five were taken in BC and are research-grade identifications on iNaturalist, so they can be captioned with their places.
@@ -71,3 +75,42 @@ Three meadow headers use tighter crops of Ali Kazal's Revelstoke photos, with th
 | fireweed-crop-03-ridge-and-fir-revelstoke.jpg | 6, fireweed-scale-03 (y 6 to 56%) | Big White meadows |
 
 `where-used.json` also lists `terrain.webp`: the static relief behind the map in the designs. The app draws its map with MapLibre instead, so it is not in the kit.
+
+## The 18 meadow photos (27 to 44)
+
+Added on December 4, 2026, so every meadow has its own header photo. Eleven come from Wikimedia Commons, found by the place's name (`scripts/photos/candidates.ts`); seven are research-grade iNaturalist observations taken inside the meadow's circle, the same circle the bloom data uses. All 18 show the meadow or its park, except Frosty Mountain's, which shows a treeline meadow and peaks of the Hozameen Range, the range Frosty belongs to, from a spot the file doesn't name. They can be captioned with their places.
+
+| # | File | Meadow | Photographer | Original | Licence | Size | Link |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 27 | fireweed-meadow-whistler-alpine-slope.jpg | Whistler alpine | Ruth Hartnup | Alpine trees on Whistler Mountain (30734258548) | CC BY 2.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Alpine_trees_on_Whistler_Mountain_(30734258548).jpg |
+| 28 | fireweed-meadow-blackcomb-flower-meadow.jpg | Blackcomb alpine | Ruth Hartnup | Alpine flower meadow on Blackcomb mountain (7734246612) | CC BY 2.0 | 1120 × 1680 | https://commons.wikimedia.org/wiki/File:Alpine_flower_meadow_on_Blackcomb_mountain_(7734246612).jpg |
+| 29 | fireweed-meadow-frosty-hozameen-ridge.jpg | Frosty Mountain | Stephen Hui | Hozameen Range | CC BY-SA 4.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Hozameen_Range.jpg |
+| 30 | fireweed-meadow-brandywine-valley.jpg | Brandywine Meadows | Jennifer C. | Brandywine Meadows Hike (18872254749) | CC BY 2.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Brandywine_Meadows_Hike_(18872254749).jpg |
+| 31 | fireweed-meadow-elk-columbia-lily.jpg | Elk Mountain | Chris Fluit (iNaturalist: chrisfluit) | Columbia lily, observation 370015087 | CC BY 4.0 | 1680 × 1120 | https://www.inaturalist.org/observations/370015087 |
+| 32 | fireweed-meadow-silverstar-monkshood.jpg | Silver Star alpine | Julia Fitzsimmons (iNaturalist: jewels45) | Columbian Monkshood, observation 232896125 | CC0 1.0 | 1120 × 1680 | https://www.inaturalist.org/observations/232896125 |
+| 33 | fireweed-meadow-arrowsmith-scarlet-paintbrush.jpg | Mount Arrowsmith | Bryan Vroom (iNaturalist: bryanvroom) | Scarlet paintbrush, observation 227768863 | CC BY 4.0 | 1120 × 1680 | https://www.inaturalist.org/observations/227768863 |
+| 34 | fireweed-meadow-ohara-from-yukness-ledge.jpg | Lake O'Hara | John Johnston | Lake O Hara from Yukness Ledge Alpine Route | CC BY 2.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg |
+| 35 | fireweed-meadow-berg-lake-robson.jpg | Berg Lake | Brian Lang | Berg Lake, Berg Glacier and Mount Robson | CC BY-SA 2.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Berg_Lake,_Berg_Glacier_and_Mount_Robson.jpg |
+| 36 | fireweed-meadow-zoa-western-columbine.jpg | Zoa Peak | Melanie Apps (iNaturalist: melanie_apps) | Western columbine, observation 305437794 | CC BY 4.0 | 1680 × 1120 | https://www.inaturalist.org/observations/305437794 |
+| 37 | fireweed-meadow-kokanee-trail.jpg | Kokanee Glacier | CutOffTies | Kokaneeglacierprovpark | CC BY-SA 3.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Kokaneeglacierprovpark.JPG |
+| 38 | fireweed-meadow-assiniboine-lake-magog.jpg | Mount Assiniboine | Kurt Stegmüller | Lake Magog Mount Assiniboine | CC BY-SA 4.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Lake_Magog_Mount_Assiniboine.jpg |
+| 39 | fireweed-meadow-hudson-roseroot.jpg | Hudson Bay Mountain | Chris Fluit (iNaturalist: chrisfluit) | Western roseroot, observation 304883539 | CC BY 4.0 | 1120 × 1680 | https://www.inaturalist.org/observations/304883539 |
+| 40 | fireweed-meadow-elfin-lakes-opal-cone.jpg | Elfin Lakes | Andysonic777 at English Wikipedia | Elfin Lakes, Opal Cone | CC BY 3.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Elfin_Lakes,_Opal_Cone.jpg |
+| 41 | fireweed-meadow-floe-lake.jpg | Floe Lake | Christopher Fast | Floe Lake | CC BY-SA 3.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:Floe_Lake.JPG |
+| 42 | fireweed-meadow-oldglory-bitterroot.jpg | Old Glory Mountain | Eryne Croquet (iNaturalist: eryne_c) | Bitterroot, observation 170701873 | CC0 1.0 | 1680 × 1120 | https://www.inaturalist.org/observations/170701873 |
+| 43 | fireweed-meadow-rogers-balu-pass.jpg | Rogers Pass | Christoph Strässler | View from Balu Pass, Glacier National Park, Canada (54881237804) | CC BY-SA 4.0 | 1680 × 1120 | https://commons.wikimedia.org/wiki/File:View_from_Balu_Pass,_Glacier_National_Park,_Canada_(54881237804).jpg |
+| 44 | fireweed-meadow-gimli-glacier-lilies.jpg | Gimli Ridge | Caleb Catto (iNaturalist: calebcatto) | Glacier Lily, observation 381039720 | CC BY 4.0 | 1680 × 1120 | https://www.inaturalist.org/observations/381039720 |
+
+| Licence | Photos | What the licence asks |
+| --- | --- | --- |
+| CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) | 27, 28, 30, 34 | Credit the photographer, link the licence and the original, and mark the changes. |
+| CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) | 40 | The same. |
+| CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | 31, 33, 36, 39, 44 | The same. |
+| CC BY-SA 2.0, 3.0 and 4.0 (https://creativecommons.org/licenses/by-sa/2.0/, /3.0/ and /4.0/) | 35 (2.0); 37, 41 (3.0); 29, 38, 43 (4.0) | The same, and the edited photos are shared alike: these six files are under the BY-SA licence of their original, not the repository's MIT licence, and anyone may reuse them on those terms. |
+| CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | 32, 42 | Nothing; the app credits the observers anyway. |
+
+Changes made to all 18: cropped to 3:2 at 1680 × 1120 (or 2:3 at 1120 × 1680 for the four upright ones: 28, 32, 33 and 39), then put through the same grade as photos 1 to 26, against the same set averages: white balance, exposure, tone and colour matched to the set, a light vignette, the kit's look and film grain. The Columbia lily (31) and the columbine (36) were first cut to a landscape frame centred on the flower, so cards that crop to the middle keep it in view.
+
+Credit lines name the person as Commons or iNaturalist gives them, without Flickr's home-town suffix. For iNaturalist the name comes from the observer's profile (`scripts/photos/fetch.ts`), since a CC0 photo's attribution names nobody.
+
+Babine Mountains has no photo of its own: the Commons searches for the park and Silver King Basin found only unrelated files, and iNaturalist had no openly licensed, research-grade plant photos inside its circle. It uses photo 7 as a stand-in (see above).

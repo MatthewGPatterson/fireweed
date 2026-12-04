@@ -17,6 +17,8 @@ export interface Photo {
   credit?: string;
   source?: string;
   licence?: string;
+  /** Set when a meadow's photo is not of that meadow: where it was taken ("near Revelstoke"), or "" when its source lists no place. */
+  standIn?: string;
 }
 
 export interface Meadow {
