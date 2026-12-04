@@ -1,12 +1,15 @@
 /**
- * Where the nightly job's data comes from: iNaturalist's public API (sightings, flowering tags) and Open-Meteo
- * (the 5-day forecast). Requests go one at a time, about one a second, well within iNaturalist's guidance.
+ * Where the nightly job's data comes from: iNaturalist's public API (sightings, flowering tags), Open-Meteo (the
+ * 5-day forecast) and the BC Parks API (advisories, campfire bans). Requests go one at a time, about one a second,
+ * well within iNaturalist's guidance.
  */
 import type { Obs } from './aggregate.ts';
+import type { BcpAdvisory, BcpArea } from './parks.ts';
 
 const INAT = 'https://api.inaturalist.org/v1';
 const AGENT = 'Fireweed nightly job (https://github.com/MatthewGPatterson/fireweed)';
-const GAP_MS = 1100;
+// NIGHTLY_GAP_MS only shortens the gap for a test run against a stand-in network.
+const GAP_MS = Number(process.env.NIGHTLY_GAP_MS ?? 1100);
 
 let last = 0;
 async function politeFetch(url: string): Promise<unknown> {
@@ -125,4 +128,19 @@ export async function forecasts(points: { lat: number; lon: number }[], startDat
   if (!res.ok) throw new Error(`${res.status} from Open-Meteo`);
   const json = (await res.json()) as { daily: DailyForecast } | { daily: DailyForecast }[];
   return (Array.isArray(json) ? json : [json]).map((j) => j.daily);
+}
+
+const BC_PARKS_API = 'https://bcparks.api.gov.bc.ca/api';
+
+/** One park's published advisories, the way bcparks.ca loads them for a park page. */
+export async function parkAdvisories(orcs: number): Promise<BcpAdvisory[]> {
+  const res = (await politeFetch(`${BC_PARKS_API}/public-advisories/items?filters[protectedAreas][orcs][$eq]=${orcs}&pagination[limit]=100`)) as { data?: BcpAdvisory[] };
+  return res.data ?? [];
+}
+
+/** Whether each park has a campfire ban in force. */
+export async function parkAreas(orcs: number[]): Promise<BcpArea[]> {
+  const which = orcs.map((o, i) => `filters[orcs][$in][${i}]=${o}`).join('&');
+  const res = (await politeFetch(`${BC_PARKS_API}/protected-areas?${which}&fields[0]=orcs&fields[1]=hasCampfireBan&pagination[pageSize]=100`)) as { data?: BcpArea[] };
+  return res.data ?? [];
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { binomial, creditName, forecastDays, meadowFlowers, rollWeekly, seasonWeeks, setWeek, sightingRecords, weekCounts, weatherSummary, type Obs } from '../scripts/nightly/aggregate.ts';
 import type { Species, WeeklyFile } from '../src/lib/types.ts';
+import { advisoriesFor, BC_PARKS, firstSentence, parkConditions, plainText, type BcpAdvisory } from '../scripts/nightly/parks.ts';
 
 const obs = (id: number, user: string, observedOn: string, taxonName: string | null = 'Erigeron peregrinus', licence: string | null = 'cc-by-nc'): Obs => ({
   id,
@@ -68,5 +69,62 @@ describe('the nightly job', () => {
     const days = forecastDays({ time: ['2026-07-18', '2026-07-19'], temperature_2m_max: [21.6, null], weather_code: [1, 3], sunrise: ['2026-07-18T05:22', '2026-07-19T05:23'] });
     expect(days[0]).toEqual({ date: '2026-07-18', high: 22, summary: 'Sunny', bestLight: 'Before 8:30' });
     expect(days[1]).toEqual({ date: '2026-07-19', high: null, summary: 'Cloudy' });
+  });
+});
+
+describe('park advisories from BC Parks', () => {
+  // The shape /public-advisories/items returns, with E.C. Manning Park's advisories as they stood in December 2026.
+  const adv = (title: string, eventType: string, urgency: 'HI' | 'MD' | 'LO', extra: Partial<BcpAdvisory> = {}): BcpAdvisory => ({
+    title,
+    description: `<div><p>${title} for the season. Details &amp; dates on the park&rsquo;s page.</p></div>`,
+    advisoryDate: '2026-10-26T23:07:59.306Z',
+    effectiveDate: null,
+    endDate: null,
+    urgency: { urgency: { HI: 'High', MD: 'Medium', LO: 'Low' }[urgency], code: urgency, sequence: 1 },
+    accessStatus: { accessStatus: 'Open', groupLabel: 'Open' },
+    eventType: { eventType },
+    advisoryStatus: { code: 'PUB' },
+    ...extra,
+  });
+  const manning = [
+    adv('Reservations for Skyview RV Campground', 'Reservations', 'LO', { advisoryDate: '2022-03-31T12:35:00.000Z' }),
+    adv('Summalo Grove closure', 'Area closure', 'MD', { advisoryDate: '2026-07-14T16:03:00.357Z' }),
+    adv('Visitor centre and sani-station closed', 'Facility closure', 'LO'),
+    adv('Blackwall Road closure', 'Road closure', 'MD'),
+    adv('Water not available in winter at Lone Duck or Lightning Lakes day-use', 'Facility closure', 'LO', { description: '' }),
+  ];
+
+  it('reads an advisory description as plain text and keeps its first sentence', () => {
+    expect(plainText('<div><p>Road closed&nbsp;at km 7.</p><p>Walk in &amp; out.</p></div>')).toBe('Road closed at km 7. Walk in & out.');
+    expect(firstSentence('Road closed at km 7. Walk in & out.')).toBe('Road closed at km 7.');
+    expect(firstSentence('a '.repeat(120).trim(), 40)).toBe(`${'a '.repeat(18)}a…`);
+  });
+
+  it('gives a meadow the advisories that name its trails or road, never bookings or buildings', () => {
+    expect(advisoriesFor(BC_PARKS.heather!, manning, '2026-12-04').map((a) => a.title)).toEqual(['Blackwall Road closure']);
+    expect(advisoriesFor(BC_PARKS.frosty!, manning, '2026-12-04')).toEqual([]);
+  });
+
+  it('gives every meadow in the park an urgent advisory or one that shuts the park, most urgent first', () => {
+    const fire = adv('Wildfire evacuation order', 'Wildfire', 'HI', { advisoryDate: '2026-08-02T10:00:00.000Z' });
+    const shut = adv('Park closed', 'Park closure', 'MD', { accessStatus: { accessStatus: 'Closed', groupLabel: 'Closed' } });
+    expect(advisoriesFor(BC_PARKS.frosty!, [...manning, shut, fire], '2026-08-03').map((a) => a.title)).toEqual(['Wildfire evacuation order', 'Park closed']);
+  });
+
+  it('skips advisories that have ended or not started', () => {
+    const ended = adv('Blackwall Road closure', 'Road closure', 'MD', { endDate: '2026-07-01T00:00:00.000Z' });
+    const later = adv('Blackwall Road closure', 'Road closure', 'MD', { effectiveDate: '2026-10-15T00:00:00.000Z' });
+    expect(advisoriesFor(BC_PARKS.heather!, [ended, later], '2026-07-18')).toEqual([]);
+  });
+
+  it('marks a meadow closed for winter out of season when its road is shut, and adds a campfire ban', () => {
+    const winter = parkConditions(BC_PARKS.heather!, manning, { orcs: 33, hasCampfireBan: false }, '2026-12-04', true);
+    expect(winter.access).toBe('closed-for-winter');
+    expect(winter.notices).toEqual([
+      { kind: 'road', title: 'Blackwall Road closure', text: 'Blackwall Road closure for the season.', source: 'BC Parks', url: 'https://bcparks.ca/ec-manning-park/' },
+    ]);
+    const summer = parkConditions(BC_PARKS.heather!, [], { orcs: 33, hasCampfireBan: true }, '2026-07-18', false);
+    expect(summer.access).toBe('open');
+    expect(summer.notices[0]).toMatchObject({ kind: 'fire-ban', title: 'Campfire ban in effect', text: 'No campfires in E.C. Manning Park for now.' });
   });
 });

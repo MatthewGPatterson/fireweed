@@ -4,10 +4,10 @@
  */
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { Icon, IconButton, Notice, StatusBadge, StatusGlyph } from '../../ds/components.tsx';
+import { Icon, IconButton, StatusBadge, StatusGlyph } from '../../ds/components.tsx';
 import { ButtonLink } from '../../components/page.tsx';
 import { driveText } from '../../components/meadows.tsx';
-import { floweringHeading, StageCard } from '../meadow/sections.tsx';
+import { ConditionsNoticeView, floweringHeading, StageCard } from '../meadow/sections.tsx';
 import { badgeStage, STAGE_WORD } from '../../lib/bloom.ts';
 import { photoUrl, type CoreData } from '../../lib/data.ts';
 import type { MeadowView } from '../../lib/derive.ts';
@@ -87,9 +87,7 @@ export function MapPeek({ v, data, areaName, onClose }: { v: MeadowView; data: C
         </section>
       )}
       {notices.map((n) => (
-        <Notice key={n.title} title={n.title} icon="triangle-alert" urgent={n.kind === 'closure'} className="peek-notice">
-          {n.text}
-        </Notice>
+        <ConditionsNoticeView key={n.title} n={n} className="peek-notice" />
       ))}
       <div className="peek-actions">
         <ButtonLink to={`/meadows/${id}`} size="lg" className="peek-open">

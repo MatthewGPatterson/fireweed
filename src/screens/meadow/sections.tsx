@@ -9,7 +9,7 @@ import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
 import { addDays, mondayOf, monthDay, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
 import { count, cx, driveTime, people } from '../../lib/format.ts';
-import type { MeadowFlower, Species } from '../../lib/types.ts';
+import type { ConditionsNotice, MeadowFlower, Species } from '../../lib/types.ts';
 
 /** "Bloom stage": the date line worded for the stage, then the four-step track. */
 export function StageCard({ v, asOf, heading: H = 'h2', why = true }: { v: MeadowView; asOf: string; heading?: 'h2' | 'h3'; why?: boolean }) {
@@ -242,18 +242,38 @@ function FlowerTile({ f, s }: { f: MeadowFlower; s: Species }) {
   );
 }
 
+/** A notice from conditions.json: closures show as alerts, and one with a source links to the whole notice there. */
+export function ConditionsNoticeView({ n, after, className }: { n: ConditionsNotice; after?: string; className?: string }) {
+  return (
+    <Notice title={n.title} icon="triangle-alert" urgent={n.urgent ?? n.kind === 'closure'} className={className}>
+      {n.text}
+      {after}
+      {n.url && (
+        <>
+          {' '}
+          <a href={n.url} className="text-link notice-source" target="_blank" rel="noopener noreferrer">
+            More from {n.source ?? 'the park'}
+            <Icon name="external-link" size={14} />
+          </a>
+        </>
+      )}
+    </Notice>
+  );
+}
+
 /** Notices in force (fire bans, closures) first, then the meadow's standing advice. */
 export function MeadowNotices({ v }: { v: MeadowView }) {
-  const notices = [
-    ...(v.conditions?.notices ?? []).map((n) => ({ title: n.title, text: n.text, icon: 'triangle-alert' as IconName, urgent: n.kind === 'closure' })),
-    ...(v.facts?.tips ?? []).map((t) => ({ title: t.title, text: t.text, icon: 'triangle-alert' as IconName, urgent: false })),
-  ];
-  if (!notices.length) return null;
+  const notices = v.conditions?.notices ?? [];
+  const tips = v.facts?.tips ?? [];
+  if (!notices.length && !tips.length) return null;
   return (
     <div className="m-notices">
       {notices.map((n) => (
-        <Notice key={n.title} title={n.title} icon={n.icon} urgent={n.urgent}>
-          {n.text}
+        <ConditionsNoticeView key={n.title} n={n} />
+      ))}
+      {tips.map((t) => (
+        <Notice key={t.title} title={t.title} icon={'triangle-alert' as IconName}>
+          {t.text}
         </Notice>
       ))}
     </div>

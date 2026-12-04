@@ -513,3 +513,14 @@
   align-self: center;
   min-height: 44px;
 }
+
+/* A notice's source: ink and underlined, so it reads as a link inside the notice's muted text. */
+.notice-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}

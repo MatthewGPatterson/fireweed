@@ -7,7 +7,8 @@
  *   node scripts/nightly/run.ts --dry-run      # fetch and work it out, but write nothing
  *
  * Writes public/data/: weekly.json, status.json, meadow-flowers.json, sightings/<meadow>.json, conditions.json.
- * About 90 requests to iNaturalist (three per meadow, plus one per tracked flower), one a second: under two minutes.
+ * About 90 requests to iNaturalist (three per meadow, plus one per tracked flower) and 13 to BC Parks (one per park,
+ * plus one for campfire bans), one a second: about two minutes.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,7 +27,8 @@ import type {
   WeeklyFile,
 } from '../../src/lib/types.ts';
 import { binomial, distinctPeople, forecastDays, meadowFlowers, rollWeekly, setWeek, sightingRecords, weekCounts } from './aggregate.ts';
-import { forecasts, observations, speciesCount, taxonId } from './sources.ts';
+import { forecasts, observations, parkAdvisories, parkAreas, speciesCount, taxonId } from './sources.ts';
+import { BC_PARKS, parkConditions, type BcpAdvisory, type BcpArea } from './parks.ts';
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public', 'data');
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(dataDir, name), 'utf8')) as T;
@@ -111,27 +113,49 @@ for (const m of meadows) {
   console.log(`  ${m.id}: ${thisWeek.people} people, ${thisWeek.sightings} sightings, ${floweringPeople} tagged flowers → ${s.stage} (${s.source})`);
 }
 
-// Five days of weather for every meadow, in one request.
-const conditions: ConditionsFile = { about: 'Forecasts from Open-Meteo, from the nightly job. Notices need a park advisories source.', updated, meadows: {} };
+// Park advisories and campfire bans from BC Parks, for the meadows inside a provincial park.
+let parks: { advisories: Map<number, BcpAdvisory[]>; areas: Map<number, BcpArea> } | null = null;
 try {
-  const days = await forecasts(
+  const orcs = [...new Set(Object.values(BC_PARKS).map((p) => p.orcs))];
+  const advisories = new Map<number, BcpAdvisory[]>();
+  for (const o of orcs) advisories.set(o, await parkAdvisories(o));
+  parks = { advisories, areas: new Map((await parkAreas(orcs)).map((a) => [a.orcs, a])) };
+  console.log(`BC Parks: ${[...advisories.values()].reduce((n, a) => n + a.length, 0)} advisories in ${orcs.length} parks`);
+} catch (e) {
+  console.warn(`Park advisories skipped, last night's kept: ${(e as Error).message}`);
+}
+
+// Five days of weather for every meadow, in one request.
+let days: Awaited<ReturnType<typeof forecasts>> | null = null;
+try {
+  days = await forecasts(
     meadows.map((m) => m.point),
     day,
     addDays(day, 4),
   );
-  meadows.forEach((m, i) => {
-    const before = previousConditions?.meadows[m.id];
-    conditions.meadows[m.id] = {
-      // Only notices with a named source carry over; the designs' samples don't.
-      notices: (before?.notices ?? []).filter((n) => n.source),
-      access: before?.access ?? 'open',
-      forecast: days[i] ? forecastDays(days[i]!) : [],
-    };
-  });
 } catch (e) {
-  console.warn(`Forecast skipped: ${(e as Error).message}`);
-  if (previousConditions) Object.assign(conditions.meadows, previousConditions.meadows);
+  console.warn(`Forecast skipped, last night's kept: ${(e as Error).message}`);
 }
+
+const conditions: ConditionsFile = {
+  about: 'Forecasts from Open-Meteo; advisories and campfire bans for meadows in provincial parks from BC Parks. From the nightly job.',
+  updated,
+  meadows: {},
+};
+meadows.forEach((m, i) => {
+  const before = previousConditions?.meadows[m.id];
+  const link = BC_PARKS[m.id];
+  const stage = status.meadows[m.id]?.stage;
+  const park = link && parks ? parkConditions(link, parks.advisories.get(link.orcs) ?? [], parks.areas.get(link.orcs), day, stage === 'over' || stage === 'not-yet') : null;
+  // Without tonight's feed a park meadow keeps last night's sourced notices; the designs' samples never carry over.
+  const kept = (before?.notices ?? []).filter((n) => n.source);
+  conditions.meadows[m.id] = {
+    notices: park ? park.notices : link ? kept : [],
+    access: park ? park.access : link ? (before?.access ?? 'open') : 'open',
+    forecast: days?.[i] ? forecastDays(days[i]!) : (before?.forecast ?? []),
+  };
+  if (park?.notices.length) console.log(`  ${m.id}: ${park.notices.map((n) => n.title).join(' · ')}${park.access === 'closed-for-winter' ? ' (closed for winter)' : ''}`);
+});
 
 write('weekly.json', weekly);
 write('status.json', status);

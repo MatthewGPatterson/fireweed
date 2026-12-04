@@ -195,8 +195,12 @@ export interface ConditionsNotice {
   kind: NoticeKind;
   title: string;
   text: string;
+  /** Who posted it, such as "BC Parks"; the designs' samples have none. */
   source?: string;
+  /** Where to read the whole notice. */
   url?: string;
+  /** Immediate danger or a closure: shown as an alert. */
+  urgent?: boolean;
 }
 
 export interface ForecastDay {

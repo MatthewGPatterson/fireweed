@@ -39,7 +39,9 @@ The app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` se
 1. **Try it once:** Actions › Nightly data › Run workflow. This commits live data for today, replacing the July sample.
 2. **Every night:** add the repository variable `NIGHTLY_ENABLED` = `true` (Settings › Secrets and variables › Actions › Variables). It runs at 8:40 a.m. BC time in summer. With `PAGES_ENABLED` = `true` too, each run republishes the app, and the Pages build leaves preview mode so the app shows today.
 
-The nightly commit counts as activity, so GitHub won't switch the schedule off after 60 quiet days. The job hasn't been run against the live APIs from the build environment (it can't reach them), so watch the first run's log. Park advisories and winter closures still need a source; until then `conditions.json` keeps only notices that name one.
+The nightly commit counts as activity, so GitHub won't switch the schedule off after 60 quiet days. The job hasn't been run against the live APIs from the build environment (it can't reach them), so watch the first run's log; a dry run against a stand-in network goes through every step.
+
+**Park advisories.** For the 15 meadows inside a provincial park, the job also reads BC Parks' published advisories and campfire bans from the [BC Parks API](https://bcparks.api.gov.bc.ca/api) (Open Government Licence – BC; 13 requests). An advisory reaches a meadow when it's urgent, shuts the whole park, or names the meadow's trails or the road to its trailhead; reservation, campground and facility notices never do. Out of season, a closure that reaches a meadow shows it as Closed for winter. Each notice links to the park's page. The parks, their ORCS numbers and each meadow's trail words are in `scripts/nightly/parks.ts`. Meadows in national parks, at resorts or on Crown land have no advisory feed yet, so they get no notices.
 
 ## Feedback
 
@@ -92,7 +94,7 @@ The workflow builds with the repository name as the base path and writes a page 
 
 - **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.
 
-- **Nightly data job** (see Nightly data above), off until switched on.
+- **Nightly data job** (see Nightly data above), off until switched on, including BC Parks advisories and campfire bans for meadows in provincial parks, shown on meadow pages and in the peek panel with a link to the park.
 
 ## Code map
 

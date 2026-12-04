@@ -1,5 +1,6 @@
 /** Pieces Discover shares across sizes: area picker, headline, stage counts and filters. Cards and rows are in components/meadows.tsx. */
-import { Chip, Notice, StatusGlyph } from '../../ds/components.tsx';
+import { Chip, StatusGlyph } from '../../ds/components.tsx';
+import { ConditionsNoticeView } from '../meadow/sections.tsx';
 import { STAGE_WORD } from '../../lib/bloom.ts';
 import { countWord, cx, people } from '../../lib/format.ts';
 import { weekdayName } from '../../lib/dates.ts';
@@ -88,13 +89,9 @@ export function FilterChips({ value, onChange, scroll }: { value: Filter | null;
   );
 }
 
+/** The first campfire ban among the meadows in reach; other notices belong to their meadow's page. */
 export function RegionNotices({ notices }: { notices: ConditionsNotice[] }) {
-  if (!notices.length) return null;
-  const n = notices[0]!;
-  return (
-    <Notice title={n.title}>
-      {n.text}
-      {n.kind === 'fire-ban' && ' Check BC Parks before you go.'}
-    </Notice>
-  );
+  const n = notices.find((x) => x.kind === 'fire-ban');
+  if (!n) return null;
+  return <ConditionsNoticeView n={n} after={n.url ? undefined : ' Check BC Parks before you go.'} />;
 }
