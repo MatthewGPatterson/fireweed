@@ -417,6 +417,170 @@
   }
 }
 
+/* ---------- Large: the peek panel beside the map (large Discover board) ---------- */
+
+.disc-peek {
+  flex: 0 0 400px;
+  width: 400px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 0;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+}
+.peek-photo {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  height: 216px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.peek-photo > img,
+.peek-photo > .thumb-ph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.peek-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.5) 0%, rgba(18, 17, 16, 0) 38%);
+}
+.peek-badge {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+.peek-close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+.peek-park {
+  margin: 20px 0 0;
+}
+.peek-name {
+  margin: 4px 0 0;
+}
+.peek-drive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.disc-peek .stage-card {
+  flex-shrink: 0;
+  margin-top: 20px;
+  background: var(--surface-raised);
+}
+.disc-peek .stage-card h3 {
+  font: var(--type-label);
+}
+.peek-flowers {
+  margin-top: 24px;
+}
+.peek-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.peek-head h3 {
+  margin: 0;
+}
+.peek-all:hover {
+  color: var(--ink);
+}
+.peek-flower-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 4px 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+.peek-flower-list > li + li::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 16px;
+  background: var(--line);
+}
+.peek-flower {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.peek-flower:hover {
+  background: var(--line);
+}
+.peek-flower:focus-visible {
+  outline-offset: -2px;
+}
+.peek-flower > img {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.peek-flower-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.peek-flower-name {
+  font-weight: 500;
+  line-height: 22px;
+}
+.peek-flower-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.peek-flower-meta > span:first-child {
+  display: inline-flex;
+}
+.peek-flower-stage {
+  color: var(--ink);
+}
+.peek-notice {
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+/* Open meadow and Plan a visit stay in view however far the panel scrolls. */
+.peek-actions {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding: 20px 0 24px;
+  background: var(--surface);
+}
+.peek-open {
+  flex: 1 1 auto;
+  background: var(--surface-raised);
+}
+.peek-plan {
+  flex: 6 1 auto;
+}
+
 /* ---------- Map ---------- */
 
 .meadow-map {
@@ -574,8 +738,13 @@
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.fw-pin.is-selected {
+.fw-pin.is-selected,
+.fw-pin.is-highlighted {
   z-index: 2;
+}
+.fw-pin.is-highlighted .fw-pin-ring {
+  width: 60px;
+  height: 60px;
 }
 .maplibregl-ctrl-attrib {
   font: 11px/1.4 var(--font-sans) !important;

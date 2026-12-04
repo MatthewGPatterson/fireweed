@@ -12,24 +12,26 @@ import { count, cx, driveTime, people } from '../../lib/format.ts';
 import type { MeadowFlower, Species } from '../../lib/types.ts';
 
 /** "Bloom stage": the date line worded for the stage, then the four-step track. */
-export function StageCard({ v, asOf }: { v: MeadowView; asOf: string }) {
+export function StageCard({ v, asOf, heading: H = 'h2', why = true }: { v: MeadowView; asOf: string; heading?: 'h2' | 'h3'; why?: boolean }) {
   const year = asOf.slice(0, 4);
   const line = stageDateLine(v.timing, v.status, year);
   const stage = badgeStage(v.status.stage);
   return (
     <section className="m-card stage-card" aria-labelledby={`stage-${v.meadow.id}`}>
       <div className="m-card-head">
-        <h2 className="title-sm" id={`stage-${v.meadow.id}`}>
+        <H className="title-sm" id={`stage-${v.meadow.id}`}>
           Bloom stage
-        </h2>
+        </H>
         <span className="caption muted">{line.note}</span>
       </div>
       <p className="caption muted stage-card-label">{line.label}</p>
       <div className="stage-card-date">
         <span className="stat-xl fw-num">{line.date ? shortDate(line.date) : '–'}</span>
-        <Link to={`/meadows/${v.meadow.id}/why`} className="text-link body-sm">
-          Why this date <Icon name="chevron-right" size={18} />
-        </Link>
+        {why && (
+          <Link to={`/meadows/${v.meadow.id}/why`} className="text-link body-sm">
+            Why this date <Icon name="chevron-right" size={18} />
+          </Link>
+        )}
       </div>
       <BloomMeter stage={stage} />
     </section>
@@ -184,16 +186,17 @@ export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string 
 }
 
 /** "What's flowering": species tiles with their stage and sightings this week. */
+/** "What's flowering" while sightings come in, "What usually flowers now" on usual timing, "What flowers here" out of bloom. */
+export function floweringHeading(v: MeadowView): string {
+  if (v.status.stage === 'not-yet' || v.status.stage === 'over' || v.conditions?.access === 'closed-for-winter') return 'What flowers here';
+  return v.status.source === 'live' ? 'What’s flowering' : 'What usually flowers now';
+}
+
 export function Flowering({ v, data, carousel }: { v: MeadowView; data: CoreData; carousel?: boolean }) {
   const entry = data.flowers?.meadows[v.meadow.id];
   const species = useMemo(() => new Map(data.species.species.map((s) => [s.id, s])), [data.species.species]);
   if (!entry || entry.species.length === 0) return null;
-  const heading =
-    v.status.stage === 'not-yet' || v.status.stage === 'over' || v.conditions?.access === 'closed-for-winter'
-      ? 'What flowers here'
-      : v.status.source === 'live'
-        ? 'What’s flowering'
-        : 'What usually flowers now';
+  const heading = floweringHeading(v);
   const items = entry.species.filter((f) => species.has(f.id)).slice(0, 4);
   return (
     <section className="flowering" aria-labelledby={`fl-${v.meadow.id}`}>

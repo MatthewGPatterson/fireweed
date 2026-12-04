@@ -249,6 +249,8 @@ export interface MeadowMapProps {
   views: MeadowView[];
   home: HomeArea | null;
   selected: string | null;
+  /** A meadow pointed at in the list: its pin grows like a selected one, without opening anything. */
+  highlight?: string | null;
   onSelect: (id: string | null) => void;
   /** The card for the selected meadow, drawn over the map's lower edge. */
   card?: React.ReactNode;
@@ -257,7 +259,7 @@ export interface MeadowMapProps {
   inset?: { top?: number; bottom?: number };
 }
 
-export function MeadowMap({ views, home, selected, onSelect, card, className, inset }: MeadowMapProps) {
+export function MeadowMap({ views, home, selected, highlight = null, onSelect, card, className, inset }: MeadowMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
@@ -268,6 +270,24 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
   const fitted = useRef(false);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const width = useRef(0);
+
+  /**
+   * Keeps the map's left edge where it was when its width changes, as when the peek panel opens beside it, so the
+   * map is cropped on the right rather than shifting under the pointer. Returns the map, resized.
+   */
+  const syncSize = () => {
+    const m = map.current;
+    const el = box.current;
+    if (!m || !el) return m;
+    const w = el.clientWidth;
+    const was = width.current;
+    width.current = w;
+    if (!was || w === was) return m;
+    m.resize();
+    m.panBy([(w - was) / 2, 0], { animate: false });
+    return m;
+  };
 
   // Create the map once.
   useEffect(() => {
@@ -297,7 +317,11 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
       /* A tile that fails to load (offline, a blocked host) leaves the rest of the map working. */
     });
     map.current = m;
+    width.current = box.current.clientWidth;
+    const watch = new ResizeObserver(() => syncSize());
+    watch.observe(box.current);
     return () => {
+      watch.disconnect();
       markers.current.forEach(({ marker }) => marker.remove());
       markers.current.clear();
       m.remove();
@@ -341,7 +365,7 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
         entry = { marker, el };
         markers.current.set(id, entry);
       }
-      renderPin(entry.el, v, stage, selected === id);
+      renderPin(entry.el, v, stage, selected === id, highlight === id);
     }
     if (!fitted.current && views.length) {
       const b = new maplibregl.LngLatBounds();
@@ -350,11 +374,11 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
       m.fitBounds(b, { padding: { top: 90 + (inset?.top ?? 0), bottom: 150 + (inset?.bottom ?? 0), left: 60, right: 80 }, maxZoom: 9, animate: false });
       fitted.current = true;
     }
-  }, [views, selected, home, inset?.top, inset?.bottom]);
+  }, [views, selected, highlight, home, inset?.top, inset?.bottom]);
 
-  // Bring the selected pin into view.
+  // Bring the selected pin into view, after any change in the map's width that came with it (the peek panel).
   useEffect(() => {
-    const m = map.current;
+    const m = syncSize();
     const v = views.find((x) => x.meadow.id === selected);
     if (!m || !v) return;
     const ll: [number, number] = [v.meadow.point.lon, v.meadow.point.lat];
@@ -428,15 +452,20 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
   );
 }
 
-function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_STAGES)[number], selected: boolean) {
-  el.className = cx('fw-pin', `fw-pin-${stage}`, selected && 'is-selected');
+function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_STAGES)[number], selected: boolean, highlighted = false) {
+  el.className = cx('fw-pin', `fw-pin-${stage}`, selected && 'is-selected', highlighted && !selected && 'is-highlighted');
+  el.dataset.meadow = v.meadow.id;
   el.setAttribute('aria-label', `${v.meadow.name}, ${STAGE_WORD[stage]}`);
   el.setAttribute('aria-pressed', String(selected));
+  el.style.zIndex = selected || highlighted ? '2' : '1';
+  // Redraw the pin's insides only when they change, so pointing along the list doesn't reload its photo.
+  const key = `${stage}|${v.meadow.photo?.file ?? ''}`;
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
   const glyph = { 'not-yet': '', starting: '<path d="M7 7 L7 1.75 A5.25 5.25 0 0 1 12.25 7 Z" fill="currentColor"/>', peak: '<circle cx="7" cy="7" r="5.25" fill="currentColor"/>', fading: '<path d="M7 1.75 A5.25 5.25 0 0 0 7 12.25 Z" fill="currentColor"/>' }[stage];
   const dot = `<span class="fw-pin-dot fw-pin-glyph"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/>${glyph}</svg></span>`;
   const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoUrl(v.meadow.photo.file)}" alt="" />` : dot;
   el.innerHTML = `<span class="fw-pin-ring">${img}</span>`;
-  el.style.zIndex = selected ? '2' : '1';
 }
 
 /** The four stage glyphs, so colour is never the only key. */

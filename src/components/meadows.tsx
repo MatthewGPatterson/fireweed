@@ -65,7 +65,8 @@ export function MeadowCard({
   featured?: boolean;
   height?: number;
   selected?: boolean;
-  onFocusPin?: (id: string) => void;
+  /** Pointing at the card points out its pin on the map; leaving it passes null. */
+  onFocusPin?: (id: string | null) => void;
   meta?: CardMeta;
   year?: string;
 }) {
@@ -77,6 +78,7 @@ export function MeadowCard({
       className={cx('meadow-card', featured && 'is-featured', selected && 'is-selected')}
       style={height ? { height } : undefined}
       onMouseEnter={onFocusPin ? () => onFocusPin(v.meadow.id) : undefined}
+      onMouseLeave={onFocusPin ? () => onFocusPin(null) : undefined}
     >
       {v.meadow.photo ? <img className="meadow-card-img" src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="meadow-card-img thumb-ph" aria-hidden="true" />}
       <span className="meadow-card-scrim" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { Suspense, use, useMemo, useState } from 'react';
+import { Suspense, use, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Icon } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
@@ -14,6 +14,7 @@ import { STAGE_WORD } from '../../lib/bloom.ts';
 import { useOnline } from '../../lib/data.ts';
 import { isOffSeason, OffSeason, OfflineCard } from './states.tsx';
 import { driveText, MapMeadowCard, MeadowCard, MeadowRow, SectionHead } from '../../components/meadows.tsx';
+import { MapPeek } from './MapPeek.tsx';
 import './discover.css';
 
 const HERO = 'fireweed-light-02-fireweed-at-dusk.jpg';
@@ -202,6 +203,26 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
   const pins = useMemo(() => [...new Map([...m.views, ...m.coming].map((v) => [v.meadow.id, v])).values()], [m.views, m.coming]);
   const sel = pins.find((v) => v.meadow.id === selected) ?? null;
   const [first, ...rest] = m.views;
+  // Pointing at a card points out its pin; choosing a pin opens its label card, or on large screens the peek panel.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const peek = layout === 'large';
+  const close = () => {
+    const id = selected;
+    setSelected(null);
+    // Focus goes back to the pin the panel or card came from.
+    if (id && document.activeElement?.closest('.disc-peek, .map-meadow-card'))
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(`.fw-pin[data-meadow="${id}"]`)?.focus());
+  };
+  // Esc closes the panel or label card, unless a dialog is open over Discover (build spec: Keys).
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
+      close();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
   return (
     <div className={`disc-split is-${layout}`}>
       <section className="disc-list" aria-label="Meadows">
@@ -235,10 +256,10 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
           </ul>
         ) : (
           <>
-            {first && <MeadowCard v={first} featured height={232} selected={first.meadow.id === selected} onFocusPin={setSelected} />}
+            {first && <MeadowCard v={first} featured height={232} selected={first.meadow.id === selected} onFocusPin={setHovered} />}
             <div className="card-grid">
               {rest.map((v) => (
-                <MeadowCard key={v.meadow.id} v={v} height={180} selected={v.meadow.id === selected} onFocusPin={setSelected} />
+                <MeadowCard key={v.meadow.id} v={v} height={180} selected={v.meadow.id === selected} onFocusPin={setHovered} />
               ))}
             </div>
           </>
@@ -257,8 +278,16 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
         <p className="caption muted disc-credit">Bloom data from iNaturalist. Drive times © OpenStreetMap contributors.</p>
       </section>
       <div className="disc-map">
-        <MeadowMap views={pins} home={home} selected={selected} onSelect={setSelected} card={sel ? <MapMeadowCard v={sel} onClose={() => setSelected(null)} /> : null} />
+        <MeadowMap
+          views={pins}
+          home={home}
+          selected={selected}
+          highlight={hovered}
+          onSelect={setSelected}
+          card={sel && !peek ? <MapMeadowCard v={sel} onClose={close} /> : null}
+        />
       </div>
+      {peek && sel && <MapPeek v={sel} data={data} areaName={home.routedFrom.replace(/^Downtown /, '')} onClose={close} />}
     </div>
   );
 }
