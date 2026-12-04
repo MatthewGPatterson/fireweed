@@ -453,7 +453,11 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
 }
 
 function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_STAGES)[number], selected: boolean, highlighted = false) {
-  el.className = cx('fw-pin', `fw-pin-${stage}`, selected && 'is-selected', highlighted && !selected && 'is-highlighted');
+  // Toggle our classes rather than set className: MapLibre's own (maplibregl-marker) position the pin over its place.
+  el.classList.add('fw-pin');
+  for (const s of BADGE_STAGES) el.classList.toggle(`fw-pin-${s}`, s === stage);
+  el.classList.toggle('is-selected', selected);
+  el.classList.toggle('is-highlighted', highlighted && !selected);
   el.dataset.meadow = v.meadow.id;
   el.setAttribute('aria-label', `${v.meadow.name}, ${STAGE_WORD[stage]}`);
   el.setAttribute('aria-pressed', String(selected));
