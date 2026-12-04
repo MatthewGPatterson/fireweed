@@ -6,6 +6,8 @@ import { Discover } from './screens/discover/Discover.tsx';
 import { MapScreen } from './screens/discover/MapScreen.tsx';
 import { MeadowPage } from './screens/meadow/MeadowPage.tsx';
 import { PlanVisit } from './screens/plan/PlanVisit.tsx';
+import { ComingPage, PeakNowPage } from './screens/lists/Lists.tsx';
+import { PlanTripPage, SavedPage } from './screens/saved/Saved.tsx';
 
 /** Routes from the build spec's "Screens and routes". Screens not built yet show a placeholder. */
 export const router = createBrowserRouter(
@@ -28,13 +30,13 @@ export const router = createBrowserRouter(
         { path: 'meadows/:meadowId/directions', element: <Placeholder title="Directions" /> },
         { path: 'meadows/:meadowId/trails', element: <Placeholder title="Trails" /> },
         { path: 'meadows/:meadowId/photos/:n', element: <Placeholder title="Photo" /> },
-        { path: 'peak-now', element: <Placeholder title="Peak now" /> },
-        { path: 'coming', element: <Placeholder title="Coming into bloom" /> },
+        { path: 'peak-now', element: <PeakNowPage /> },
+        { path: 'coming', element: <ComingPage /> },
         { path: 'search', element: <Placeholder title="Search" /> },
-        { path: 'plan', element: <Placeholder title="Plan a trip" /> },
+        { path: 'plan', element: <PlanTripPage /> },
         { path: 'trails/:trailId', element: <Placeholder title="Trail" /> },
         { path: 'flowers/:speciesId', element: <Placeholder title="Flower" /> },
-        { path: 'saved', element: <Placeholder title="Saved" /> },
+        { path: 'saved', element: <SavedPage /> },
         { path: 'settings', element: <SettingsPreview /> },
         { path: 'settings/:page', element: <Placeholder title="Settings" /> },
         { path: 'about/:page', element: <Placeholder title="About and legal" /> },

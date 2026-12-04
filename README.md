@@ -56,7 +56,12 @@ The workflow builds with the repository name as the base path and writes a page 
 
 ## What's built
 
-The core loop: **Discover** (with the map), **Meadow** and **Plan a visit**, at every size, in dark and light, plus the phone Map tab and the meadow menu, save and undo. Settings is a stand-in with Appearance, home area and drive time. The other screens in the spec are next; their routes show a placeholder for now.
+- **Discover** (with the map), **Meadow** and **Plan a visit**, at every size, in dark and light, plus the phone Map tab and the meadow menu, save and undo.
+- **Peak now** and **Coming into bloom**, the full lists behind Discover, with the count of meadows starting beyond your drive time.
+- **Saved**: saved meadows sorted by bloom, plans coming up and past trips (Meadows and Plans tabs on phone), the empty states, and **Plan a trip**, which picks a meadow and opens Plan a visit on it.
+- Plans: Plan a visit pages through the next eight weeks five days at a time and has **Save to my plans**. The designs show plans on Saved but no control that makes one, so this is the smallest addition that does; plans live in the browser like saved meadows.
+
+Settings is a stand-in with Appearance, home area and drive time. The other screens in the spec are next; their routes show a placeholder for now.
 
 ## Code map
 
@@ -65,7 +70,8 @@ The core loop: **Discover** (with the map), **Meadow** and **Plan a visit**, at 
 | `src/ds/` | The design system's components, ported to typed React, and its stylesheet |
 | `src/lib/` | Data loading, the bloom rules (`bloom.ts`), dates, formats and settings |
 | `src/app/` | The frame: side nav, rail, bottom nav and layout by window width |
-| `src/screens/` | Discover, Meadow and Plan a visit |
+| `src/components/` | Pieces several screens share: meadow cards and rows, dialogs, the toast, page titles |
+| `src/screens/` | One folder per screen: Discover, Meadow, Plan a visit, the lists and Saved |
 | `src/map/` | The MapLibre map, loaded only where a map shows |
 | `scripts/` | The nightly job's status step and the Pages route writer |
 | `public/data/` | The data the app reads; see the export kit's data README |

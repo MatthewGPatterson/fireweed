@@ -1,4 +1,4 @@
-import { Suspense, use, useEffect, useRef } from 'react';
+import { Suspense, use, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Icon, StatusGlyph, type IconName } from '../ds/components.tsx';
 import { hasBottomNav, hasSideNav, useLayout, type Layout } from './layout.ts';
@@ -56,11 +56,33 @@ function useSlashToSearch() {
   }, [navigate]);
 }
 
-function navClass({ isActive }: { isActive: boolean }) {
-  return cx('sidenav-link', isActive && 'is-active');
+type Section = 'discover' | 'map' | 'saved' | 'settings' | null;
+
+/** Which destination a page belongs to, so its nav item stays lit on the pages under it. */
+function sectionOf(pathname: string, layout: Layout): Section {
+  if (pathname === '/map') return layout === 'phone' || layout === 'tablet' ? 'map' : 'discover';
+  if (pathname === '/saved' || pathname === '/plan') return 'saved';
+  if (/^\/(settings|about|feedback)(\/|$)/.test(pathname)) return 'settings';
+  if (pathname === '/' || /^\/(peak-now|coming|meadows|trails|flowers)(\/|$)/.test(pathname)) return 'discover';
+  return null;
+}
+
+function useSection(): Section {
+  const { pathname } = useLocation();
+  return sectionOf(pathname, useLayout());
+}
+
+function SideLink({ to, icon, label, on }: { to: string; icon: IconName; label: string; on: boolean }) {
+  return (
+    <Link to={to} className={cx('sidenav-link', on && 'is-active')} aria-current={on ? 'page' : undefined}>
+      <Icon name={icon} size={22} />
+      <span className="grow">{label}</span>
+    </Link>
+  );
 }
 
 function SideNav({ large }: { large: boolean }) {
+  const section = useSection();
   return (
     <nav className="sidenav" aria-label="Main">
       <div className="sidenav-in">
@@ -75,14 +97,8 @@ function SideNav({ large }: { large: boolean }) {
           </kbd>
         </Link>
         <div className="sidenav-links">
-          <NavLink to="/" end className={navClass}>
-            <Icon name="compass" size={22} />
-            <span className="grow">Discover</span>
-          </NavLink>
-          <NavLink to="/saved" className={navClass}>
-            <Icon name="bookmark" size={22} />
-            <span className="grow">Saved</span>
-          </NavLink>
+          <SideLink to="/" icon="compass" label="Discover" on={section === 'discover'} />
+          <SideLink to="/saved" icon="bookmark" label="Saved" on={section === 'saved'} />
         </div>
         {large && (
           <Suspense fallback={null}>
@@ -91,10 +107,7 @@ function SideNav({ large }: { large: boolean }) {
         )}
         <div className="grow sidenav-spacer" />
         <div className="sidenav-foot">
-          <NavLink to="/settings" className={navClass}>
-            <Icon name="settings" size={22} />
-            <span className="grow">Settings</span>
-          </NavLink>
+          <SideLink to="/settings" icon="settings" label="Settings" on={section === 'settings'} />
         </div>
       </div>
     </nav>
@@ -141,10 +154,11 @@ function SavedMeadows() {
 }
 
 function Rail() {
-  const items: [string, string, IconName][] = [
-    ['/', 'Discover', 'compass'],
-    ['/saved', 'Saved', 'bookmark'],
-    ['/settings', 'Settings', 'settings'],
+  const section = useSection();
+  const items: [string, string, IconName, Section][] = [
+    ['/', 'Discover', 'compass', 'discover'],
+    ['/saved', 'Saved', 'bookmark', 'saved'],
+    ['/settings', 'Settings', 'settings', 'settings'],
   ];
   return (
     <nav className="rail" aria-label="Main">
@@ -152,13 +166,13 @@ function Rail() {
         <Link to="/" className="rail-logo" aria-label="Fireweed, Discover">
           <Logo kind="symbol" height={22} />
         </Link>
-        {items.map(([to, label, icon]) => (
-          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('rail-link', isActive && 'is-active')}>
+        {items.map(([to, label, icon, sec]) => (
+          <Link key={to} to={to} className={cx('rail-link', section === sec && 'is-active')} aria-current={section === sec ? 'page' : undefined}>
             <span className="rail-icon">
               <Icon name={icon} size={22} />
             </span>
             <span className="rail-label">{label}</span>
-          </NavLink>
+          </Link>
         ))}
       </div>
     </nav>
@@ -166,19 +180,17 @@ function Rail() {
 }
 
 function BottomNav({ layout }: { layout: Layout }) {
-  const { pathname } = useLocation();
-  const ref = useRef<HTMLElement>(null);
-  const items: [string, string, IconName][] = [
-    ['/', 'Discover', 'compass'],
-    ['/map', 'Map', 'map'],
-    ['/saved', 'Saved', 'bookmark'],
-    ['/settings', 'Settings', 'settings'],
+  const section = useSection();
+  const items: [string, string, IconName, Section][] = [
+    ['/', 'Discover', 'compass', 'discover'],
+    ['/map', 'Map', 'map', 'map'],
+    ['/saved', 'Saved', 'bookmark', 'saved'],
+    ['/settings', 'Settings', 'settings', 'settings'],
   ];
-  const active = (to: string) => (to === '/' ? pathname === '/' || pathname.startsWith('/meadows') : pathname.startsWith(to));
   return (
-    <nav ref={ref} className={cx('fw-nav', 'bottomnav', `bottomnav-${layout}`)} aria-label="Main">
-      {items.map(([to, label, icon]) => (
-        <Link key={to} to={to} aria-current={active(to) ? 'page' : undefined}>
+    <nav className={cx('fw-nav', 'bottomnav', `bottomnav-${layout}`)} aria-label="Main">
+      {items.map(([to, label, icon, sec]) => (
+        <Link key={to} to={to} aria-current={section === sec ? 'page' : undefined}>
           <Icon name={icon} size={22} />
           <span className="micro">{label}</span>
         </Link>

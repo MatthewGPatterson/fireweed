@@ -1,5 +1,5 @@
 import { Suspense, use, useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router';
+import { Outlet, useLocation, useNavigate, useParams } from 'react-router';
 import { Button, Icon, IconButton, StatusBadge } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
@@ -8,6 +8,7 @@ import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { setSetting, toggleSaved, useSettings } from '../../lib/settings.ts';
 import { badgeSource, badgeStage } from '../../lib/bloom.ts';
 import { cx, driveTime } from '../../lib/format.ts';
+import { Toast } from '../../components/page.tsx';
 import { Flowering, GettingThere, MeadowNotices, PeopleOrTiming, RecentPhotos, Reminder, StageCard } from './sections.tsx';
 import './meadow.css';
 
@@ -64,7 +65,7 @@ function MeadowContent() {
           <Actions v={v} />
         </div>
       )}
-      {toast && <Toast text={toast} onUndo={() => toggleSaved(v.meadow.id)} onDone={() => setToast(null)} />}
+      {toast && <Toast text={toast} onUndo={() => toggleSaved(v.meadow.id)} onDone={() => setToast(null)} link={{ to: '/saved', label: 'Open Saved' }} />}
       <Outlet />
     </article>
   );
@@ -188,34 +189,6 @@ function MoreMenu({ v }: { v: MeadowView }) {
           </button>
         </div>
       )}
-    </div>
-  );
-}
-
-/** "Saved to your meadows" with Undo, for about 6 seconds. */
-function Toast({ text, onUndo, onDone }: { text: string; onUndo: () => void; onDone: () => void }) {
-  const done = useRef(onDone);
-  done.current = onDone;
-  useEffect(() => {
-    const t = setTimeout(() => done.current(), 6000);
-    return () => clearTimeout(t);
-  }, [text]);
-  return (
-    <div className="m-toast body-sm" role="status">
-      <span>{text}</span>
-      <button
-        type="button"
-        className="label m-toast-undo"
-        onClick={() => {
-          onUndo();
-          onDone();
-        }}
-      >
-        Undo
-      </button>
-      <Link to="/saved" className="sr-only">
-        Open Saved
-      </Link>
     </div>
   );
 }

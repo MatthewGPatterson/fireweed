@@ -21,6 +21,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .fw-btn-secondary { background: var(--ink); color: var(--bg); }
 .fw-btn-glass { background: var(--glass); color: var(--on-glass); border-color: var(--glass-line); backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass)); }
 .fw-btn-ghost { background: transparent; color: var(--ink); }
+.fw-btn-outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.fw-btn-outline:hover { background: var(--surface); }
 
 /* IconButton */
 .fw-iconbtn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-control-md); height: var(--size-control-md); padding: 0; border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; transition: transform 120ms ease-out; }

@@ -57,8 +57,9 @@ export function GlyphParts({ status }: { status: BadgeStage }) {
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primary = Ember, once per screen; secondary (default) = Ink fill; glass = over photos; ghost = text only. */
-  variant?: 'primary' | 'secondary' | 'glass' | 'ghost';
+  /** primary = Ember, once per screen; secondary (default) = Ink fill; glass = over photos; ghost = text only;
+   *  outline = a bordered pill for quieter actions on plain backgrounds, as the Saved and empty-state boards draw it. */
+  variant?: 'primary' | 'secondary' | 'glass' | 'ghost' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   icon?: IconName;
   iconRight?: IconName;

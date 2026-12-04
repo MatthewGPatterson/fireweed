@@ -1,0 +1,468 @@
+/* Pieces several screens share: section heads, meadow cards and rows, the toast and page intros. */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+
+/* ---------- Meadow cards ---------- */
+
+.meadow-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: 180px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink-on-photo);
+}
+.meadow-card:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.meadow-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.meadow-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0) 22%, rgba(18, 17, 16, 0.8) 56%, rgba(18, 17, 16, 0.92) 100%);
+}
+.meadow-card.is-featured .meadow-card-scrim {
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0) 30%, rgba(18, 17, 16, 0.8) 60%, rgba(18, 17, 16, 0.92) 100%);
+}
+.meadow-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+.meadow-card-open {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  pointer-events: none;
+}
+.meadow-card-body {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.meadow-card.is-featured .meadow-card-body {
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  gap: 4px;
+}
+.meadow-card-park {
+  color: var(--ink-on-photo-muted);
+}
+.meadow-card-name {
+  font: var(--type-title-md);
+  letter-spacing: var(--type-title-md-tracking);
+}
+.meadow-card-link {
+  color: var(--ink-on-photo);
+}
+.meadow-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.meadow-card-link:focus-visible {
+  outline: none;
+}
+.meadow-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 4px;
+  color: var(--ink-on-photo-muted);
+}
+.meadow-card.is-featured .meadow-card-meta {
+  margin-top: 8px;
+}
+.meadow-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.meadow-card.is-selected::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid var(--ink);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.meadow-card .fw-status {
+  background: var(--glass-strong);
+}
+
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.card-grid .meadow-card {
+  flex: 1 1 200px;
+}
+
+.card-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 0 20px 4px;
+}
+.card-carousel::-webkit-scrollbar {
+  display: none;
+}
+.card-carousel .meadow-card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  scroll-margin-left: 20px;
+}
+
+.card-mosaic {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr;
+  gap: 12px;
+  height: 340px;
+}
+.card-mosaic > .meadow-card {
+  height: 100%;
+}
+.card-mosaic-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+.card-mosaic-side .meadow-card {
+  height: 100%;
+}
+
+/* ---------- Rows ---------- */
+
+.row-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.meadow-row + .meadow-row {
+  border-top: 1px solid var(--line);
+}
+.meadow-row-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.meadow-row-link:hover,
+.meadow-row.is-selected .meadow-row-link {
+  background: var(--surface-raised);
+}
+.meadow-row-link:focus-visible {
+  outline-offset: -2px;
+}
+.meadow-row-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex: none;
+}
+.meadow-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.meadow-row-name {
+  font: var(--type-title-sm);
+  letter-spacing: var(--type-title-sm-tracking);
+}
+.meadow-row-stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.meadow-row-stage > span:not(.meadow-row-detail) {
+  flex: none;
+}
+.meadow-row-glyph {
+  display: inline-flex;
+  color: var(--status-not-yet);
+}
+.meadow-row-glyph.fw-pin-peak {
+  color: var(--status-peak);
+}
+.meadow-row-glyph.fw-pin-starting {
+  color: var(--status-starting);
+}
+.meadow-row-glyph.fw-pin-fading {
+  color: var(--status-fading);
+}
+
+
+.meadow-row-detail {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+.meadow-row.has-action {
+  display: flex;
+  align-items: center;
+}
+.meadow-row.has-action .meadow-row-link {
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+}
+.meadow-row-action {
+  flex: none;
+  margin-right: 12px;
+}
+
+/* A row that isn't a meadow: "6 more starting farther away". */
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.more-row:hover {
+  background: var(--surface-raised);
+}
+.more-row-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+.more-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-float);
+}
+.layout-desktop .toast,
+.layout-large .toast,
+.layout-tablet-landscape .toast {
+  bottom: 32px;
+}
+.toast-undo {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--bg);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.toast-undo:focus-visible {
+  outline-color: var(--bg);
+}
+
+/* ---------- Page intro: back, a two-part title and a caption ---------- */
+
+.page-title {
+  margin: 0;
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+}
+.page-title > span {
+  display: block;
+}
+.page-title-sub {
+  color: var(--ink-muted);
+}
+.page-caption {
+  margin-top: 12px;
+  color: var(--ink-muted);
+}
+.back-button {
+  margin-bottom: 28px;
+}
+.footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--ink-muted);
+}
+.footnote .fw-icon {
+  flex: none;
+  margin-top: 0;
+}
+
+/* ---------- Plain pages: lists, Saved, Search and Settings ---------- */
+
+/* One centred column: up to 1110 px on desktop, 1490 px on large, 16 to 45 (95 on large) px from the edges. */
+.page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+.layout-tablet .page {
+  padding: 32px 32px 40px;
+}
+.layout-tablet-landscape .page {
+  padding: 26px 28px 40px;
+}
+.layout-desktop .page {
+  max-width: calc(1110px + 2 * 45px);
+  padding: 48px clamp(16px, 3.2vw, 45px) 48px;
+}
+.layout-large .page {
+  max-width: calc(1490px + 2 * 95px);
+  padding: 48px clamp(16px, 5vw, 95px) 48px;
+}
+
+/* ---------- Dialogs: centred on tablet and wider, a bottom sheet on phone ---------- */
+
+.dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  overflow-y: auto;
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.dialog.is-sheet {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 0;
+}
+.dialog-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 20px 20px;
+}
+.is-sheet .dialog-panel {
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+}
+.is-sheet .fw-sheet-handle {
+  margin-bottom: 0;
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dialog-head p {
+  margin-top: 2px;
+}
+
+
+/* Stage colours for a glyph, so the stage is never colour alone: the word always sits beside it. */
+.tone-not-yet {
+  color: var(--status-not-yet);
+}
+.tone-starting {
+  color: var(--status-starting);
+}
+.tone-peak {
+  color: var(--status-peak);
+}
+.tone-fading {
+  color: var(--status-fading);
+}
+
+/* ---------- Empty states ---------- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 24px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+.empty-state-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.empty-state p {
+  max-width: 420px;
+}
+.empty-state .fw-btn {
+  margin-top: 16px;
+}

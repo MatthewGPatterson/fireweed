@@ -1,0 +1,101 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { CoreData } from '../src/lib/data.ts';
+import { discoverLists, findView, peakNotSaved, planViews, savedViews, stageOnDay } from '../src/lib/derive.ts';
+import { getSettings, setSetting, togglePlan, type Settings } from '../src/lib/settings.ts';
+import { comingLine, untilLine } from '../src/components/meadows.tsx';
+
+const read = <T>(name: string): T => JSON.parse(readFileSync(join(process.cwd(), 'public', 'data', name), 'utf8')) as T;
+const data: CoreData = {
+  meadows: read('meadows.json'),
+  status: read('status.json'),
+  timing: read('usual-timing.json'),
+  weekly: read('weekly.json'),
+  drive: read('drive-times.json'),
+  homeAreas: read('home-areas.json'),
+  species: read('species.json'),
+  trails: read('trails.json'),
+  facts: read('meadow-facts.json'),
+  flowers: read('meadow-flowers.json'),
+  conditions: read('conditions.json'),
+};
+const asOf = data.status.asOf;
+const base: Settings = { homeArea: 'vancouver', maxDrive: 480, appearance: 'device', saved: [], hidden: [], plans: [] };
+const view = (id: string, s: Settings = base) => findView(data, s, id)!;
+
+describe('the lists behind Discover', () => {
+  it('counts meadows coming into bloom beyond the drive time', () => {
+    const near = discoverLists(data, { ...base, maxDrive: 240 });
+    const far = discoverLists(data, { ...base, maxDrive: 100000 });
+    expect(far.farther).toBe(0);
+    expect(near.farther).toBeGreaterThan(0);
+    // Every starting or not-yet meadow is either listed or counted as farther away.
+    const all = Object.values(data.status.meadows).filter((m) => m.stage === 'starting' || m.stage === 'not-yet').length;
+    expect(near.coming.length + near.farther).toBe(all);
+  });
+  it('leaves hidden meadows out of the farther count', () => {
+    const lists = discoverLists(data, { ...base, maxDrive: 240 });
+    const far = Object.keys(data.status.meadows).find((id) => {
+      const v = view(id);
+      return (v.status.stage === 'starting' || v.status.stage === 'not-yet') && (v.driveMinutes ?? 0) > 240;
+    })!;
+    const hidden = discoverLists(data, { ...base, maxDrive: 240, hidden: [far] });
+    expect(hidden.farther).toBe(lists.farther - 1);
+  });
+  it('words the coming line by stage', () => {
+    expect(comingLine(view('taylor'), '2026')).toBe('Peak from about Jul 20');
+  });
+  it('words the plan picker line by stage', () => {
+    expect(untilLine(view('mits'), '2026')).toBe('until about Aug 9');
+    expect(untilLine(view('taylor'), '2026')).toBe('peak from about Jul 20');
+  });
+});
+
+describe('saved meadows and plans', () => {
+  it('sorts saved meadows by bloom, peak first', () => {
+    const saved = savedViews(data, { ...base, saved: ['taylor', 'mits'] });
+    expect(saved.map((v) => v.meadow.id)).toEqual(['mits', 'taylor']);
+  });
+  it('offers meadows at peak that are not saved yet, closest first', () => {
+    const near = peakNotSaved(data, { ...base, saved: ['heather'] });
+    expect(near.some((v) => v.meadow.id === 'heather')).toBe(false);
+    const drives = near.map((v) => v.driveMinutes ?? 0);
+    expect([...drives].sort((a, b) => a - b)).toEqual(drives);
+  });
+  it('splits plans into coming up and past trips', () => {
+    const plans = planViews(data, {
+      ...base,
+      plans: [
+        { meadowId: 'cheam', date: '2026-06-28' },
+        { meadowId: 'taylor', date: '2026-07-04' },
+        { meadowId: 'trophy', date: '2026-08-01' },
+        { meadowId: 'mits', date: asOf },
+        { meadowId: 'gone', date: '2026-08-02' },
+      ],
+    });
+    expect(plans.coming.map((p) => p.plan.meadowId)).toEqual(['mits', 'trophy']);
+    expect(plans.past.map((p) => p.plan.meadowId)).toEqual(['taylor', 'cheam']);
+    expect(plans.coming[0]!.forecast?.date).toBe(asOf);
+  });
+  it('gives a past trip the stage it had that day, and a coming one its likely stage', () => {
+    expect(stageOnDay(view('taylor'), '2026-07-04', asOf)).toBe('starting');
+    expect(stageOnDay(view('mits'), '2026-08-01', asOf)).toBe('peak');
+    expect(stageOnDay(view('mits'), '2026-09-30', asOf)).toBe('over');
+  });
+});
+
+describe('plans kept on the device', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    setSetting('plans', []);
+  });
+  it('adds and removes a plan, keeping them in date order', () => {
+    expect(togglePlan('trophy', '2026-08-01')).toBe(true);
+    expect(togglePlan('mits', '2026-07-18')).toBe(true);
+    expect(getSettings().plans.map((p) => p.date)).toEqual(['2026-07-18', '2026-08-01']);
+    expect(JSON.parse(localStorage.getItem('fireweed.plans')!)).toHaveLength(2);
+    expect(togglePlan('trophy', '2026-08-01')).toBe(false);
+    expect(getSettings().plans).toEqual([{ meadowId: 'mits', date: '2026-07-18' }]);
+  });
+});

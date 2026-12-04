@@ -1,11 +1,8 @@
-/** Pieces Discover shares across sizes: area picker, headline, stage counts, filters, meadow cards and rows. */
+/** Pieces Discover shares across sizes: area picker, headline, stage counts and filters. Cards and rows are in components/meadows.tsx. */
 import { Link } from 'react-router';
-import { Chip, Icon, IconButton, Notice, StatusBadge, StatusGlyph } from '../../ds/components.tsx';
-import type { MeadowView } from '../../lib/derive.ts';
-import { shortPark } from '../../lib/derive.ts';
-import { badgeSource, badgeStage, STAGE_WORD } from '../../lib/bloom.ts';
-import { photoUrl } from '../../lib/data.ts';
-import { countWord, cx, driveTime, people } from '../../lib/format.ts';
+import { Chip, Icon, Notice, StatusGlyph } from '../../ds/components.tsx';
+import { STAGE_WORD } from '../../lib/bloom.ts';
+import { countWord, cx, people } from '../../lib/format.ts';
 import { weekdayName } from '../../lib/dates.ts';
 import type { ConditionsNotice } from '../../lib/types.ts';
 
@@ -102,109 +99,6 @@ export function FilterChips({ value, onChange, scroll }: { value: Filter; onChan
   );
 }
 
-/** "11 people" for live meadows, "Usual timing" for the rest. */
-export function peopleOrUsual(v: MeadowView): string {
-  return v.status.source === 'live' && v.status.people != null ? people(v.status.people) : 'Usual timing';
-}
-
-export function driveText(v: MeadowView, withWord: boolean): string {
-  if (v.driveMinutes == null) return '';
-  return `${driveTime(v.driveMinutes)}${v.ferry ? ' with ferry' : withWord ? ' drive' : ''}`;
-}
-
-/** A photo card that opens the meadow. Featured cards are taller and say "drive". */
-export function MeadowCard({ v, featured, height, selected, onFocusPin }: { v: MeadowView; featured?: boolean; height?: number; selected?: boolean; onFocusPin?: (id: string) => void }) {
-  const stage = badgeStage(v.status.stage);
-  const to = `/meadows/${v.meadow.id}`;
-  return (
-    <article
-      className={cx('meadow-card', featured && 'is-featured', selected && 'is-selected')}
-      style={height ? { height } : undefined}
-      onMouseEnter={onFocusPin ? () => onFocusPin(v.meadow.id) : undefined}
-    >
-      {v.meadow.photo ? <img className="meadow-card-img" src={photoUrl(v.meadow.photo.file)} alt={v.meadow.photo.alt} /> : <span className="meadow-card-img thumb-ph" aria-hidden="true" />}
-      <span className="meadow-card-scrim" aria-hidden="true" />
-      <StatusBadge status={stage} className="meadow-card-badge" />
-      <span className="meadow-card-open fw-iconbtn fw-iconbtn-glass" aria-hidden="true">
-        <Icon name="arrow-up-right" size={22} />
-      </span>
-      <div className="meadow-card-body">
-        <span className="meadow-card-park caption">{v.meadow.park}</span>
-        <h3 className="meadow-card-name">
-          <Link to={to} className="meadow-card-link">
-            {v.meadow.name}
-          </Link>
-        </h3>
-        <div className="meadow-card-meta caption">
-          {v.driveMinutes != null && (
-            <span>
-              <Icon name="clock" size={16} />
-              {driveText(v, !!featured)}
-            </span>
-          )}
-          <span>
-            <Icon name={v.status.source === 'live' ? 'users' : 'history'} size={16} />
-            {peopleOrUsual(v)}
-          </span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** A list row: thumbnail, name, stage and park, drive and people. */
-export function MeadowRow({ v, selected, people: showPeople = true }: { v: MeadowView; selected?: boolean; people?: boolean }) {
-  const stage = badgeStage(v.status.stage);
-  return (
-    <li className={cx('meadow-row', selected && 'is-selected')}>
-      <Link to={`/meadows/${v.meadow.id}`} className="meadow-row-link">
-        {v.meadow.photo ? <img className="meadow-row-thumb" src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="meadow-row-thumb thumb-ph" aria-hidden="true" />}
-        <span className="meadow-row-text">
-          <span className="meadow-row-name">{v.meadow.name}</span>
-          <span className="meadow-row-stage caption">
-            <span className={cx('meadow-row-glyph', `fw-pin-${stage}`)}>
-              <StatusGlyph status={stage} size={12} />
-            </span>
-            <span>{STAGE_WORD[stage]}</span>
-            <span className="muted">· {shortPark(v.meadow.park)}</span>
-          </span>
-          <span className="meadow-row-meta caption muted">
-            {driveText(v, true)}
-            {showPeople && ` · ${v.status.source === 'live' && v.status.people != null ? `${people(v.status.people)} this week` : 'Usual timing'}`}
-          </span>
-        </span>
-        <Icon name="chevron-right" size={20} className="muted" />
-      </Link>
-    </li>
-  );
-}
-
-/** The card for the pin selected on the map. */
-export function MapMeadowCard({ v, onClose }: { v: MeadowView; onClose?: () => void }) {
-  const stage = badgeStage(v.status.stage);
-  return (
-    <div className="map-meadow-card">
-      <Link to={`/meadows/${v.meadow.id}`} className="map-meadow-card-link">
-        {v.meadow.photo ? <img src={photoUrl(v.meadow.photo.file)} alt="" /> : <span className="thumb-ph" aria-hidden="true" />}
-        <span className="map-meadow-card-text">
-          <span className={cx('map-meadow-card-stage caption', `fw-pin-${stage}`)}>
-            <StatusGlyph status={stage} size={12} />
-            <span>{v.status.source === 'live' && stage === 'peak' ? 'Peak now' : STAGE_WORD[stage]}</span>
-            {badgeSource(v.status) === 'usual' && <span className="muted">· Usual timing</span>}
-          </span>
-          <span className="title-sm">{v.meadow.name}</span>
-          <span className="caption muted">
-            {shortPark(v.meadow.park)}
-            {v.driveMinutes != null && ` · ${driveText(v, false)}`}
-          </span>
-        </span>
-        <Icon name="chevron-right" size={20} className="muted" />
-      </Link>
-      {onClose && <IconButton icon="x" label="Close" variant="surface" size="sm" className="map-meadow-card-close" onClick={onClose} />}
-    </div>
-  );
-}
-
 export function RegionNotices({ notices }: { notices: ConditionsNotice[] }) {
   if (!notices.length) return null;
   const n = notices[0]!;
@@ -213,23 +107,5 @@ export function RegionNotices({ notices }: { notices: ConditionsNotice[] }) {
       {n.text}
       {n.kind === 'fire-ban' && ' Check BC Parks before you go.'}
     </Notice>
-  );
-}
-
-export function SectionHead({ title, count, to, id }: { title: string; count?: string; to?: string; id?: string }) {
-  return (
-    <div className="section-head">
-      <h2 className="title-sm" id={id}>
-        {title}
-      </h2>
-      {to ? (
-        <Link to={to} className="text-link caption">
-          {count ?? 'See all'}
-          <Icon name="arrow-right" size={16} />
-        </Link>
-      ) : (
-        count && <span className="caption muted">{count}</span>
-      )}
-    </div>
   );
 }

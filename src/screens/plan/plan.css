@@ -1,62 +1,32 @@
 /* Plan a visit: a dialog over the meadow on tablet and wider, a bottom sheet on phone. */
 
-.plan-dialog {
+.dialog.plan-dialog {
   width: min(360px, calc(100vw - 32px));
-  max-height: calc(100dvh - 48px);
-  padding: 0;
-  border: 1px solid var(--glass-line);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--bg) 97%, transparent);
-  color: var(--ink);
-  box-shadow: var(--shadow-float);
-  backdrop-filter: blur(var(--blur-strong));
-  -webkit-backdrop-filter: blur(var(--blur-strong));
-  overflow-y: auto;
 }
-.plan-dialog::backdrop {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-.plan-dialog.is-sheet {
+.dialog.plan-dialog.is-sheet {
   width: 100%;
-  max-width: none;
-  margin: auto 0 0;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  border-bottom: 0;
-}
-.plan-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px 20px 20px;
-}
-.is-sheet .plan-panel {
-  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
-}
-.is-sheet .fw-sheet-handle {
-  margin-bottom: 0;
-}
-.plan-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-.plan-head p {
-  margin-top: 2px;
 }
 
 .plan-days {
-  margin: 0;
-  padding: 0;
-  border: 0;
   min-width: 0;
 }
-.plan-days legend {
-  padding: 0;
+.plan-days-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 8px;
+}
+.plan-days-head > .caption {
   font-weight: 500;
+}
+.plan-days-page {
+  display: flex;
+  gap: 6px;
+}
+.plan-days-page .fw-iconbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .plan-days-row {
   display: grid;
@@ -153,4 +123,17 @@
 }
 .plan-drive-value {
   max-width: 60%;
+}
+
+.plan-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-see {
+  align-self: center;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }

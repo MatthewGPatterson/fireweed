@@ -5,7 +5,8 @@ import { hasBottomNav, useLayout } from '../../app/layout.ts';
 import { homeArea } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { MeadowMap } from '../../map/LazyMap.tsx';
-import { AreaPicker, FilterChips, MapMeadowCard, type Filter } from './parts.tsx';
+import { AreaPicker, FilterChips, type Filter } from './parts.tsx';
+import { MapMeadowCard } from '../../components/meadows.tsx';
 import { useDiscover } from './Discover.tsx';
 import './discover.css';
 

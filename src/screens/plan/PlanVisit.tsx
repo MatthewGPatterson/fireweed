@@ -1,17 +1,22 @@
-import { use, useEffect, useId, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { use, useId, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button, Icon, IconButton, StatusGlyph } from '../../ds/components.tsx';
 import { useLayout } from '../../app/layout.ts';
+import { Dialog } from '../../components/Dialog.tsx';
 import { loadCore } from '../../lib/data.ts';
 import { findView, homeArea, shortPark, type MeadowView } from '../../lib/derive.ts';
-import { useSettings } from '../../lib/settings.ts';
+import { togglePlan, useSettings } from '../../lib/settings.ts';
 import { badgeStage, likelyStageOn, stageSpan } from '../../lib/bloom.ts';
-import { addDays, dayOfMonth, shortDate, weekdayName, weekdayShort } from '../../lib/dates.ts';
+import { addDays, daysBetween, dayOfMonth, shortDate, weekdayName, weekdayShort } from '../../lib/dates.ts';
 import { cx, driveTime } from '../../lib/format.ts';
 import type { ForecastDay, Stage } from '../../lib/types.ts';
 import './plan.css';
 
-/** Plan a visit: a dialog over the meadow. Five days, the likely stage each day and why, the weather, the drive. */
+/** How far ahead a plan can go: the rest of a summer's flowering, about eight weeks. */
+const MAX_AHEAD = 56;
+const STRIP = 5;
+
+/** Plan a visit: a dialog over the meadow. Five days at a time, the likely stage each day and why, the weather, the drive. */
 export function PlanVisit() {
   const { meadowId = '' } = useParams();
   const data = use(loadCore());
@@ -21,114 +26,135 @@ export function PlanVisit() {
   return <PlanDialog v={v} asOf={data.status.asOf} areaName={homeArea(data, settings).routedFrom.replace(/^Downtown /, '')} />;
 }
 
+/** The weekend is when most people go: start on the first Saturday shown, else the first day. */
 function defaultDay(days: string[]): string {
-  // The weekend is when most people go: start on the first Saturday shown, else today.
   return days.find((d) => weekdayName(d) === 'Saturday') ?? days[0]!;
+}
+
+/** `?day=` opens a saved plan on its day, when that day is still to come and within reach. */
+function requestedDay(param: string | null, asOf: string): string | null {
+  if (!param || !/^\d{4}-\d{2}-\d{2}$/.test(param)) return null;
+  const ahead = daysBetween(asOf, param);
+  return ahead >= 0 && ahead <= MAX_AHEAD ? param : null;
 }
 
 function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaName: string }) {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const layout = useLayout();
-  const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const days = Array.from({ length: 5 }, (_, i) => addDays(asOf, i));
-  const [day, setDay] = useState(() => defaultDay(days));
-  const close = () => navigate(`/meadows/${v.meadow.id}`, { replace: true });
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (d && !d.open) d.showModal();
-    const onCancel = (e: Event) => {
-      e.preventDefault();
-      close();
-    };
-    d?.addEventListener('cancel', onCancel);
-    return () => d?.removeEventListener('cancel', onCancel);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const daysId = useId();
+  const settings = useSettings();
+  const asked = requestedDay(params.get('day'), asOf);
+  // Five days at a time, from today; a saved plan further out opens on its own five days.
+  const [start, setStart] = useState(() => (asked ? addDays(asOf, Math.floor(daysBetween(asOf, asked) / STRIP) * STRIP) : asOf));
+  const days = Array.from({ length: STRIP }, (_, i) => addDays(start, i));
+  const [day, setDay] = useState(() => asked ?? defaultDay(days));
+  const from = params.get('from');
+  const close = () => navigate(from === 'saved' ? '/saved?tab=plans' : `/meadows/${v.meadow.id}`, { replace: true });
+  const page = (dir: 1 | -1) => {
+    const next = addDays(start, dir * STRIP);
+    setStart(next);
+    setDay(dir === 1 ? next : addDays(next, STRIP - 1));
+  };
 
   const forecast = new Map((v.conditions?.forecast ?? []).map((f) => [f.date, f]));
   const f = forecast.get(day);
   const stage = likelyStageOn(v.timing, v.status, day);
   const line = stageLine(v, stage, day);
-  const phone = layout === 'phone';
+  const planned = settings.plans.some((p) => p.meadowId === v.meadow.id && p.date === day);
+  const canBack = start > asOf;
+  const canNext = daysBetween(asOf, addDays(start, STRIP)) <= MAX_AHEAD;
 
   return (
-    <dialog
-      ref={dialog}
-      className={cx('plan-dialog', phone && 'is-sheet')}
-      aria-labelledby={titleId}
-      onClick={(e) => {
-        if (e.target === dialog.current) close();
-      }}
-    >
-      <div className="plan-panel">
-        {phone && <div className="fw-sheet-handle" aria-hidden="true" />}
-        <div className="plan-head">
-          <div>
-            <h2 className="title-md" id={titleId}>
-              Plan a visit
-            </h2>
-            <p className="caption muted">
-              {v.meadow.name}, {shortPark(v.meadow.park)}
-            </p>
-          </div>
-          <IconButton icon="x" label="Close" variant="surface" onClick={close} />
-        </div>
-
-        <fieldset className="plan-days">
-          <legend className="caption">Pick a day</legend>
-          <div className="plan-days-row">
-            {days.map((d) => (
-              <DayButton key={d} day={d} f={forecast.get(d)} selected={d === day} onPick={() => setDay(d)} />
-            ))}
-          </div>
-        </fieldset>
-
-        <section className="plan-card" aria-live="polite">
-          <p className={cx('plan-stage title-sm', `fw-pin-${badgeStage(stage)}`)}>
-            <StatusGlyph status={badgeStage(stage)} size={14} />
-            <span>{line.title}</span>
+    <Dialog onClose={close} labelledBy={titleId} sheet={layout === 'phone'} className="plan-dialog">
+      <div className="dialog-head">
+        <div>
+          <h2 className="title-md" id={titleId}>
+            Plan a visit
+          </h2>
+          <p className="caption muted">
+            {v.meadow.name}, {shortPark(v.meadow.park)}
           </p>
-          <p className="caption muted">{line.why}</p>
-          <div className="plan-lines">
-            <p className="body-sm">
-              <Icon name="sun" size={18} />
-              {f && f.high != null
-                ? `${f.summary ? `${f.summary}, ` : ''}${f.high}° ${v.facts?.weatherWhere ?? 'up top'}`
-                : `Forecast from about ${shortDate(addDays(day, -5))}`}
-            </p>
-            {(f?.bestLight || v.facts?.planTip) && (
-              <p className="body-sm">
-                <Icon name={f?.bestLight ? 'camera' : 'info'} size={18} />
-                {f?.bestLight ? `Best light ${f.bestLight.replace(/^Before/, 'before')}` : v.facts!.planTip}
-              </p>
-            )}
-          </div>
-        </section>
+        </div>
+        <IconButton icon="x" label="Close" variant="surface" onClick={close} />
+      </div>
 
-        <section className="plan-card plan-drive">
-          {v.driveMinutes != null && (
+      <div className="plan-days" role="group" aria-labelledby={daysId}>
+        <div className="plan-days-head">
+          <span className="caption" id={daysId}>
+            Pick a day
+          </span>
+          <span className="plan-days-page">
+            <IconButton icon="chevron-left" label="Earlier days" variant="surface" size="sm" disabled={!canBack} onClick={() => page(-1)} />
+            <IconButton icon="chevron-right" label="Later days" variant="surface" size="sm" disabled={!canNext} onClick={() => page(1)} />
+          </span>
+        </div>
+        <div className="plan-days-row">
+          {days.map((d) => (
+            <DayButton key={d} day={d} f={forecast.get(d)} selected={d === day} onPick={() => setDay(d)} />
+          ))}
+        </div>
+      </div>
+
+      <section className="plan-card" aria-live="polite">
+        <p className={cx('plan-stage title-sm', `fw-pin-${badgeStage(stage)}`)}>
+          <StatusGlyph status={badgeStage(stage)} size={14} />
+          <span>{line.title}</span>
+        </p>
+        <p className="caption muted">{line.why}</p>
+        <div className="plan-lines">
+          <p className="body-sm">
+            <Icon name="sun" size={18} />
+            {f && f.high != null
+              ? `${f.summary ? `${f.summary}, ` : ''}${f.high}° ${v.facts?.weatherWhere ?? 'up top'}`
+              : `Forecast from about ${shortDate(addDays(day, -5))}`}
+          </p>
+          {(f?.bestLight || v.facts?.planTip) && (
             <p className="body-sm">
-              <Icon name="clock" size={18} />
-              <span className="grow muted">
-                {v.ferry ? `From ${areaName}, with ferry` : `Drive from ${areaName}`}
-              </span>
-              <span>{driveTime(v.driveMinutes)}</span>
+              <Icon name={f?.bestLight ? 'camera' : 'info'} size={18} />
+              {f?.bestLight ? `Best light ${f.bestLight.replace(/^Before/, 'before')}` : v.facts!.planTip}
             </p>
           )}
-          <p className="body-sm">
-            <Icon name="car" size={18} />
-            <span className="grow muted">{v.facts?.lastStretch?.label ?? 'Trailhead'}</span>
-            <span className="plan-drive-value">{v.facts?.lastStretch?.value ?? v.meadow.trailhead.name}</span>
-          </p>
-        </section>
+        </div>
+      </section>
 
+      <section className="plan-card plan-drive">
+        {v.driveMinutes != null && (
+          <p className="body-sm">
+            <Icon name="clock" size={18} />
+            <span className="grow muted">{v.ferry ? `From ${areaName}, with ferry` : `Drive from ${areaName}`}</span>
+            <span>{driveTime(v.driveMinutes)}</span>
+          </p>
+        )}
+        <p className="body-sm">
+          <Icon name="car" size={18} />
+          <span className="grow muted">{v.facts?.lastStretch?.label ?? 'Trailhead'}</span>
+          <span className="plan-drive-value">{v.facts?.lastStretch?.value ?? v.meadow.trailhead.name}</span>
+        </p>
+      </section>
+
+      <div className="plan-actions">
         <Button variant="primary" icon="navigation" size="lg" block onClick={() => navigate(`/meadows/${v.meadow.id}/directions`)}>
           Get directions
         </Button>
+        <Button
+          variant="outline"
+          icon={planned ? 'calendar-check' : 'calendar-plus'}
+          size="lg"
+          block
+          aria-pressed={planned}
+          onClick={() => togglePlan(v.meadow.id, day)}
+        >
+          {planned ? `In your plans for ${weekdayName(day)}` : 'Save to my plans'}
+        </Button>
+        {planned && (
+          <Link to="/saved?tab=plans" className="text-link caption plan-see">
+            See your plans <Icon name="arrow-right" size={16} />
+          </Link>
+        )}
       </div>
-    </dialog>
+    </Dialog>
   );
 }
 

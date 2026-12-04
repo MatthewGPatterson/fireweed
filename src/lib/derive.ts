@@ -1,8 +1,8 @@
 /** Joins the data files into what screens show, so Discover, the map and the meadow pages read the same numbers. */
 import type { CoreData } from './data.ts';
-import type { HomeArea, Meadow, MeadowConditions, MeadowFacts, MeadowStatus, UsualTiming, WeeklyMeadow } from './types.ts';
-import { STAGE_ORDER, badgeStage } from './bloom.ts';
-import type { Settings } from './settings.ts';
+import type { ForecastDay, HomeArea, Meadow, MeadowConditions, MeadowFacts, MeadowStatus, Stage, UsualTiming, WeeklyMeadow } from './types.ts';
+import { STAGE_ORDER, badgeStage, likelyStageOn, statusOn } from './bloom.ts';
+import type { Plan, Settings } from './settings.ts';
 
 /** Meadows on Vancouver Island: from the mainland the drive includes a ferry, and the other way round. */
 const ISLAND = new Set(['paradise', 'arrowsmith']);
@@ -82,6 +82,8 @@ export interface DiscoverLists {
   /** Live meadows this week, across BC. */
   people: number;
   sightings: number;
+  /** Starting or not yet, but beyond the drive time: "6 more starting farther away". */
+  farther: number;
 }
 
 export function discoverLists(data: CoreData, settings: Settings): DiscoverLists {
@@ -107,7 +109,65 @@ export function discoverLists(data: CoreData, settings: Settings): DiscoverLists
       sightings += v.status.sightings ?? 0;
     }
   }
-  return { reachable, peakNow, coming, starting, counts, people, sightings };
+  const farther = views.filter(
+    (v) =>
+      (v.status.stage === 'starting' || v.status.stage === 'not-yet') &&
+      (v.driveMinutes == null || v.driveMinutes > settings.maxDrive) &&
+      !settings.hidden.includes(v.meadow.id),
+  ).length;
+  return { reachable, peakNow, coming, starting, counts, people, sightings, farther };
+}
+
+export function byDrive(a: MeadowView, b: MeadowView): number {
+  return (a.driveMinutes ?? 1e9) - (b.driveMinutes ?? 1e9);
+}
+
+/** The stage on a day: from today on, the likely stage; before today, what the rules gave that day. */
+export function stageOnDay(v: MeadowView, iso: string, asOf: string): Stage {
+  if (iso >= asOf) return likelyStageOn(v.timing, v.status, iso);
+  const input = v.weekly ? { coverage: v.meadow.coverage, timing: v.timing, weekly: v.weekly } : { coverage: v.meadow.coverage, timing: v.timing };
+  return statusOn(input, iso).stage;
+}
+
+export interface PlanView {
+  plan: Plan;
+  view: MeadowView;
+  /** Likely stage that day (coming up) or the stage it had (past trips). */
+  stage: Stage;
+  forecast?: ForecastDay;
+}
+
+/** Saved's plans: coming up soonest first, past trips latest first. Plans for meadows no longer listed drop out. */
+export function planViews(data: CoreData, settings: Settings): { coming: PlanView[]; past: PlanView[] } {
+  const asOf = data.status.asOf;
+  const coming: PlanView[] = [];
+  const past: PlanView[] = [];
+  for (const plan of settings.plans) {
+    const view = findView(data, settings, plan.meadowId);
+    if (!view) continue;
+    const pv: PlanView = { plan, view, stage: stageOnDay(view, plan.date, asOf) };
+    const f = view.conditions?.forecast.find((d) => d.date === plan.date);
+    if (f) pv.forecast = f;
+    (plan.date >= asOf ? coming : past).push(pv);
+  }
+  coming.sort((a, b) => a.plan.date.localeCompare(b.plan.date));
+  past.sort((a, b) => b.plan.date.localeCompare(a.plan.date));
+  return { coming, past };
+}
+
+/** Saved meadows, peak first, then starting, fading, not yet. */
+export function savedViews(data: CoreData, settings: Settings): MeadowView[] {
+  return settings.saved
+    .map((id) => findView(data, settings, id))
+    .filter((v): v is MeadowView => v != null)
+    .sort(byStage);
+}
+
+/** Meadows at peak within the drive time that aren't saved yet, closest first. */
+export function peakNotSaved(data: CoreData, settings: Settings): MeadowView[] {
+  return discoverLists(data, settings)
+    .peakNow.filter((v) => !v.saved)
+    .sort(byDrive);
 }
 
 /** Lists sort by stage, then live first, then drive. */

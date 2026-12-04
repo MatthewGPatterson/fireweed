@@ -8,20 +8,8 @@ import { useSettings } from '../../lib/settings.ts';
 import { longDate, updatedAgo } from '../../lib/dates.ts';
 import type { ConditionsNotice } from '../../lib/types.ts';
 import { MeadowMap } from '../../map/LazyMap.tsx';
-import {
-  AreaPicker,
-  FilterChips,
-  FILTERS,
-  Headline,
-  MapMeadowCard,
-  MeadowCard,
-  MeadowRow,
-  RegionNotices,
-  SectionHead,
-  StageCounts,
-  WeekendCard,
-  type Filter,
-} from './parts.tsx';
+import { AreaPicker, FilterChips, FILTERS, Headline, RegionNotices, StageCounts, WeekendCard, type Filter } from './parts.tsx';
+import { driveText, MapMeadowCard, MeadowCard, MeadowRow, SectionHead } from '../../components/meadows.tsx';
 import './discover.css';
 
 const HERO = 'fireweed-light-02-fireweed-at-dusk.jpg';
@@ -157,7 +145,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
             {phone ? (
               <ul className="row-list">
                 {m.coming.slice(0, 3).map((v) => (
-                  <MeadowRow key={v.meadow.id} v={v} people={false} />
+                  <MeadowRow key={v.meadow.id} v={v} meta={driveText(v, true)} />
                 ))}
               </ul>
             ) : (
@@ -176,7 +164,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
 }
 
 function ComingCard({ v }: { v: MeadowView }) {
-  return <MeadowRow v={v} people={false} />;
+  return <MeadowRow v={v} meta={driveText(v, true)} />;
 }
 
 /** Tablet landscape, desktop and large: the list beside a map that fills the rest of the window. */
@@ -237,7 +225,7 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
             <SectionHead title="Coming into bloom" to="/coming" count="See all" />
             <ul className="row-list">
               {m.coming.slice(0, 5).map((v) => (
-                <MeadowRow key={v.meadow.id} v={v} people={false} selected={v.meadow.id === selected} />
+                <MeadowRow key={v.meadow.id} v={v} meta={driveText(v, true)} selected={v.meadow.id === selected} />
               ))}
             </ul>
           </>

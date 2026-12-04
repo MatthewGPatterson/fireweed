@@ -1,0 +1,118 @@
+/* Peak now and Coming into bloom. Phone: rows. Tablet portrait: title above a two-column grid.
+   Tablet landscape, desktop and large: the title in its own column, left of the cards (build spec: Other pages). */
+
+.list-wrap {
+  max-width: 1110px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 30px;
+}
+.layout-large .list-wrap {
+  max-width: 1490px;
+}
+.list-intro {
+  flex: 1 1 240px;
+  max-width: 350px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.list-intro .back-button {
+  margin-bottom: 20px;
+}
+.list-body {
+  flex: 0 1 730px;
+  min-width: 0;
+}
+.layout-large .list-body {
+  flex-basis: 1110px;
+}
+
+/* Phone and tablet portrait stack the intro above the list. */
+.list-page.is-phone .list-wrap,
+.list-page.is-tablet .list-wrap {
+  display: block;
+}
+.list-page.is-phone .list-intro,
+.list-page.is-tablet .list-intro {
+  max-width: none;
+}
+.list-page.is-phone .list-body,
+.list-page.is-tablet .list-body {
+  margin-top: 24px;
+}
+.page-title.is-phone {
+  font: var(--type-title-lg);
+  letter-spacing: var(--type-title-lg-tracking);
+}
+
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 12px 30px;
+}
+.list-page.is-tablet .list-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.list-page.is-tablet-landscape .list-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* "6 more starting farther away", the same size as a card. */
+.more-card {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.more-card:hover {
+  background: var(--surface-raised);
+}
+.more-card-icon {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+.more-card-open {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--ink-muted);
+}
+.more-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.list-page .more-row {
+  margin-top: 12px;
+}
+
+.list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}

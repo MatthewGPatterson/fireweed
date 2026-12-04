@@ -6,6 +6,13 @@ import { useSyncExternalStore } from 'react';
 
 export type Appearance = 'device' | 'light' | 'dark';
 
+/** A trip someone planned: a meadow and a day. */
+export interface Plan {
+  meadowId: string;
+  /** YYYY-MM-DD */
+  date: string;
+}
+
 export interface Settings {
   homeArea: string;
   /** Longest drive Discover lists, in minutes. */
@@ -13,9 +20,10 @@ export interface Settings {
   appearance: Appearance;
   saved: string[];
   hidden: string[];
+  plans: Plan[];
 }
 
-const DEFAULTS: Settings = { homeArea: 'vancouver', maxDrive: 480, appearance: 'device', saved: [], hidden: [] };
+const DEFAULTS: Settings = { homeArea: 'vancouver', maxDrive: 480, appearance: 'device', saved: [], hidden: [], plans: [] };
 const PREFIX = 'fireweed.';
 const listeners = new Set<() => void>();
 
@@ -38,6 +46,7 @@ function load(): Settings {
     appearance: read('appearance'),
     saved: read('saved'),
     hidden: read('hidden'),
+    plans: read('plans'),
   };
 }
 
@@ -60,6 +69,20 @@ export function toggleSaved(meadowId: string): boolean {
   const saved = snapshot.saved.includes(meadowId);
   setSetting('saved', saved ? snapshot.saved.filter((id) => id !== meadowId) : [...snapshot.saved, meadowId]);
   return !saved;
+}
+
+export function hasPlan(meadowId: string, date: string): boolean {
+  return snapshot.plans.some((p) => p.meadowId === meadowId && p.date === date);
+}
+
+/** Adds or removes a plan; returns whether it is now planned. Plans stay in date order. */
+export function togglePlan(meadowId: string, date: string): boolean {
+  const planned = hasPlan(meadowId, date);
+  const plans = planned
+    ? snapshot.plans.filter((p) => !(p.meadowId === meadowId && p.date === date))
+    : [...snapshot.plans, { meadowId, date }].sort((a, b) => a.date.localeCompare(b.date) || a.meadowId.localeCompare(b.meadowId));
+  setSetting('plans', plans);
+  return !planned;
 }
 
 function subscribe(listener: () => void): () => void {
