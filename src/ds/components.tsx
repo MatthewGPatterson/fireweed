@@ -2,7 +2,7 @@
  * The Fireweed design system's components, ported from its bundle (components/bundle.js) to typed React.
  * Markup and class names match the design system, so ds.css (its bundle.css) styles them unchanged.
  */
-import { useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { ICONS, type IconName } from './icons.ts';
 import type { BadgeStage } from '../lib/types.ts';
 import { cx } from '../lib/format.ts';
@@ -339,7 +339,11 @@ export function StatTile({ label, value, unit, caption, icon, tone = 'surface', 
 
 export interface SightingsChartDatum {
   label: string;
+  /** The week in full, for its tooltip and screen readers: "Week of June 8", "This week, July 13". */
+  name?: string;
   value?: number;
+  /** Sightings posted that week, shown beside the people in its tooltip. */
+  sightings?: number;
   lastYear?: number;
   future?: boolean;
 }
@@ -357,6 +361,7 @@ export interface SightingsChartProps {
   thisLabel?: string;
   lastLabel?: string;
   lead?: ReactNode;
+  /** The chart's text summary. Defaults to the trend in words (see chartTrend). */
   ariaLabel?: string;
   className?: string;
   /** Extra content under the lead, such as the source line. */
@@ -368,16 +373,83 @@ function niceStep(mx: number): number {
   return 1000;
 }
 
+const PLOT_W = 318;
+const PLOT_H = 124;
+const pctX = (x: number) => `${(x / PLOT_W) * 100}%`;
+const pctY = (y: number) => `${(y / PLOT_H) * 100}%`;
+const peopleWord = (n: number) => `${n} ${n === 1 ? 'person' : 'people'}`;
+const sightingsWord = (n: number) => `${n} ${n === 1 ? 'sighting' : 'sightings'}`;
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** One week in words, as its column reads to screen readers: "Week of June 8: 0 people, last year 0". */
+export function chartWeekText(d: SightingsChartDatum): string {
+  const name = d.name ?? d.label;
+  if (d.future || d.value == null) return d.lastYear != null ? `${name}: last year ${peopleWord(d.lastYear)}` : `${name}: no count yet`;
+  const posted = d.sightings != null && d.value > 0;
+  const now = posted ? `${peopleWord(d.value)} posted ${sightingsWord(d.sightings!)}` : peopleWord(d.value);
+  if (d.lastYear == null) return `${name}: ${now}`;
+  return `${name}: ${now}, last year ${posted ? peopleWord(d.lastYear) : d.lastYear}`;
+}
+
+/** The trend in words, the chart's text summary (build spec: Accessibility, "Charts get a text summary"). */
+export function chartTrend(data: SightingsChartDatum[], hi: number): string {
+  const seen = data.slice(0, hi + 1).filter((d) => !d.future && d.value != null);
+  const vals = seen.map((d) => d.value ?? 0);
+  if (!vals.length) return 'No counts yet.';
+  const now = vals[vals.length - 1]!;
+  const first = vals[0]!;
+  const top = Math.max(...vals);
+  const weeks = vals.length - 1;
+  let line: string;
+  if (top === 0) line = weeks ? `No one posted sightings in the last ${weeks + 1} weeks.` : 'No one posted sightings this week.';
+  else if (weeks === 0) line = `${peopleWord(now)} posted this week.`.replace(/^./, (c) => c.toUpperCase());
+  else if (now === top && now > first) line = `Rising, from ${peopleWord(first)} ${weeks === 1 ? 'last week' : `${weeks} weeks earlier`} to ${now} this week.`;
+  else if (now < top) {
+    const at = seen[vals.indexOf(top)]!;
+    line = `${peopleWord(now)} this week, down from ${top} in the ${at.name ? lowerFirst(at.name) : `week of ${at.label}`}.`.replace(/^./, (c) => c.toUpperCase());
+  } else line = `Steady at ${peopleWord(now)} a week.`;
+  const ly = data[hi]?.lastYear;
+  if (ly != null && top > 0) {
+    line += now > ly ? ` More than last year, when ${peopleWord(ly)} posted that week.` : now < ly ? ` Fewer than last year, when ${peopleWord(ly)} posted that week.` : ' The same as last year.';
+  }
+  return line;
+}
+
+/**
+ * People posting sightings by week. Pointing at or focusing a week tints its column and shows that week's numbers in
+ * a tooltip that keeps its size at any width (build spec: Interactions, Charts). The weeks are one tab stop; the
+ * arrow keys, Home and End move between them, and Esc or a tap elsewhere closes the tooltip.
+ */
 export function SightingsChart(props: SightingsChartProps) {
   const { data, title, period, total, delta, totalLabel, peak, peakLabel, thisLabel, lastLabel, lead, ariaLabel, className, children } = props;
   const n = Math.max(1, data.length);
-  const W = 318;
+  const W = PLOT_W;
   const X0 = 22;
   const B = 104;
   const slot = (W - X0) / n;
   const bw = Math.min(18, slot * 0.5);
   let hi = props.highlight ?? -1;
   if (props.highlight == null) data.forEach((d, i) => !d.future && d.value != null && (hi = i));
+  const [shown, setShown] = useState<number | null>(null);
+  const [stop, setStop] = useState(Math.max(0, hi));
+  const plotRef = useRef<HTMLDivElement>(null);
+  const weekRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tip = shown != null && shown < data.length ? shown : null;
+  useEffect(() => {
+    if (tip == null) return;
+    const away = (e: PointerEvent) => {
+      if (!plotRef.current?.contains(e.target as Node)) setShown(null);
+    };
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setShown(null);
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [tip]);
   let mx = 1;
   for (const d of data) {
     if (d.value != null && d.value > mx) mx = d.value;
@@ -403,11 +475,25 @@ export function SightingsChart(props: SightingsChartProps) {
     bracket = <path d={`M${xa} ${yb + 4}V${yb}H${xb}V${yb + 4}`} className="fw-chart-bracket" vectorEffect="non-scaling-stroke" />;
     bracketLabel = { x: (xa + xb) / 2, y: yb - 5, text: peakLabel ?? 'Usual peak' };
   }
-  const summary =
-    ariaLabel ??
-    data.map((d) => `${d.label}: ${d.future ? '' : `${d.value ?? 0} people`}${d.lastYear != null ? `, last year ${d.lastYear}` : ''}`).join('; ');
+  const summary = ariaLabel ?? chartTrend(data, hi);
   const deltaText =
     delta == null ? null : delta > 0 ? `Up ${delta} from last week` : delta < 0 ? `Down ${-delta} from last week` : 'Same as last week';
+  const moveTo = (e: KeyboardEvent<HTMLDivElement>) => {
+    const last = data.length - 1;
+    const to = e.key === 'ArrowRight' ? Math.min(last, stop + 1) : e.key === 'ArrowLeft' ? Math.max(0, stop - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : null;
+    if (to == null) return;
+    e.preventDefault();
+    weekRefs.current[to]?.focus();
+  };
+  const td = tip != null ? data[tip] : undefined;
+  const tipAt: CSSProperties | undefined =
+    tip == null
+      ? undefined
+      : tip < n / 4
+        ? { left: pctX(X0 + slot * tip) }
+        : tip >= n - n / 4
+          ? { right: pctX(W - X0 - slot * (tip + 1)) }
+          : { left: pctX(cxAt(tip)), transform: 'translateX(-50%)' };
   return (
     <figure className={cx('fw-chart', className)}>
       <figcaption className="fw-chart-head">
@@ -439,37 +525,99 @@ export function SightingsChart(props: SightingsChartProps) {
           </span>
         </div>
       )}
-      <div className="fw-chart-plot">
-      <svg className="fw-chart-svg" viewBox="0 0 318 124" preserveAspectRatio="none" role="img" aria-label={summary}>
-        {[72.5, 40.5, 8.5].map((y) => (
-          <line key={y} x1={X0} x2={W} y1={y} y2={y} className="fw-chart-grid" vectorEffect="non-scaling-stroke" />
-        ))}
-        {fut >= 0 && <rect x={X0 + slot * fut} y={0} width={W - (X0 + slot * fut)} height={B} className="fw-chart-future" />}
-        <line x1={X0} x2={W} y1={B + 0.5} y2={B + 0.5} className="fw-chart-base" vectorEffect="non-scaling-stroke" />
-        {data.map((d, i) => {
-          if (d.future || d.value == null || d.value <= 0) return null;
-          const hh = d.value * k;
-          const x0 = cxAt(i) - bw / 2;
-          const x1 = cxAt(i) + bw / 2;
-          const r = Math.min(4, hh / 2);
-          const yt = B - hh;
-          return (
-            <path
-              key={i}
-              className={cx('fw-chart-bar', i === hi && 'is-hi')}
-              d={`M${x0} ${B}V${yt + r}Q${x0} ${yt} ${x0 + r} ${yt}H${x1 - r}Q${x1} ${yt} ${x1} ${yt + r}V${B}Z`}
-            />
-          );
-        })}
-        {hasLast && (
-          <>
-            <path d={dpath} className="fw-chart-halo" vectorEffect="non-scaling-stroke" />
-            <path d={dpath} className="fw-chart-last" vectorEffect="non-scaling-stroke" />
-          </>
+      <div
+        className="fw-chart-plot"
+        ref={plotRef}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'touch') return;
+          setShown(plotRef.current?.contains(document.activeElement) ? stop : null);
+        }}
+      >
+        <svg className="fw-chart-svg" viewBox={`0 0 ${W} ${PLOT_H}`} preserveAspectRatio="none" role="img" aria-label={summary}>
+          {[72.5, 40.5, 8.5].map((y) => (
+            <line key={y} x1={X0} x2={W} y1={y} y2={y} className="fw-chart-grid" vectorEffect="non-scaling-stroke" />
+          ))}
+          {fut >= 0 && <rect x={X0 + slot * fut} y={0} width={W - (X0 + slot * fut)} height={B} className="fw-chart-future" />}
+          {tip != null && <rect x={X0 + slot * tip + 1} y={0} width={Math.max(0, slot - 2)} height={B} className="fw-chart-col" />}
+          <line x1={X0} x2={W} y1={B + 0.5} y2={B + 0.5} className="fw-chart-base" vectorEffect="non-scaling-stroke" />
+          {data.map((d, i) => {
+            if (d.future || d.value == null || d.value <= 0) return null;
+            const hh = d.value * k;
+            const x0 = cxAt(i) - bw / 2;
+            const x1 = cxAt(i) + bw / 2;
+            const r = Math.min(4, hh / 2);
+            const yt = B - hh;
+            return (
+              <path
+                key={i}
+                className={cx('fw-chart-bar', i === hi && 'is-hi', i === tip && 'is-active')}
+                d={`M${x0} ${B}V${yt + r}Q${x0} ${yt} ${x0 + r} ${yt}H${x1 - r}Q${x1} ${yt} ${x1} ${yt + r}V${B}Z`}
+              />
+            );
+          })}
+          {hasLast && (
+            <>
+              <path d={dpath} className="fw-chart-halo" vectorEffect="non-scaling-stroke" />
+              <path d={dpath} className="fw-chart-last" vectorEffect="non-scaling-stroke" />
+            </>
+          )}
+          {bracket}
+        </svg>
+        <ChartLabels data={data} hi={hi} active={tip} slot={slot} x0={X0} step={step} bracket={bracketLabel} />
+        {tip != null && hasLast && td?.lastYear != null && (
+          <span className="fw-chart-dot" style={{ left: pctX(cxAt(tip)), top: pctY(pts[tip]![1]) }} aria-hidden="true" />
         )}
-        {bracket}
-      </svg>
-      <ChartLabels data={data} hi={hi} slot={slot} x0={X0} width={W} step={step} bracket={bracketLabel} />
+        <div
+          className="fw-chart-weeks"
+          role="toolbar"
+          aria-label="Week by week"
+          onKeyDown={moveTo}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setShown(null);
+          }}
+        >
+          {data.map((d, i) => (
+            <button
+              key={i}
+              ref={(el) => {
+                weekRefs.current[i] = el;
+              }}
+              type="button"
+              className="fw-chart-week"
+              tabIndex={i === stop ? 0 : -1}
+              aria-label={chartWeekText(d)}
+              style={{ left: pctX(X0 + slot * i), width: pctX(slot) }}
+              onFocus={() => {
+                setStop(i);
+                setShown(i);
+              }}
+              onClick={() => setShown(i)}
+              onPointerEnter={(e) => e.pointerType !== 'touch' && setShown(i)}
+            />
+          ))}
+        </div>
+        {td && (
+          <div className="fw-chart-tip" style={tipAt} aria-hidden="true">
+            <span className="caption fw-muted">{td.name ?? td.label}</span>
+            {!td.future && td.value != null && (
+              <span className="fw-chart-tip-row body-sm">
+                <span className={cx('fw-chart-tip-key', tip === hi && 'is-hi')} />
+                <span>
+                  <strong className="fw-num">{td.value}</strong> {td.value === 1 ? 'person' : 'people'}
+                  {td.sightings != null && td.value > 0 && <span className="fw-muted"> · {sightingsWord(td.sightings)}</span>}
+                </span>
+              </span>
+            )}
+            {td.lastYear != null && (
+              <span className="fw-chart-tip-row body-sm">
+                <span className="fw-chart-tip-key is-last" />
+                <span>
+                  <strong className="fw-num">{td.lastYear}</strong> {lowerFirst(lastLabel ?? 'Last year')}
+                </span>
+              </span>
+            )}
+          </div>
+        )}
       </div>
       {lead && <p className="body fw-chart-lead">{lead}</p>}
       {children}
@@ -484,15 +632,13 @@ export function SightingsChart(props: SightingsChartProps) {
 function ChartLabels(props: {
   data: SightingsChartDatum[];
   hi: number;
+  active: number | null;
   slot: number;
   x0: number;
-  width: number;
   step: number;
   bracket: { x: number; y: number; text: string } | null;
 }) {
-  const { data, hi, slot, x0, width, step, bracket } = props;
-  const pctX = (x: number) => `${(x / width) * 100}%`;
-  const pctY = (y: number) => `${(y / 124) * 100}%`;
+  const { data, hi, active, slot, x0, step, bracket } = props;
   return (
     <div className="fw-chart-labels" aria-hidden="true">
       {[107.5, 75.5, 43.5, 11.5].map((y, i) => (
@@ -501,7 +647,7 @@ function ChartLabels(props: {
         </span>
       ))}
       {data.map((d, i) => (
-        <span key={i} className={cx('fw-chart-xtick', i === hi && 'is-hi')} style={{ left: pctX(x0 + slot * i + slot / 2), top: pctY(120) }}>
+        <span key={i} className={cx('fw-chart-xtick', i === hi && 'is-hi', i === active && 'is-active')} style={{ left: pctX(x0 + slot * i + slot / 2), top: pctY(120) }}>
           {d.label}
         </span>
       ))}

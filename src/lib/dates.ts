@@ -77,6 +77,12 @@ export function longDate(iso: string): string {
   return `${WEEKDAYS[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 }
 
+/** "July 18" */
+export function monthDay(iso: string): string {
+  const d = toUTC(iso);
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
 /** "Jul 18" */
 export function shortDate(iso: string): string {
   const d = toUTC(iso);

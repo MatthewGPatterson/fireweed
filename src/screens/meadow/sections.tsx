@@ -2,12 +2,12 @@
 import { convertText } from '../../lib/units.ts';
 import { Suspense, use, useMemo } from 'react';
 import { Link } from 'react-router';
-import { BloomMeter, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
+import { BloomMeter, chartTrend, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
 import type { CoreData } from '../../lib/data.ts';
 import { loadSightings, photoUrl, assetUrl } from '../../lib/data.ts';
 import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
-import { addDays, mondayOf, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
+import { addDays, mondayOf, monthDay, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
 import { count, cx, driveTime, people } from '../../lib/format.ts';
 import type { MeadowFlower, Species } from '../../lib/types.ts';
 
@@ -77,14 +77,23 @@ export function chartWeeks(v: MeadowView, asOf: string) {
     const label = d.getUTCMonth() !== lastMonth ? shortDate(day) : String(d.getUTCDate());
     lastMonth = d.getUTCMonth();
     const future = i > at;
-    data.push({ label, value: future ? undefined : (w.people[i] ?? 0), lastYear: w.peopleLastYear[i] ?? 0, future });
+    data.push({
+      label,
+      name: i === at ? `This week, ${monthDay(day)}` : `Week of ${monthDay(day)}`,
+      value: future ? undefined : (w.people[i] ?? 0),
+      sightings: future ? undefined : (w.sightings[i] ?? 0),
+      lastYear: w.peopleLastYear[i] ?? 0,
+      future,
+    });
     const weekEnd = addDays(day, 6);
     if (peakTo && weekEnd >= peakFrom && day <= peakTo) {
       const k = data.length - 1;
       peak = peak ? [peak[0], k] : [k, k];
     }
   }
-  return { data, peak, highlight: at - from };
+  const highlight = at - from;
+  const usual = peakFrom && peakTo ? ` Usual peak: ${monthDay(peakFrom)} to ${monthDay(peakTo)}.` : '';
+  return { data, peak, highlight, summary: chartTrend(data, highlight) + usual };
 }
 
 /** Live meadows chart people per week; the rest show their usual timing. */
@@ -114,7 +123,7 @@ export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
       </section>
     );
   }
-  const { data, peak, highlight } = chartWeeks(v, asOf);
+  const { data, peak, highlight, summary } = chartWeeks(v, asOf);
   const p = s.people ?? 0;
   const lead =
     p >= LIVE_PEOPLE ? `${people(p)} posted ${count(s.sightings ?? 0)} sightings this week.` : `Only ${people(p)} posted this week, so the stage is the usual timing.`;
@@ -126,6 +135,7 @@ export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
         total={p}
         delta={s.peopleLastWeek != null ? p - s.peopleLastWeek : undefined}
         {...(peak ? { peak } : {})}
+        ariaLabel={summary}
         lead={lead}
       >
         <Link to={`/meadows/${v.meadow.id}/sightings`} className="text-link caption m-chart-source">

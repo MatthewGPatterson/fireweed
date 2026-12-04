@@ -5,6 +5,7 @@ import { statusOn, stageDateLine, usualStage, badgeStage } from '../src/lib/bloo
 import { driveTime, countWord } from '../src/lib/format.ts';
 import { longDate, mondayOf, partOfMonth, updatedAgo } from '../src/lib/dates.ts';
 import { chartWeeks } from '../src/screens/meadow/sections.tsx';
+import { chartTrend, chartWeekText } from '../src/ds/components.tsx';
 import type { MeadowsFile, UsualTimingFile, WeeklyFile } from '../src/lib/types.ts';
 import type { MeadowView } from '../src/lib/derive.ts';
 
@@ -95,5 +96,21 @@ describe('the sightings chart', () => {
     expect(highlight).toBe(5);
     expect(peak).toEqual([5, 7]);
     expect(data[6]!.future).toBe(true);
+  });
+
+  it('reads each week the way the design board words it, with the trend and usual peak as its summary', () => {
+    const v = { meadow: meadows.find((m) => m.id === 'mits')!, timing: timing.mits!, weekly: weekly.mits!, status: statusOn(input('mits'), '2026-07-18') } as MeadowView;
+    const { data, summary } = chartWeeks(v, '2026-07-18');
+    const text = data.map(chartWeekText);
+    expect(text[0]).toBe('Week of June 8: 0 people, last year 0');
+    expect(text[5]).toBe('This week, July 13: 11 people posted 146 sightings, last year 5 people');
+    expect(text[6]).toBe('Week of July 20: last year 8 people');
+    expect(summary).toBe('Rising, from 0 people 5 weeks earlier to 11 this week. More than last year, when 5 people posted that week. Usual peak: July 13 to August 9.');
+  });
+
+  it('says when the count has come down from its high', () => {
+    const weeks = [3, 9, 14, 6].map((value, i) => ({ label: String(i), name: `Week of July ${i + 1}`, value, lastYear: 6 }));
+    expect(chartTrend(weeks, 3)).toBe('6 people this week, down from 14 in the week of July 3. The same as last year.');
+    expect(chartTrend([{ label: 'a', value: 0 }, { label: 'b', value: 0 }], 1)).toBe('No one posted sightings in the last 2 weeks.');
   });
 });

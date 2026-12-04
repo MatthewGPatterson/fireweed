@@ -493,6 +493,94 @@ button.text-link {
   gap: 6px;
 }
 
+/* Pointing at or focusing a week tints its column and shows its numbers above the plot (build spec: Charts). */
+.fw-chart-col {
+  fill: var(--ink);
+  fill-opacity: 0.07;
+}
+.fw-chart-bar.is-active:not(.is-hi) {
+  fill: var(--ink-muted);
+}
+.fw-chart-xtick.is-active {
+  color: var(--ink);
+}
+.fw-chart-weeks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.fw-chart-week {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.fw-chart-week:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.fw-chart-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+}
+/* Sits just above the plot, clear of a focused column's ring; its bridge lets the pointer move from a column onto it
+   without it closing. */
+.fw-chart-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fw-chart-tip::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 10px;
+}
+.fw-chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fw-chart-tip-row strong {
+  font-weight: 600;
+}
+.fw-chart-tip-key {
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.fw-chart-tip-key.is-hi {
+  background: var(--ink);
+}
+.fw-chart-tip-key.is-last {
+  height: 2px;
+  background: var(--ink-muted);
+}
+
 /* ---------- Placeholder and preview pages ---------- */
 
 .page-narrow {
