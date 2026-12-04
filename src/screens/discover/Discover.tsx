@@ -225,70 +225,72 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
     return () => document.removeEventListener('keydown', onKey);
   });
   return (
-    <div className={`disc-split is-${layout}`}>
-      <section className="disc-list" aria-label="Meadows">
-        <div className="disc-list-top">
-          <AreaButton label={m.area} />
-          {landscape ? (
-            <>
-              <span className="grow" />
-              <Link to="/search" className="fw-iconbtn fw-iconbtn-surface" aria-label="Search meadows or trails">
-                <Icon name="search" size={22} />
-              </Link>
-              <FiltersButton compact />
-            </>
-          ) : (
-            <FiltersButton />
-          )}
-        </div>
-        {!online && <OfflineCard updated={data.status.updated} />}
-        {!landscape && <p className="caption muted disc-date">{longDate(asOf)}</p>}
-        <Headline count={lists.peakNow.length} asOf={asOf} weekend={landscape} className={landscape ? 'is-landscape' : 'is-desktop'} />
-        <StageCounts counts={lists.counts} updated={m.updated} compact={landscape} />
-        <FilterChips value={filter} onChange={setFilter} scroll={landscape} />
-        <SectionHead title={m.title} count={`${m.views.length} ${m.views.length === 1 ? 'meadow' : 'meadows'}`} />
-        {m.views.length === 0 ? (
-          <EmptyList filter={filter} />
-        ) : landscape ? (
-          <ul className="row-list">
-            {m.views.map((v) => (
-              <MeadowRow key={v.meadow.id} v={v} selected={v.meadow.id === selected} />
-            ))}
-          </ul>
-        ) : (
-          <>
-            {first && <MeadowCard v={first} featured height={232} selected={first.meadow.id === selected} onFocusPin={setHovered} />}
-            <div className="card-grid">
-              {rest.map((v) => (
-                <MeadowCard key={v.meadow.id} v={v} height={180} selected={v.meadow.id === selected} onFocusPin={setHovered} />
-              ))}
-            </div>
-          </>
-        )}
-        {m.coming.length > 0 && (
-          <>
-            <SectionHead title="Coming into bloom" to="/coming" count="See all" />
+    <div className="disc-room">
+      <div className={`disc-split is-${layout}`}>
+        <section className="disc-list" aria-label="Meadows">
+          <div className="disc-list-top">
+            <AreaButton label={m.area} />
+            {landscape ? (
+              <>
+                <span className="grow" />
+                <Link to="/search" className="fw-iconbtn fw-iconbtn-surface" aria-label="Search meadows or trails">
+                  <Icon name="search" size={22} />
+                </Link>
+                <FiltersButton compact />
+              </>
+            ) : (
+              <FiltersButton />
+            )}
+          </div>
+          {!online && <OfflineCard updated={data.status.updated} />}
+          {!landscape && <p className="caption muted disc-date">{longDate(asOf)}</p>}
+          <Headline count={lists.peakNow.length} asOf={asOf} weekend={landscape} className={landscape ? 'is-landscape' : 'is-desktop'} />
+          <StageCounts counts={lists.counts} updated={m.updated} compact={landscape} />
+          <FilterChips value={filter} onChange={setFilter} scroll={landscape} />
+          <SectionHead title={m.title} count={`${m.views.length} ${m.views.length === 1 ? 'meadow' : 'meadows'}`} />
+          {m.views.length === 0 ? (
+            <EmptyList filter={filter} />
+          ) : landscape ? (
             <ul className="row-list">
-              {m.coming.slice(0, 5).map((v) => (
-                <MeadowRow key={v.meadow.id} v={v} meta={driveText(v, true)} selected={v.meadow.id === selected} />
+              {m.views.map((v) => (
+                <MeadowRow key={v.meadow.id} v={v} selected={v.meadow.id === selected} />
               ))}
             </ul>
-          </>
-        )}
-        <RegionNotices notices={m.notices} />
-        <p className="caption muted disc-credit">Bloom data from iNaturalist. Drive times © OpenStreetMap contributors.</p>
-      </section>
-      <div className="disc-map">
-        <MeadowMap
-          views={pins}
-          home={home}
-          selected={selected}
-          highlight={hovered}
-          onSelect={setSelected}
-          card={sel && !peek ? <MapMeadowCard v={sel} onClose={close} /> : null}
-        />
+          ) : (
+            <>
+              {first && <MeadowCard v={first} featured height={232} selected={first.meadow.id === selected} onFocusPin={setHovered} />}
+              <div className="card-grid">
+                {rest.map((v) => (
+                  <MeadowCard key={v.meadow.id} v={v} height={180} selected={v.meadow.id === selected} onFocusPin={setHovered} />
+                ))}
+              </div>
+            </>
+          )}
+          {m.coming.length > 0 && (
+            <>
+              <SectionHead title="Coming into bloom" to="/coming" count="See all" />
+              <ul className="row-list">
+                {m.coming.slice(0, 5).map((v) => (
+                  <MeadowRow key={v.meadow.id} v={v} meta={driveText(v, true)} selected={v.meadow.id === selected} />
+                ))}
+              </ul>
+            </>
+          )}
+          <RegionNotices notices={m.notices} />
+          <p className="caption muted disc-credit">Bloom data from iNaturalist. Drive times © OpenStreetMap contributors.</p>
+        </section>
+        <div className="disc-map">
+          <MeadowMap
+            views={pins}
+            home={home}
+            selected={selected}
+            highlight={hovered}
+            onSelect={setSelected}
+            card={sel && !peek ? <MapMeadowCard v={sel} onClose={close} /> : null}
+          />
+        </div>
+        {peek && sel && <MapPeek v={sel} data={data} areaName={home.routedFrom.replace(/^Downtown /, '')} onClose={close} />}
       </div>
-      {peek && sel && <MapPeek v={sel} data={data} areaName={home.routedFrom.replace(/^Downtown /, '')} onClose={close} />}
     </div>
   );
 }

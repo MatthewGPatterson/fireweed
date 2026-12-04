@@ -348,10 +348,14 @@
 
 /* ---------- Tablet landscape, desktop and large ---------- */
 
+/* Whether the map sits beside the list or below it goes by the split's width. An element can't query its own size, so
+   the room around the split is the container. */
+.disc-room {
+  container-type: inline-size;
+}
 .disc-split {
   display: flex;
   height: calc(100dvh - var(--banner-h, 0px));
-  container-type: inline-size;
 }
 .disc-list {
   position: relative;

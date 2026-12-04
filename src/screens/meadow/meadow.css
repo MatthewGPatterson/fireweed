@@ -400,12 +400,17 @@
 
 /* ---------- Desktop and large: photo on the right ---------- */
 
+/* Whether the photo sits beside the content or above it goes by the page's width. An element can't query its own
+   size, so the room around the page is the container. */
+.m-room.is-desktop,
+.m-room.is-large {
+  container-type: inline-size;
+}
 .m-page.is-desktop,
 .m-page.is-large {
   display: flex;
   flex-direction: row-reverse;
   align-items: flex-start;
-  container-type: inline-size;
 }
 .m-page.is-desktop .m-photo,
 .m-page.is-large .m-photo {

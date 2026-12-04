@@ -57,19 +57,21 @@ function MeadowContent() {
     </>
   );
   return (
-    <article className={cx('m-page', `is-${layout}`)} aria-label={v.meadow.name}>
-      {header}
-      <div className="m-content">
-        <div className="m-columns">{sections}</div>
-      </div>
-      {layout === 'phone' && (
-        <div className="m-actionbar">
-          <Actions v={v} onSave={onSave} />
+    <div className={cx('m-room', `is-${layout}`)}>
+      <article className={cx('m-page', `is-${layout}`)} aria-label={v.meadow.name}>
+        {header}
+        <div className="m-content">
+          <div className="m-columns">{sections}</div>
         </div>
-      )}
-      {toast && <Toast text={toast} onUndo={() => toggleSaved(v.meadow.id)} onDone={() => setToast(null)} link={{ to: '/saved', label: 'Open Saved' }} />}
-      <Outlet />
-    </article>
+        {layout === 'phone' && (
+          <div className="m-actionbar">
+            <Actions v={v} onSave={onSave} />
+          </div>
+        )}
+        {toast && <Toast text={toast} onUndo={() => toggleSaved(v.meadow.id)} onDone={() => setToast(null)} link={{ to: '/saved', label: 'Open Saved' }} />}
+        <Outlet />
+      </article>
+    </div>
   );
 }
 
