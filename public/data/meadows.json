@@ -1,0 +1,574 @@
+{
+  "about": "The 28 v1 meadows. point + radiusKm is the circle used to query iNaturalist; trailhead is where the drive ends. coverage: live-most-weeks = 40+ people posted in 2026, live-near-peak = 15 to 39, usual-timing = fewer than 15. people2026/sightings2026: May 15 to Oct 15, 2026. photo: the header photo the designs use.",
+  "pulled": "2026-12-03",
+  "meadows": [
+    {
+      "id": "paradise",
+      "name": "Paradise Meadows",
+      "park": "Strathcona Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.7411,
+        "lon": -125.3166
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Paradise Meadows trailhead, Mount Washington",
+        "lat": 49.74513,
+        "lon": -125.31925
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 166,
+      "sightings2026": 3328,
+      "photo": {
+        "file": "fireweed-detail-02-dwarf-fireweed-bc.jpg",
+        "alt": "Dwarf fireweed in flower"
+      }
+    },
+    {
+      "id": "heather",
+      "name": "Heather Trail",
+      "park": "E.C. Manning Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.132,
+        "lon": -120.768
+      },
+      "radiusKm": 4.5,
+      "trailhead": {
+        "name": "Blackwall Peak upper parking lot",
+        "lat": 49.10281,
+        "lon": -120.75944
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 100,
+      "sightings2026": 1626,
+      "photo": {
+        "file": "fireweed-detail-01-paintbrush-prince-george.jpg",
+        "alt": "Red paintbrush in flower"
+      }
+    },
+    {
+      "id": "whistler",
+      "name": "Whistler alpine",
+      "park": "Whistler Blackcomb and Garibaldi Park",
+      "managedBy": "BC Parks and resort",
+      "point": {
+        "lat": 50.0592,
+        "lon": -122.957
+      },
+      "radiusKm": 3.5,
+      "trailhead": {
+        "name": "Whistler Village day lot 1 (gondola)",
+        "lat": 50.11451,
+        "lon": -122.95212
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 94,
+      "sightings2026": 832
+    },
+    {
+      "id": "mits",
+      "name": "Meadows in the Sky",
+      "park": "Mount Revelstoke National Park",
+      "managedBy": "Parks Canada",
+      "point": {
+        "lat": 51.047,
+        "lon": -118.1395
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Balsam Lake parking, km 24 of the Meadows in the Sky Parkway",
+        "lat": 51.04113,
+        "lon": -118.14866
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 74,
+      "sightings2026": 890,
+      "photo": {
+        "file": "fireweed-detail-04-purple-daisies-revelstoke.jpg",
+        "alt": "Purple subalpine daisies in a meadow on Mount Revelstoke"
+      }
+    },
+    {
+      "id": "taylor",
+      "name": "Taylor Meadows",
+      "park": "Garibaldi Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.952,
+        "lon": -123.07
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Rubble Creek trailhead parking",
+        "lat": 49.95772,
+        "lon": -123.12056
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 70,
+      "sightings2026": 1227,
+      "photo": {
+        "file": "fireweed-detail-09-arnica-bc.jpg",
+        "alt": "Yellow arnica in flower"
+      }
+    },
+    {
+      "id": "blackcomb",
+      "name": "Blackcomb alpine",
+      "park": "Whistler Blackcomb",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 50.0814,
+        "lon": -122.8708
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Blackcomb day lot 6 (gondola)",
+        "lat": 50.11137,
+        "lon": -122.94471
+      },
+      "coverage": "live-most-weeks",
+      "people2026": 45,
+      "sightings2026": 266
+    },
+    {
+      "id": "frosty",
+      "name": "Frosty Mountain",
+      "park": "E.C. Manning Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.0107,
+        "lon": -120.8376
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Lightning Lake day-use area",
+        "lat": 49.06301,
+        "lon": -120.82748
+      },
+      "coverage": "live-near-peak",
+      "people2026": 36,
+      "sightings2026": 175
+    },
+    {
+      "id": "trophy",
+      "name": "Trophy Meadows",
+      "park": "Wells Gray Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 51.775,
+        "lon": -119.915
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Trophy Meadows trail parking",
+        "lat": 51.75852,
+        "lon": -119.94274
+      },
+      "coverage": "live-near-peak",
+      "people2026": 33,
+      "sightings2026": 1399,
+      "photo": {
+        "file": "fireweed-detail-03-pearly-everlasting-revelstoke.jpg",
+        "alt": "Pearly everlasting in flower"
+      }
+    },
+    {
+      "id": "brandywine",
+      "name": "Brandywine Meadows",
+      "park": "Callaghan Valley, Whistler",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 50.0978,
+        "lon": -123.1908
+      },
+      "radiusKm": 2.5,
+      "trailhead": {
+        "name": "Lower Brandywine Meadows trail parking (2WD)",
+        "lat": 50.07814,
+        "lon": -123.18572
+      },
+      "coverage": "live-near-peak",
+      "people2026": 29,
+      "sightings2026": 331
+    },
+    {
+      "id": "elk",
+      "name": "Elk Mountain",
+      "park": "Chilliwack",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 49.1135,
+        "lon": -121.8034
+      },
+      "radiusKm": 2.5,
+      "trailhead": {
+        "name": "Elk Mountain trail parking",
+        "lat": 49.10492,
+        "lon": -121.82095
+      },
+      "coverage": "live-near-peak",
+      "people2026": 26,
+      "sightings2026": 443
+    },
+    {
+      "id": "silverstar",
+      "name": "Silver Star alpine",
+      "park": "Silver Star Park and resort",
+      "managedBy": "BC Parks and resort",
+      "point": {
+        "lat": 50.3689,
+        "lon": -119.064
+      },
+      "radiusKm": 2.5,
+      "trailhead": {
+        "name": "Silver Star village parking",
+        "lat": 50.361,
+        "lon": -119.06014
+      },
+      "coverage": "live-near-peak",
+      "people2026": 24,
+      "sightings2026": 567
+    },
+    {
+      "id": "arrowsmith",
+      "name": "Mount Arrowsmith",
+      "park": "Vancouver Island",
+      "managedBy": "Regional park, to confirm",
+      "point": {
+        "lat": 49.2237,
+        "lon": -124.5945
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Judges Route trailhead parking (logging road)",
+        "lat": 49.21652,
+        "lon": -124.60701
+      },
+      "coverage": "live-near-peak",
+      "people2026": 23,
+      "sightings2026": 331
+    },
+    {
+      "id": "sunpeaks",
+      "name": "Sun Peaks alpine",
+      "park": "Tod Mountain, Sun Peaks Resort",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 50.905,
+        "lon": -119.925
+      },
+      "radiusKm": 2.5,
+      "trailhead": {
+        "name": "Sun Peaks village lot P1 (lift)",
+        "lat": 50.87684,
+        "lon": -119.91148
+      },
+      "coverage": "live-near-peak",
+      "people2026": 22,
+      "sightings2026": 176,
+      "photo": {
+        "file": "fireweed-crop-01-daisies-foreground-revelstoke.jpg",
+        "alt": "Purple subalpine daisies in flower"
+      }
+    },
+    {
+      "id": "ohara",
+      "name": "Lake O'Hara",
+      "park": "Yoho National Park",
+      "managedBy": "Parks Canada",
+      "point": {
+        "lat": 51.3558,
+        "lon": -116.3308
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Lake O'Hara parking, off Highway 1 (bus to the lake by reservation)",
+        "lat": 51.44466,
+        "lon": -116.32938
+      },
+      "coverage": "live-near-peak",
+      "people2026": 22,
+      "sightings2026": 88
+    },
+    {
+      "id": "berg",
+      "name": "Berg Lake",
+      "park": "Mount Robson Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 53.1452,
+        "lon": -119.1584
+      },
+      "radiusKm": 4.0,
+      "trailhead": {
+        "name": "Berg Lake trailhead parking, Kinney Lake Road",
+        "lat": 53.04984,
+        "lon": -119.21545
+      },
+      "coverage": "live-near-peak",
+      "people2026": 22,
+      "sightings2026": 408
+    },
+    {
+      "id": "zoa",
+      "name": "Zoa Peak",
+      "park": "Coquihalla Summit Recreation Area",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.6271,
+        "lon": -121.0893
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Zoa Peak trailhead parking",
+        "lat": 49.64056,
+        "lon": -121.09249
+      },
+      "coverage": "live-near-peak",
+      "people2026": 18,
+      "sightings2026": 191
+    },
+    {
+      "id": "kokanee",
+      "name": "Kokanee Glacier",
+      "park": "Kokanee Lake, Kokanee Glacier Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.7476,
+        "lon": -117.1752
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Gibson Lake trailhead parking",
+        "lat": 49.72307,
+        "lon": -117.15314
+      },
+      "coverage": "live-near-peak",
+      "people2026": 18,
+      "sightings2026": 178
+    },
+    {
+      "id": "assiniboine",
+      "name": "Mount Assiniboine",
+      "park": "Lake Magog, Mount Assiniboine Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 50.9008,
+        "lon": -115.6314
+      },
+      "radiusKm": 3.5,
+      "trailhead": {
+        "name": "Mount Shark trailhead parking, Kananaskis, Alberta (27 km hike in)",
+        "lat": 50.85899,
+        "lon": -115.37857
+      },
+      "coverage": "live-near-peak",
+      "people2026": 17,
+      "sightings2026": 152
+    },
+    {
+      "id": "hudson",
+      "name": "Hudson Bay Mountain",
+      "park": "Smithers",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 54.7864,
+        "lon": -127.3068
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Hudson Bay Mountain ski-area parking",
+        "lat": 54.76787,
+        "lon": -127.27941
+      },
+      "coverage": "usual-timing",
+      "people2026": 12,
+      "sightings2026": 169
+    },
+    {
+      "id": "bigwhite",
+      "name": "Big White meadows",
+      "park": "Big White Ski Resort",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 49.7445,
+        "lon": -118.9352
+      },
+      "radiusKm": 2.5,
+      "trailhead": {
+        "name": "Big White village parking",
+        "lat": 49.72427,
+        "lon": -118.91248
+      },
+      "coverage": "usual-timing",
+      "people2026": 11,
+      "sightings2026": 154,
+      "photo": {
+        "file": "fireweed-crop-03-ridge-and-fir-revelstoke.jpg",
+        "alt": "A mountain ridge behind the tip of a young fir"
+      }
+    },
+    {
+      "id": "cheam",
+      "name": "Mount Cheam",
+      "park": "Cheam Range, Chilliwack",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 49.1867,
+        "lon": -121.6821
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Mount Cheam trailhead parking (4x4 road)",
+        "lat": 49.16792,
+        "lon": -121.69426
+      },
+      "coverage": "usual-timing",
+      "people2026": 11,
+      "sightings2026": 122,
+      "photo": {
+        "file": "fireweed-scale-03-young-fir-revelstoke.jpg",
+        "alt": "A young subalpine fir among wildflowers"
+      }
+    },
+    {
+      "id": "elfin",
+      "name": "Elfin Lakes",
+      "park": "Garibaldi Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.7853,
+        "lon": -122.9888
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Diamond Head trailhead parking",
+        "lat": 49.75014,
+        "lon": -123.05361
+      },
+      "coverage": "usual-timing",
+      "people2026": 9,
+      "sightings2026": 47
+    },
+    {
+      "id": "floe",
+      "name": "Floe Lake",
+      "park": "Kootenay National Park",
+      "managedBy": "Parks Canada",
+      "point": {
+        "lat": 51.0519,
+        "lon": -116.1417
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Floe Lake trailhead parking, Highway 93",
+        "lat": 51.08136,
+        "lon": -116.05468
+      },
+      "coverage": "usual-timing",
+      "people2026": 9,
+      "sightings2026": 66
+    },
+    {
+      "id": "oldglory",
+      "name": "Old Glory Mountain",
+      "park": "Rossland",
+      "managedBy": "No park: Crown land or resort",
+      "point": {
+        "lat": 49.1498,
+        "lon": -117.9121
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Strawberry Pass parking, Highway 3B",
+        "lat": 49.20412,
+        "lon": -117.8935
+      },
+      "coverage": "usual-timing",
+      "people2026": 8,
+      "sightings2026": 169
+    },
+    {
+      "id": "rogers",
+      "name": "Rogers Pass",
+      "park": "Balu Pass, Glacier National Park",
+      "managedBy": "Parks Canada",
+      "point": {
+        "lat": 51.2846,
+        "lon": -117.5824
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Hermit trailhead parking, Rogers Pass",
+        "lat": 51.31422,
+        "lon": -117.51246
+      },
+      "coverage": "usual-timing",
+      "people2026": 6,
+      "sightings2026": 16
+    },
+    {
+      "id": "gimli",
+      "name": "Gimli Ridge",
+      "park": "Valhalla Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.7662,
+        "lon": -117.6473
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Gimli Ridge trailhead parking",
+        "lat": 49.73579,
+        "lon": -117.6447
+      },
+      "coverage": "usual-timing",
+      "people2026": 6,
+      "sightings2026": 210
+    },
+    {
+      "id": "babine",
+      "name": "Babine Mountains",
+      "park": "Silver King Basin, Babine Mountains Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 54.9038,
+        "lon": -126.8919
+      },
+      "radiusKm": 3.5,
+      "trailhead": {
+        "name": "Silver King trailhead parking",
+        "lat": 54.87402,
+        "lon": -126.97151
+      },
+      "coverage": "usual-timing",
+      "people2026": 6,
+      "sightings2026": 45
+    },
+    {
+      "id": "cathedral",
+      "name": "Cathedral Lakes",
+      "park": "Cathedral Park",
+      "managedBy": "BC Parks",
+      "point": {
+        "lat": 49.0648,
+        "lon": -120.2011
+      },
+      "radiusKm": 3.0,
+      "trailhead": {
+        "name": "Lakeview campground parking, Ashnola Road (public trailhead)",
+        "lat": 49.13254,
+        "lon": -120.08875
+      },
+      "coverage": "usual-timing",
+      "people2026": 4,
+      "sightings2026": 47,
+      "photo": {
+        "file": "fireweed-crop-02-pearly-everlasting-close-revelstoke.jpg",
+        "alt": "Pearly everlasting in flower"
+      }
+    }
+  ]
+}

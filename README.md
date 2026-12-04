@@ -1,0 +1,75 @@
+# Fireweed
+
+When and where BC's alpine meadows are in bloom. Fireweed shows each meadow's bloom stage, worked out from its usual timing and from people posting plant sightings to iNaturalist this week, and helps plan a visit.
+
+It's an installable web app: React, Vite and TypeScript, served as static files from GitHub Pages. A nightly job writes the data as JSON, so there is no server.
+
+- **Build spec:** https://claude.ai/artifact/Gg4ujwxgeY2g2JkrPKLRe7
+- **Decisions and data spike:** https://claude.ai/artifact/A3DEMc3gwCBpJMKrLtTPQF
+- **Design system:** https://claude.ai/artifact/EdTmALhcCTANWtBFEeSF5Y
+
+## Run it
+
+```sh
+nvm use          # Node 22.22 or later
+npm install
+npm run dev
+```
+
+| Script | Does |
+| --- | --- |
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Typechecks, then builds into `dist/` |
+| `npm test` | Runs the unit tests |
+| `npm run data:status -- 2026-07-18` | Works out every meadow's stage for a day and writes `public/data/status.json` |
+
+## Preview data
+
+Until the nightly job exists, the app runs on **Saturday, July 18, 2026**, the day the designs show. `.env` sets `VITE_DEMO_DATE=2026-07-18`, and a banner says so. Remove that line once the job writes `status.json` every night.
+
+- **Real:** meadows, home areas, drive times, usual timing, people and sightings per week, species and trails (from the export kit), and every stage, which `scripts/build-status.ts` works out with the bloom rules.
+- **Samples from the designs:** `meadow-flowers.json`, `conditions.json` and `sightings/*.json`. They show what the nightly job will write, and their `about` field says so. Replace them when the job runs.
+
+## Map
+
+The map is MapLibre GL. With a Protomaps key, it draws the Protomaps basemap in Fireweed's colours; without one it shows terrain relief from AWS Terrain Tiles, your home area and the meadow pins. Put the key in `.env.local` as `VITE_PROTOMAPS_KEY=…` for local work, and as a repository variable called `PROTOMAPS_KEY` for the Pages build. Protomaps' hosted tiles are free for non-commercial use; limit the key to your site's domain.
+
+## Publish
+
+Publishing is manual, so nothing goes public by accident:
+
+1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. Optionally add the `PROTOMAPS_KEY` variable under **Settings → Secrets and variables → Actions → Variables**.
+3. Run **Actions → Deploy to GitHub Pages → Run workflow**.
+
+The workflow builds with the repository name as the base path and writes a page for every route (`scripts/pages-routes.ts`), so links to a meadow open directly and show its name when shared.
+
+## Layout
+
+| Window width | Layout | Navigation |
+| --- | --- | --- |
+| Under 600 px | Phone | Floating bottom nav |
+| 600 to 1023 px | Tablet portrait | Floating bottom nav, centred |
+| 1024 to 1199 px | Tablet landscape | 80 px icon rail |
+| 1200 to 1679 px | Desktop | 240 px side nav |
+| 1680 px and up | Large | 240 px side nav with saved meadows |
+
+## What's built
+
+The core loop: **Discover** (with the map), **Meadow** and **Plan a visit**, at every size, in dark and light, plus the phone Map tab and the meadow menu, save and undo. Settings is a stand-in with Appearance, home area and drive time. The other screens in the spec are next; their routes show a placeholder for now.
+
+## Code map
+
+| Folder | Holds |
+| --- | --- |
+| `src/ds/` | The design system's components, ported to typed React, and its stylesheet |
+| `src/lib/` | Data loading, the bloom rules (`bloom.ts`), dates, formats and settings |
+| `src/app/` | The frame: side nav, rail, bottom nav and layout by window width |
+| `src/screens/` | Discover, Meadow and Plan a visit |
+| `src/map/` | The MapLibre map, loaded only where a map shows |
+| `scripts/` | The nightly job's status step and the Pages route writer |
+| `public/data/` | The data the app reads; see the export kit's data README |
+
+## Licences
+
+Code: MIT. Photos: see `public/photos/CREDITS.md` (Pexels License, CC BY 4.0 and CC0). Fonts: Inter and Inter Display, SIL Open Font License (`public/fonts/OFL.txt`). Icons: Lucide, ISC. Bloom data from iNaturalist. Map data © OpenStreetMap contributors.

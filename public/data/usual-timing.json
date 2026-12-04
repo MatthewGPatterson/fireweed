@@ -1,0 +1,229 @@
+{
+  "about": "When each stage usually begins (month-day, the Monday of that week in 2026), from people posting sightings of species in their flowering window, 2016 to 2025, 5-week mean. Starting above 30% of the busiest week, Peak at 85% or more, Fading until it drops under 30%, then over. busiestPeople = people that week on the mean curve.",
+  "meadows": {
+    "paradise": {
+      "starting": "06-08",
+      "peak": "06-29",
+      "fading": "08-03",
+      "over": "09-07",
+      "busiestWeek": "07-13",
+      "busiestPeople": 60
+    },
+    "heather": {
+      "starting": "06-22",
+      "peak": "07-06",
+      "fading": "07-27",
+      "over": "08-17",
+      "busiestWeek": "07-13",
+      "busiestPeople": 55.4
+    },
+    "whistler": {
+      "starting": "06-22",
+      "peak": "07-13",
+      "fading": "08-17",
+      "over": "09-07",
+      "busiestWeek": "08-03",
+      "busiestPeople": 27.6
+    },
+    "mits": {
+      "starting": "06-29",
+      "peak": "07-13",
+      "fading": "08-10",
+      "over": "09-07",
+      "busiestWeek": "07-27",
+      "busiestPeople": 25.8
+    },
+    "taylor": {
+      "starting": "06-22",
+      "peak": "07-20",
+      "fading": "08-17",
+      "over": "09-07",
+      "busiestWeek": "08-03",
+      "busiestPeople": 20.8
+    },
+    "blackcomb": {
+      "starting": "06-22",
+      "peak": "07-13",
+      "fading": "08-10",
+      "over": "09-07",
+      "busiestWeek": "07-20",
+      "busiestPeople": 19.4
+    },
+    "frosty": {
+      "starting": "06-15",
+      "peak": "07-06",
+      "fading": "07-20",
+      "over": "08-17",
+      "busiestWeek": "07-06",
+      "busiestPeople": 4.8
+    },
+    "trophy": {
+      "starting": "06-08",
+      "peak": "06-29",
+      "fading": "08-10",
+      "over": "08-31",
+      "busiestWeek": "07-13",
+      "busiestPeople": 16.8
+    },
+    "brandywine": {
+      "starting": "07-06",
+      "peak": "07-27",
+      "fading": "08-10",
+      "over": "09-07",
+      "busiestWeek": "08-03",
+      "busiestPeople": 9.2
+    },
+    "elk": {
+      "starting": "05-04",
+      "peak": "06-15",
+      "fading": "07-13",
+      "over": "08-10",
+      "busiestWeek": "06-15",
+      "busiestPeople": 8.2
+    },
+    "silverstar": {
+      "starting": "06-15",
+      "peak": "07-13",
+      "fading": "08-10",
+      "over": "09-07",
+      "busiestWeek": "07-13",
+      "busiestPeople": 6.8
+    },
+    "arrowsmith": {
+      "starting": "06-08",
+      "peak": "07-06",
+      "fading": "07-27",
+      "over": "08-31",
+      "busiestWeek": "07-20",
+      "busiestPeople": 7.2
+    },
+    "sunpeaks": {
+      "starting": "06-29",
+      "peak": "07-13",
+      "fading": "08-03",
+      "over": "08-24",
+      "busiestWeek": "07-27",
+      "busiestPeople": 14.6
+    },
+    "ohara": {
+      "starting": "06-22",
+      "peak": "07-13",
+      "fading": "08-10",
+      "over": "09-07",
+      "busiestWeek": "07-20",
+      "busiestPeople": 7.4
+    },
+    "berg": {
+      "starting": "06-15",
+      "peak": "07-06",
+      "fading": "07-20",
+      "over": "08-10",
+      "busiestWeek": "07-06",
+      "busiestPeople": 6.6
+    },
+    "zoa": {
+      "starting": "06-15",
+      "peak": "06-29",
+      "fading": "07-27",
+      "over": "08-24",
+      "busiestWeek": "07-13",
+      "busiestPeople": 7.4
+    },
+    "kokanee": {
+      "starting": "06-22",
+      "peak": "07-20",
+      "fading": "08-10",
+      "over": "09-14",
+      "busiestWeek": "07-27",
+      "busiestPeople": 8.6
+    },
+    "assiniboine": {
+      "starting": "06-22",
+      "peak": "07-13",
+      "fading": "07-27",
+      "over": "08-24",
+      "busiestWeek": "07-13",
+      "busiestPeople": 6.2
+    },
+    "hudson": {
+      "starting": "06-15",
+      "peak": "07-13",
+      "fading": "08-03",
+      "over": "09-07",
+      "busiestWeek": "07-20",
+      "busiestPeople": 6
+    },
+    "bigwhite": {
+      "starting": "06-29",
+      "peak": "07-13",
+      "fading": "08-03",
+      "over": "08-24",
+      "busiestWeek": "07-27",
+      "busiestPeople": 10.8
+    },
+    "cheam": {
+      "starting": "06-15",
+      "peak": "08-03",
+      "fading": "08-17",
+      "over": "09-07",
+      "busiestWeek": "08-03",
+      "busiestPeople": 5.6
+    },
+    "elfin": {
+      "starting": "06-29",
+      "peak": "07-20",
+      "fading": "08-17",
+      "over": "09-14",
+      "busiestWeek": "07-27",
+      "busiestPeople": 3.8
+    },
+    "floe": {
+      "starting": "06-29",
+      "peak": "07-20",
+      "fading": "08-10",
+      "over": "08-24",
+      "busiestWeek": "07-27",
+      "busiestPeople": 2.4
+    },
+    "oldglory": {
+      "starting": "06-29",
+      "peak": "07-13",
+      "fading": "08-03",
+      "over": "08-17",
+      "busiestWeek": "07-13",
+      "busiestPeople": 1.4
+    },
+    "rogers": {
+      "starting": "06-08",
+      "peak": "07-06",
+      "fading": "07-27",
+      "over": "08-24",
+      "busiestWeek": "07-13",
+      "busiestPeople": 2.8
+    },
+    "gimli": {
+      "starting": "06-15",
+      "peak": "07-27",
+      "fading": "08-10",
+      "over": "08-31",
+      "busiestWeek": "08-03",
+      "busiestPeople": 2.2
+    },
+    "babine": {
+      "starting": "06-15",
+      "peak": "07-27",
+      "fading": "08-10",
+      "over": "08-31",
+      "busiestWeek": "07-27",
+      "busiestPeople": 3.4
+    },
+    "cathedral": {
+      "starting": "06-15",
+      "peak": "07-06",
+      "fading": "08-03",
+      "over": "08-24",
+      "busiestWeek": "07-20",
+      "busiestPeople": 9.8
+    }
+  }
+}

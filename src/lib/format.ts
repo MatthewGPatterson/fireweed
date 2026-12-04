@@ -1,0 +1,46 @@
+/** Drive times round to the nearest 5 minutes: 454 → "7 h 35 min", 242 → "4 h", 43 → "45 min". */
+export function driveTime(minutes: number): string {
+  const rounded = Math.max(5, Math.round(minutes / 5) * 5);
+  const h = Math.floor(rounded / 60);
+  const m = rounded % 60;
+  if (h === 0) return `${m} min`;
+  if (m === 0) return `${h} h`;
+  return `${h} h ${m} min`;
+}
+
+const numberFormat = new Intl.NumberFormat('en-CA');
+
+/** "2,575" */
+export function count(n: number): string {
+  return numberFormat.format(n);
+}
+
+/** "11 people", "1 person" */
+export function people(n: number): string {
+  return `${count(n)} ${n === 1 ? 'person' : 'people'}`;
+}
+
+/** "146 sightings", "1 sighting" */
+export function sightings(n: number): string {
+  return `${count(n)} ${n === 1 ? 'sighting' : 'sightings'}`;
+}
+
+/** "Five", "Eleven" … for headline counts; digits from 13 on. */
+export function countWord(n: number): string {
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  return words[n] ?? count(n);
+}
+
+/** "1,938 m" */
+export function metres(m: number): string {
+  return `${count(Math.round(m))} m`;
+}
+
+/** "26 km", "2.5 km" */
+export function km(value: number): string {
+  return `${Number.isInteger(value) ? value : value.toFixed(1)} km`;
+}
+
+export function cx(...names: (string | false | null | undefined)[]): string {
+  return names.filter(Boolean).join(' ');
+}

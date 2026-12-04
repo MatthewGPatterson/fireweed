@@ -1,0 +1,48 @@
+import { createBrowserRouter } from 'react-router';
+import { Shell } from './app/Shell.tsx';
+import { NotFound, Placeholder, RouteError } from './app/Placeholder.tsx';
+import { SettingsPreview } from './app/SettingsPreview.tsx';
+import { Discover } from './screens/discover/Discover.tsx';
+import { MapScreen } from './screens/discover/MapScreen.tsx';
+import { MeadowPage } from './screens/meadow/MeadowPage.tsx';
+import { PlanVisit } from './screens/plan/PlanVisit.tsx';
+
+/** Routes from the build spec's "Screens and routes". Screens not built yet show a placeholder. */
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <Shell />,
+      errorElement: <RouteError />,
+      children: [
+        { index: true, element: <Discover /> },
+        { path: 'map', element: <MapScreen /> },
+        {
+          path: 'meadows/:meadowId',
+          element: <MeadowPage />,
+          children: [{ path: 'plan', element: <PlanVisit /> }],
+        },
+        { path: 'meadows/:meadowId/why', element: <Placeholder title="Why this date" /> },
+        { path: 'meadows/:meadowId/sightings', element: <Placeholder title="This week's sightings" /> },
+        { path: 'meadows/:meadowId/flowers', element: <Placeholder title="What's flowering" /> },
+        { path: 'meadows/:meadowId/directions', element: <Placeholder title="Directions" /> },
+        { path: 'meadows/:meadowId/trails', element: <Placeholder title="Trails" /> },
+        { path: 'meadows/:meadowId/photos/:n', element: <Placeholder title="Photo" /> },
+        { path: 'peak-now', element: <Placeholder title="Peak now" /> },
+        { path: 'coming', element: <Placeholder title="Coming into bloom" /> },
+        { path: 'search', element: <Placeholder title="Search" /> },
+        { path: 'plan', element: <Placeholder title="Plan a trip" /> },
+        { path: 'trails/:trailId', element: <Placeholder title="Trail" /> },
+        { path: 'flowers/:speciesId', element: <Placeholder title="Flower" /> },
+        { path: 'saved', element: <Placeholder title="Saved" /> },
+        { path: 'settings', element: <SettingsPreview /> },
+        { path: 'settings/:page', element: <Placeholder title="Settings" /> },
+        { path: 'about/:page', element: <Placeholder title="About and legal" /> },
+        { path: 'feedback', element: <Placeholder title="Send feedback" /> },
+        { path: 'welcome', element: <Placeholder title="Welcome" /> },
+        { path: '*', element: <NotFound /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
+);

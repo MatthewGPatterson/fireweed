@@ -1,0 +1,554 @@
+/* Meadow pages. Phone: photo on top, one column, actions in a floating bar. Tablet portrait: photo on top, two
+   columns. Tablet landscape: photo column beside the content. Desktop and large: photo panel on the right, moving
+   above the content when the space beside the nav is under 1040 px (desktop) or 1150 px (large). */
+
+.m-page {
+  position: relative;
+}
+
+/* ---------- Photo header ---------- */
+
+.m-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink-on-photo);
+  background: var(--surface);
+}
+.m-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.m-photo-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.3) 0%, rgba(18, 17, 16, 0) 22%, rgba(18, 17, 16, 0.1) 45%, rgba(18, 17, 16, 0.85) 100%);
+}
+.m-photo-top {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-photo-top .is-saved svg {
+  fill: currentColor;
+}
+.m-photo-body {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.m-photo-body .fw-status {
+  background: var(--glass-strong);
+}
+.m-photo-park {
+  margin-top: 12px;
+  color: var(--ink-on-photo-muted);
+}
+.m-photo-name {
+  margin-top: 4px;
+  font: var(--type-display-xl);
+  letter-spacing: var(--type-display-xl-tracking);
+  color: var(--ink-on-photo);
+  max-width: 7em;
+}
+.m-photo-drive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--ink-on-photo-muted);
+}
+.m-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  width: 100%;
+}
+.m-actions .fw-btn {
+  flex: 1;
+}
+.m-actions .fw-btn-primary {
+  flex: 1.3;
+}
+.m-actions.is-stacked {
+  flex-direction: column;
+}
+.m-directions.fw-btn-secondary {
+  background: transparent;
+  border-color: var(--ink-on-photo);
+  color: var(--ink-on-photo);
+}
+
+/* ---------- Content ---------- */
+
+.m-content {
+  min-width: 0;
+}
+.m-columns > * {
+  break-inside: avoid;
+}
+.m-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.m-card-head,
+.m-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.m-section-head {
+  margin-bottom: 12px;
+}
+.m-section-title {
+  margin-bottom: 12px;
+}
+.stage-card-label {
+  margin-top: 14px;
+}
+.stage-card-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 2px 0 10px;
+}
+.m-chart-source {
+  margin-top: -4px;
+}
+
+.fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+.fact-list li + li {
+  border-top: 1px solid var(--line);
+}
+.fact-list li > a,
+.fact-list li > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 10px 0;
+}
+.fact-list li > a:hover .fact-value {
+  text-decoration: underline;
+}
+.fact-label {
+  flex: 1;
+}
+.fact-value {
+  text-align: right;
+  font-weight: 500;
+}
+
+.flower-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.flower-tile {
+  position: relative;
+  isolation: isolate;
+  height: 168px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink-on-photo);
+}
+.flower-tile:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.flower-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.flower-tile-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0) 40%, rgba(18, 17, 16, 0.85) 100%);
+}
+.flower-tile-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--glass-strong) !important;
+}
+.flower-tile-body {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.flower-tile-name {
+  color: var(--ink-on-photo);
+}
+.flower-tile-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.flower-tile-name:focus-visible {
+  outline: none;
+}
+.flower-tile-meta {
+  color: var(--ink-on-photo-muted);
+}
+.flower-tiles.is-carousel {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 0 20px;
+  scroll-snap-type: x mandatory;
+}
+.flower-tiles.is-carousel .flower-tile {
+  flex: 0 0 150px;
+  height: 190px;
+  scroll-snap-align: start;
+  scroll-margin-left: 20px;
+}
+
+.m-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.m-notices .fw-notice {
+  margin: 0;
+}
+
+.photo-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.photo-strip a {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.photo-strip img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.m-reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-credit {
+  margin-top: 8px;
+}
+
+/* ---------- Phone ---------- */
+
+.m-page.is-phone .m-photo {
+  height: 420px;
+}
+.m-page.is-phone .m-photo-top {
+  top: calc(16px + env(safe-area-inset-top));
+  left: 20px;
+  right: 20px;
+}
+.m-page.is-phone .m-photo-body {
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+}
+.m-page.is-phone .m-photo-name {
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+  max-width: none;
+}
+.m-page.is-phone .m-content {
+  padding: 16px 20px 0;
+}
+.m-page.is-phone .m-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.m-actionbar {
+  position: fixed;
+  z-index: 30;
+  left: 20px;
+  right: 20px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  padding: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+}
+.m-actionbar .m-actions {
+  margin: 0;
+}
+.m-actionbar .m-directions.fw-btn-secondary {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+/* Meadow pages on phone and tablet portrait have their own actions, so the tab bar steps aside. */
+.layout-phone:has(.m-page) .bottomnav,
+.layout-tablet:has(.m-page) .bottomnav {
+  display: none;
+}
+.layout-tablet:has(.m-page) main {
+  padding-bottom: var(--space-12);
+}
+
+/* ---------- Tablet portrait ---------- */
+
+.m-page.is-tablet .m-photo {
+  height: 540px;
+}
+.m-page.is-tablet .m-photo-top,
+.m-page.is-tablet .m-photo-body {
+  left: 32px;
+  right: 32px;
+}
+.m-page.is-tablet .m-photo-name {
+  max-width: none;
+}
+.m-page.is-tablet .m-content {
+  padding: 20px 32px 0;
+}
+.m-page.is-tablet .m-columns,
+.m-page.is-tablet-landscape .m-columns,
+.m-page.is-desktop .m-columns,
+.m-page.is-large .m-columns {
+  columns: 350px 2;
+  column-gap: 30px;
+}
+.m-page.is-large .m-columns {
+  columns: 350px 3;
+  column-gap: 32px;
+}
+.m-page.is-tablet .m-columns > *,
+.m-page.is-tablet-landscape .m-columns > *,
+.m-page.is-desktop .m-columns > *,
+.m-page.is-large .m-columns > * {
+  margin: 0 0 24px;
+}
+.m-page.is-tablet .m-columns > .m-actions {
+  display: flex;
+  margin-top: -8px;
+}
+.m-page.is-tablet .m-actions .m-directions.fw-btn-secondary {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* ---------- Tablet landscape ---------- */
+
+.m-page.is-tablet-landscape {
+  display: flex;
+  align-items: flex-start;
+}
+.m-page.is-tablet-landscape .m-photo {
+  position: sticky;
+  top: 0;
+  flex: 0 0 330px;
+  height: calc(100dvh - var(--banner-h, 0px));
+}
+.m-page.is-tablet-landscape .m-photo-name {
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+}
+.m-page.is-tablet-landscape .m-content {
+  flex: 1;
+  padding: 24px 24px 0;
+}
+
+/* ---------- Desktop and large: photo on the right ---------- */
+
+.m-page.is-desktop,
+.m-page.is-large {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  container-type: inline-size;
+}
+.m-page.is-desktop .m-photo,
+.m-page.is-large .m-photo {
+  position: sticky;
+  top: 0;
+  flex: 1 1 290px;
+  min-width: 290px;
+  height: calc(100dvh - var(--banner-h, 0px));
+  max-height: 1080px;
+}
+.m-page.is-large .m-photo {
+  flex-basis: 400px;
+  min-width: 400px;
+}
+.m-page.is-desktop .m-content,
+.m-page.is-large .m-content {
+  flex: 0 1 800px;
+  min-width: 750px;
+  padding: 40px 25px 24px;
+}
+.m-page.is-large .m-content {
+  flex-basis: 1200px;
+  padding: 40px 40px 24px;
+}
+@media (min-width: 2161px) {
+  .m-page.is-large .m-content {
+    flex-basis: calc(100vw - 960px);
+  }
+}
+.m-page.is-desktop .m-photo-top,
+.m-page.is-large .m-photo-top {
+  top: 24px;
+  left: 24px;
+  right: 24px;
+}
+
+/* Too narrow beside the nav: the photo moves above the content, and the content lines up with the header's. */
+@container (max-width: 1039px) {
+  .m-page.is-desktop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .m-page.is-desktop .m-photo {
+    position: relative;
+    flex: none;
+    height: 460px;
+    min-width: 0;
+  }
+  .m-page.is-desktop .m-photo-body {
+    max-width: 520px;
+  }
+  .m-page.is-desktop .m-content {
+    flex: none;
+    min-width: 0;
+    padding: 32px 24px 24px;
+  }
+}
+@container (max-width: 1149px) {
+  .m-page.is-large {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .m-page.is-large .m-photo {
+    position: relative;
+    flex: none;
+    height: 520px;
+    min-width: 0;
+  }
+  .m-page.is-large .m-photo-body {
+    max-width: 560px;
+  }
+  .m-page.is-large .m-content {
+    flex: none;
+    min-width: 0;
+    padding: 32px 40px 24px;
+  }
+}
+
+/* ---------- Menu and toast ---------- */
+
+.m-menu {
+  position: relative;
+}
+.m-menu-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+}
+.m-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.m-menu-list button:hover,
+.m-menu-list button:focus-visible {
+  background: var(--surface);
+}
+.m-toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 10px 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-float);
+}
+.layout-desktop .m-toast,
+.layout-large .m-toast,
+.layout-tablet-landscape .m-toast {
+  bottom: 32px;
+}
+.m-toast-undo {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--bg);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.m-loading {
+  min-height: 60dvh;
+}

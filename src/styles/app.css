@@ -1,0 +1,507 @@
+/* App-wide styles: the page frame and the navigation for each window size. Every value comes from the tokens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+kbd {
+  font: inherit;
+}
+
+.grow {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.fw-muted,
+.muted {
+  color: var(--ink-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Links that read as text with a chevron: "See all", "Why this date". */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  color: var(--ink-muted);
+  border-radius: var(--radius-xs);
+}
+.text-link:hover {
+  color: var(--ink);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Logo: one image per theme. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+.logo img {
+  height: 100%;
+  width: auto;
+}
+.logo-on-light {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .logo-on-dark {
+    display: none;
+  }
+  :root:not([data-theme='dark']) .logo-on-light {
+    display: block;
+  }
+}
+:root[data-theme='light'] .logo-on-dark {
+  display: none;
+}
+:root[data-theme='light'] .logo-on-light {
+  display: block;
+}
+
+/* A meadow with no photo yet gets a quiet tile, never someone else's photo. */
+.thumb-ph {
+  display: block;
+  flex: none;
+  background: var(--surface-raised) radial-gradient(circle at 30% 30%, var(--line) 0 2px, transparent 3px) 0 0 / 14px 14px;
+}
+
+.has-banner {
+  --banner-h: 28px;
+}
+.demo-banner {
+  height: var(--banner-h);
+  margin: 0;
+  padding: 6px 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ---------- Frame ---------- */
+
+.shell {
+  min-height: 100dvh;
+}
+
+.shell-main {
+  min-width: 0;
+}
+
+.layout-desktop,
+.layout-large,
+.layout-tablet-landscape {
+  display: flex;
+  align-items: stretch;
+}
+
+.layout-large {
+  max-width: 2560px;
+  margin: 0 auto;
+}
+
+.layout-desktop .shell-main,
+.layout-large .shell-main,
+.layout-tablet-landscape .shell-main {
+  flex: 1;
+}
+
+/* ---------- Side nav (desktop, large) ---------- */
+
+.sidenav {
+  flex: 0 0 240px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+.sidenav-in {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  max-height: 900px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 12px;
+}
+.layout-large .sidenav-in {
+  max-height: 1080px;
+}
+.sidenav-logo {
+  align-self: flex-start;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  border-radius: var(--radius-xs);
+}
+.sidenav-search {
+  margin-top: 22px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-line);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+.sidenav-search kbd {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--glass-line);
+  background: var(--surface-raised);
+}
+.sidenav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+}
+.sidenav-link {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font: 500 16px/24px var(--font-sans);
+  transition: background-color 200ms ease-out;
+}
+.sidenav-link:hover {
+  background: var(--surface);
+}
+.sidenav-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.sidenav-spacer {
+  min-height: 24px;
+}
+.sidenav-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.sidenav-saved {
+  margin-top: 28px;
+  flex-shrink: 0;
+}
+.sidenav-saved-title {
+  display: block;
+  margin: 0 0 8px 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.sidenav-saved-empty {
+  margin: 0 14px;
+}
+.sidenav-saved ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidenav-saved-item {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  border-radius: 16px;
+}
+.sidenav-saved-item:hover,
+.sidenav-saved-item.is-active {
+  background: var(--surface);
+}
+.sidenav-saved-item img,
+.sidenav-saved-item .thumb-ph {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.sidenav-saved-text {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sidenav-saved-name {
+  font: 500 14px/18px var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidenav-saved-stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--status-not-yet);
+}
+.sidenav-saved-stage.fw-pin-starting {
+  color: var(--status-starting);
+}
+.sidenav-saved-stage.fw-pin-peak {
+  color: var(--status-peak);
+}
+.sidenav-saved-stage.fw-pin-fading {
+  color: var(--status-fading);
+}
+.sidenav-saved-stage span {
+  color: var(--ink);
+}
+
+/* ---------- Rail (tablet landscape) ---------- */
+
+.rail {
+  flex: 0 0 80px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+.rail-in {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+}
+.rail-logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--glass-line);
+}
+.rail-link {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font: 500 11px/14px var(--font-sans);
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm);
+}
+.rail-icon {
+  width: 56px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.rail-link:hover .rail-icon {
+  background: var(--surface);
+}
+.rail-link.is-active .rail-icon {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ---------- Bottom nav (phone, tablet portrait) ---------- */
+
+.bottomnav {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 20px;
+  right: 20px;
+}
+.bottomnav-tablet {
+  left: 50%;
+  right: auto;
+  width: 420px;
+  transform: translateX(-50%);
+}
+.fw-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--size-nav);
+  border-radius: var(--radius-pill);
+  color: var(--on-glass);
+}
+.fw-nav a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.fw-nav a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* The last row of every page clears the floating nav (design system: space-12 above it). */
+.layout-phone main,
+.layout-tablet main {
+  padding-bottom: calc(var(--size-nav) + 24px + var(--space-12) + env(safe-area-inset-bottom));
+}
+
+/* ---------- Charts: labels stay their size while the plot stretches ---------- */
+
+.fw-chart-plot {
+  position: relative;
+  height: 124px;
+}
+.fw-chart-plot .fw-chart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.fw-chart-labels > span {
+  position: absolute;
+  font-size: 11px;
+  line-height: 13px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateY(-80%);
+}
+.fw-chart-ytick {
+  left: 0;
+  text-align: right;
+}
+.fw-chart-xtick {
+  transform: translate(-50%, -80%) !important;
+}
+.fw-chart-xtick.is-hi {
+  color: var(--ink);
+  font-weight: 500;
+}
+.fw-chart-peaklabel {
+  transform: translate(-50%, -80%) !important;
+  font-weight: 500;
+  color: var(--ink) !important;
+}
+.fw-chart-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Placeholder and preview pages ---------- */
+
+.page-narrow {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+.settings-select {
+  height: 48px;
+  max-width: 420px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}

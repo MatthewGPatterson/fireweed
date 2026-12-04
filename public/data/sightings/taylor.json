@@ -1,0 +1,43 @@
+{
+ "about": "Sample from the designs (Saturday, July 18, 2026), until the nightly job writes the real file. The photos are the designs' stock photos, not iNaturalist records.",
+ "meadowId": "taylor",
+ "weekOf": "2026-07-13",
+ "records": [
+  {
+   "species": "broadleaf-arnica",
+   "observer": "Ali Kazal",
+   "observedAt": "2026-07-18T08:30:00-07:00",
+   "grade": "sample",
+   "url": "https://www.pexels.com/photo/11070299/",
+   "photo": {
+    "url": "photos/fireweed-detail-09-arnica-bc.jpg",
+    "licence": "Pexels License",
+    "credit": "Ali Kazal"
+   }
+  },
+  {
+   "species": "dwarf-fireweed",
+   "observer": "Darius Haberstock",
+   "observedAt": "2026-07-18T07:30:00-07:00",
+   "grade": "sample",
+   "url": "https://www.pexels.com/photo/9712903/",
+   "photo": {
+    "url": "photos/fireweed-detail-02-dwarf-fireweed-bc.jpg",
+    "licence": "Pexels License",
+    "credit": "Darius Haberstock"
+   }
+  },
+  {
+   "species": "",
+   "observer": "Ali Kazal",
+   "observedAt": "2026-07-18T06:30:00-07:00",
+   "grade": "sample",
+   "url": "https://www.pexels.com/photo/25491805/",
+   "photo": {
+    "url": "photos/fireweed-scale-03-young-fir-revelstoke.jpg",
+    "licence": "Pexels License",
+    "credit": "Ali Kazal"
+   }
+  }
+ ]
+}

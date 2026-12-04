@@ -1,0 +1,156 @@
+/* Plan a visit: a dialog over the meadow on tablet and wider, a bottom sheet on phone. */
+
+.plan-dialog {
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  overflow-y: auto;
+}
+.plan-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.plan-dialog.is-sheet {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 0;
+}
+.plan-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 20px 20px;
+}
+.is-sheet .plan-panel {
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+}
+.is-sheet .fw-sheet-handle {
+  margin-bottom: 0;
+}
+.plan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.plan-head p {
+  margin-top: 2px;
+}
+
+.plan-days {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.plan-days legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.plan-days-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.plan-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 0 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--on-glass);
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+.plan-day:hover {
+  background: var(--surface);
+}
+.plan-day.is-selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.plan-day-num {
+  font: 400 22px/26px var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.plan-day-temp {
+  opacity: 0.8;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+}
+.plan-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--status-not-yet);
+}
+.plan-stage.fw-pin-peak {
+  color: var(--status-peak);
+}
+.plan-stage.fw-pin-starting {
+  color: var(--status-starting);
+}
+.plan-stage.fw-pin-fading {
+  color: var(--status-fading);
+}
+.plan-stage span {
+  color: var(--ink);
+}
+.plan-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.plan-lines p,
+.plan-drive p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plan-lines .fw-icon,
+.plan-drive .fw-icon {
+  color: var(--ink-muted);
+}
+.plan-drive {
+  gap: 0;
+  padding: 4px 14px;
+}
+.plan-drive p {
+  min-height: 44px;
+}
+.plan-drive p + p {
+  border-top: 1px solid var(--line);
+}
+.plan-drive p > span:last-child {
+  font-weight: 500;
+  text-align: right;
+}
+.plan-drive-value {
+  max-width: 60%;
+}

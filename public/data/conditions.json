@@ -1,0 +1,268 @@
+{
+ "about": "Sample from the designs (Saturday, July 18, 2026), until the nightly job writes the real file.",
+ "updated": "2026-07-18T08:40:00-07:00",
+ "meadows": {
+  "mits": {
+   "notices": [
+    {
+     "kind": "fire-ban",
+     "title": "Campfire ban in effect",
+     "text": "Camp stoves are allowed."
+    }
+   ],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 21,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 22,
+     "summary": "Sunny",
+     "bestLight": "Before 9:30"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 19,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 17,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 20,
+     "summary": ""
+    }
+   ]
+  },
+  "trophy": {
+   "notices": [],
+   "access": "open",
+   "forecast": []
+  },
+  "cheam": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 24,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 25,
+     "summary": "Sunny"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 23,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 21,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 22,
+     "summary": ""
+    }
+   ]
+  },
+  "bigwhite": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 24,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 26,
+     "summary": "Sunny",
+     "bestLight": "Before 9:30"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 23,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 21,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 22,
+     "summary": ""
+    }
+   ]
+  },
+  "cathedral": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 21,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 22,
+     "summary": "Sunny"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 20,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 18,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 19,
+     "summary": ""
+    }
+   ]
+  },
+  "heather": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 20,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 21,
+     "summary": "Sunny",
+     "bestLight": "Before 9:30"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 19,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 17,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 19,
+     "summary": ""
+    }
+   ]
+  },
+  "sunpeaks": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 23,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 25,
+     "summary": "Sunny"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 22,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 20,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 21,
+     "summary": ""
+    }
+   ]
+  },
+  "taylor": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 22,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 23,
+     "summary": "Sunny"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 21,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 19,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 20,
+     "summary": ""
+    }
+   ]
+  },
+  "paradise": {
+   "notices": [],
+   "access": "open",
+   "forecast": [
+    {
+     "date": "2026-07-17",
+     "high": 17,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-18",
+     "high": 16,
+     "summary": "Cloudy"
+    },
+    {
+     "date": "2026-07-19",
+     "high": 18,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-20",
+     "high": 19,
+     "summary": ""
+    },
+    {
+     "date": "2026-07-21",
+     "high": 17,
+     "summary": ""
+    }
+   ]
+  }
+ }
+}

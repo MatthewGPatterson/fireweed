@@ -1,0 +1,13 @@
+/* The design system's components use bare type classes (.label, .body-sm …). They map onto the same tokens as the
+   kit's .type-* classes in tokens.css. */
+.display-xl { font: var(--type-display-xl); letter-spacing: var(--type-display-xl-tracking); }
+.display-lg { font: var(--type-display-lg); letter-spacing: var(--type-display-lg-tracking); }
+.stat-xl { font: var(--type-stat-xl); letter-spacing: var(--type-stat-xl-tracking); }
+.title-lg { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-tracking); }
+.title-md { font: var(--type-title-md); letter-spacing: var(--type-title-md-tracking); }
+.title-sm { font: var(--type-title-sm); letter-spacing: var(--type-title-sm-tracking); }
+.body { font: var(--type-body); letter-spacing: var(--type-body-tracking); }
+.body-sm { font: var(--type-body-sm); letter-spacing: var(--type-body-sm-tracking); }
+.label { font: var(--type-label); letter-spacing: var(--type-label-tracking); }
+.caption { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); }
+.micro { font: var(--type-micro); letter-spacing: var(--type-micro-tracking); }

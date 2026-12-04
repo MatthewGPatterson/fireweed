@@ -1,0 +1,61 @@
+{
+  "about": "Where drive times start. \"routedFrom\" is the point OSRM routed from.",
+  "areas": [
+    {
+      "id": "vancouver",
+      "name": "Metro Vancouver",
+      "routedFrom": "Downtown Vancouver",
+      "lat": 49.2827,
+      "lon": -123.1207
+    },
+    {
+      "id": "fraser",
+      "name": "Fraser Valley",
+      "routedFrom": "Chilliwack",
+      "lat": 49.1579,
+      "lon": -121.9515
+    },
+    {
+      "id": "seatosky",
+      "name": "Sea to Sky",
+      "routedFrom": "Squamish",
+      "lat": 49.7016,
+      "lon": -123.1558
+    },
+    {
+      "id": "island",
+      "name": "Vancouver Island",
+      "routedFrom": "Victoria",
+      "lat": 48.4284,
+      "lon": -123.3656
+    },
+    {
+      "id": "thompson",
+      "name": "Thompson",
+      "routedFrom": "Kamloops",
+      "lat": 50.6745,
+      "lon": -120.3273
+    },
+    {
+      "id": "okanagan",
+      "name": "Okanagan",
+      "routedFrom": "Kelowna",
+      "lat": 49.888,
+      "lon": -119.496
+    },
+    {
+      "id": "kootenays",
+      "name": "Kootenays",
+      "routedFrom": "Nelson",
+      "lat": 49.4928,
+      "lon": -117.2948
+    },
+    {
+      "id": "north",
+      "name": "Northern BC",
+      "routedFrom": "Prince George",
+      "lat": 53.9171,
+      "lon": -122.7497
+    }
+  ]
+}

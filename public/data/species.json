@@ -1,0 +1,373 @@
+{
+  "about": "The 16 flowers with pages in v1, as the designs show them. spotting = the \"How to spot it\" lines; note = the boxed tip under them. Stage, dates and \"flowering now\" come from the nightly job, not this file.",
+  "species": [
+    {
+      "id": "subalpine-daisy",
+      "common": "Subalpine daisy",
+      "latin": "Erigeron peregrinus",
+      "family": "Aster family",
+      "flowers": "July to August",
+      "spotting": [
+        "Many thin pink to purple petals around a yellow centre",
+        "One flower per stem, 10 to 70 cm tall",
+        "Moist meadows and stream banks"
+      ],
+      "note": {
+        "title": "Easy to mix up with asters",
+        "text": "Asters have fewer, wider petals and green bracts that overlap like shingles under the flower."
+      },
+      "photo": {
+        "file": "fireweed-detail-04-purple-daisies-revelstoke.jpg",
+        "alt": "Purple subalpine daisies in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491812/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "arctic-lupine",
+      "common": "Arctic lupine",
+      "latin": "Lupinus arcticus",
+      "family": "Pea family",
+      "flowers": "June to August",
+      "spotting": [
+        "Blue to purple pea-like flowers in an upright spike",
+        "Leaves split into 6 to 8 fingers, like an open hand",
+        "Open meadows, often in big drifts"
+      ],
+      "note": {
+        "title": "Poisonous to eat",
+        "text": "Lupine seeds and pods are toxic to people, pets and livestock."
+      },
+      "photo": {
+        "file": "fireweed-detail-06-lupine-port-angeles-wa.jpg",
+        "alt": "Purple lupine in flower on a foggy mountainside",
+        "credit": "Robert Schrader",
+        "source": "https://www.pexels.com/photo/7042976/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "broadleaf-arnica",
+      "common": "Broadleaf arnica",
+      "latin": "Arnica latifolia",
+      "family": "Aster family",
+      "flowers": "June to August",
+      "spotting": [
+        "Yellow daisy-like flowers with notched petal tips",
+        "Two to four pairs of broad, toothed leaves on the stem",
+        "Forest openings and moist meadows"
+      ],
+      "note": {
+        "title": "Toxic if eaten",
+        "text": "Enjoy it in place. Arnica can make people and pets sick."
+      },
+      "photo": {
+        "file": "fireweed-detail-09-arnica-bc.jpg",
+        "alt": "A yellow arnica flower with notched petal tips",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/11070299/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "columbia-lily",
+      "common": "Columbia lily",
+      "latin": "Lilium columbianum",
+      "family": "Lily family",
+      "flowers": "June to August",
+      "spotting": [
+        "Orange, nodding flowers with dark spots and swept-back petals",
+        "Leaves in whorls around the stem",
+        "Open forest and forest edges"
+      ],
+      "note": {
+        "title": "Also called tiger lily",
+        "text": "Its bulbs were a traditional food for many Indigenous peoples."
+      },
+      "photo": {
+        "file": "fireweed-detail-08-columbia-lily-washington.jpg",
+        "alt": "An orange Columbia lily, nodding, with dark spots and petals swept back",
+        "credit": "Steve Tarr",
+        "source": "https://www.pexels.com/photo/37902523/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "dwarf-fireweed",
+      "common": "Dwarf fireweed",
+      "latin": "Chamaenerion latifolium",
+      "family": "Evening primrose family",
+      "flowers": "July to August",
+      "spotting": [
+        "Big magenta flowers, 3 to 5 cm across, with four petals",
+        "Low and sprawling, under 40 cm",
+        "Gravel bars, scree and stream banks"
+      ],
+      "note": {
+        "title": "Also called river beauty",
+        "text": "A shorter, showier cousin of fireweed that grows on rocky ground."
+      },
+      "photo": {
+        "file": "fireweed-detail-02-dwarf-fireweed-bc.jpg",
+        "alt": "Dwarf fireweed in flower",
+        "credit": "Darius Haberstock",
+        "source": "https://www.pexels.com/photo/9712903/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "green-false-hellebore",
+      "common": "Green false hellebore",
+      "latin": "Veratrum viride",
+      "family": "Bunchflower family",
+      "flowers": "July to August",
+      "spotting": [
+        "Drooping tassels of small yellow-green flowers",
+        "Large pleated leaves that clasp a stout stem",
+        "Tall, up to 2 m"
+      ],
+      "note": {
+        "title": "Highly toxic",
+        "text": "Every part is poisonous to people and animals. Don’t handle it."
+      },
+      "photo": {
+        "file": "fireweed-detail-15-green-false-hellebore-peace-river-bc.jpg",
+        "alt": "Green false hellebore: drooping spikes of small green star-shaped flowers",
+        "credit": "Kallum McDonald (iNaturalist: kallummcdonald)",
+        "source": "https://www.inaturalist.org/observations/199282557",
+        "licence": "CC0 1.0"
+      }
+    },
+    {
+      "id": "fireweed",
+      "common": "Fireweed",
+      "latin": "Chamaenerion angustifolium",
+      "family": "Evening primrose family",
+      "flowers": "July to September",
+      "spotting": [
+        "Tall spikes of magenta flowers that open from the bottom up",
+        "Up to 2 m tall",
+        "First to come back after a wildfire"
+      ],
+      "note": {
+        "title": "Our namesake",
+        "text": "Fireweed is one of the first plants to return after a fire. This app is named for it."
+      },
+      "photo": {
+        "file": "fireweed-light-02-fireweed-at-dusk.jpg",
+        "alt": "Fireweed in flower at dusk, below a rocky ridge",
+        "credit": "Matthew Montrone",
+        "source": "https://www.pexels.com/photo/1334446/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "glacier-lily",
+      "common": "Glacier lily",
+      "latin": "Erythronium grandiflorum",
+      "family": "Lily family",
+      "flowers": "May to July",
+      "spotting": [
+        "Nodding yellow flowers with petals swept back",
+        "Two shiny, broad leaves at the base",
+        "Right at the edge of melting snow"
+      ],
+      "note": {
+        "title": "A grizzly snack",
+        "text": "Bears dig up the bulbs in spring, leaving patches of turned-over soil."
+      },
+      "photo": {
+        "file": "fireweed-detail-12-glacier-lily-central-kootenay-bc.jpg",
+        "alt": "Yellow glacier lilies, petals swept back, among grass and broad leaves",
+        "credit": "Lyrae (iNaturalist: lyrae)",
+        "source": "https://www.inaturalist.org/observations/115915851",
+        "licence": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "leafy-aster",
+      "common": "Leafy aster",
+      "latin": "Symphyotrichum foliaceum",
+      "family": "Aster family",
+      "flowers": "July to September",
+      "spotting": [
+        "Lavender to purple rays around a yellow centre",
+        "Leafy green bracts under each flower head",
+        "Moist meadows and stream banks"
+      ],
+      "note": {
+        "title": "Easy to mix up with subalpine daisy",
+        "text": "Daisies have many more, thinner petals. Asters have fewer, wider ones."
+      },
+      "photo": {
+        "file": "fireweed-detail-16-leafy-aster-comox-strathcona-bc.jpg",
+        "alt": "A leafy aster with pale purple rays around a yellow centre",
+        "credit": "iNaturalist: davidbroadland",
+        "source": "https://www.inaturalist.org/observations/55209538",
+        "licence": "CC0 1.0"
+      }
+    },
+    {
+      "id": "paintbrush",
+      "common": "Paintbrush",
+      "latin": "Castilleja miniata",
+      "family": "Broomrape family",
+      "flowers": "June to August",
+      "spotting": [
+        "Red to scarlet bracts, like a brush dipped in paint",
+        "Clumps of stems, 20 to 60 cm tall",
+        "Open slopes and dry meadows"
+      ],
+      "note": {
+        "title": "The colour isn’t the flower",
+        "text": "The red parts are bracts. The real flowers are slim green tubes tucked between them."
+      },
+      "photo": {
+        "file": "fireweed-detail-01-paintbrush-prince-george.jpg",
+        "alt": "Red paintbrush in flower",
+        "credit": "Liz D",
+        "source": "https://www.pexels.com/photo/38195208/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "pearly-everlasting",
+      "common": "Pearly everlasting",
+      "latin": "Anaphalis margaritacea",
+      "family": "Aster family",
+      "flowers": "July to September",
+      "spotting": [
+        "Papery white bracts around small yellow centres",
+        "Narrow leaves, woolly white underneath",
+        "Dry, open slopes and roadsides"
+      ],
+      "note": {
+        "title": "A butterfly favourite",
+        "text": "American lady and painted lady caterpillars feed on its leaves."
+      },
+      "photo": {
+        "file": "fireweed-detail-03-pearly-everlasting-revelstoke.jpg",
+        "alt": "Pearly everlasting in flower",
+        "credit": "Ali Kazal",
+        "source": "https://www.pexels.com/photo/25491807/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "pink-mountain-heather",
+      "common": "Pink mountain heather",
+      "latin": "Phyllodoce empetriformis",
+      "family": "Heath family",
+      "flowers": "July to August",
+      "spotting": [
+        "Small pink bells that hang in clusters at the stem tips",
+        "Evergreen, needle-like leaves",
+        "Low mats near the tree line"
+      ],
+      "note": {
+        "title": "Not a true heather",
+        "text": "It shares the heath family with European heather, but it’s a different genus."
+      },
+      "photo": {
+        "file": "fireweed-detail-10-pink-mountain-heather-mount-rainier.jpg",
+        "alt": "A mat of pink mountain heather in flower in a subalpine meadow",
+        "credit": "Heather R",
+        "source": "https://www.pexels.com/photo/33363503/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "sitka-valerian",
+      "common": "Sitka valerian",
+      "latin": "Valeriana sitchensis",
+      "family": "Honeysuckle family",
+      "flowers": "June to August",
+      "spotting": [
+        "Flat-topped clusters of tiny white flowers, pink in bud",
+        "Square stems, 30 to 100 cm tall",
+        "Moist meadows and avalanche paths"
+      ],
+      "note": {
+        "title": "You’ll smell it before you see it",
+        "text": "Crushed or frost-touched leaves give off a strong, sour smell."
+      },
+      "photo": {
+        "file": "fireweed-detail-07-sitka-valerian-port-angeles-wa.jpg",
+        "alt": "White Sitka valerian flower heads above purple lupine, in fog",
+        "credit": "Robert Schrader",
+        "source": "https://www.pexels.com/photo/7042976/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "western-anemone",
+      "common": "Western anemone",
+      "latin": "Pulsatilla occidentalis",
+      "family": "Buttercup family",
+      "flowers": "June to July",
+      "spotting": [
+        "Creamy white cups with hairy backs, right after snowmelt",
+        "Finely divided, fern-like leaves",
+        "Later, shaggy seed heads"
+      ],
+      "note": {
+        "title": "Hippie on a stick",
+        "text": "That’s the local nickname for its feathery seed heads, which last into August."
+      },
+      "photo": {
+        "file": "fireweed-detail-11-western-anemone-wenatchee-wa.jpg",
+        "alt": "Shaggy seed heads of western anemone",
+        "credit": "William Croucher",
+        "source": "https://www.pexels.com/photo/41051619/",
+        "licence": "Pexels License"
+      }
+    },
+    {
+      "id": "white-mountain-heather",
+      "common": "White mountain heather",
+      "latin": "Cassiope mertensiana",
+      "family": "Heath family",
+      "flowers": "July to August",
+      "spotting": [
+        "White bells on red stalks, like lily of the valley",
+        "Tiny scale-like leaves pressed in four rows along the stem",
+        "Mats near the tree line"
+      ],
+      "note": {
+        "title": "Easy to mix up with pink heather",
+        "text": "Pink mountain heather has needle-like leaves. This one’s leaves hug the stem."
+      },
+      "photo": {
+        "file": "fireweed-detail-13-white-mountain-heather-columbia-shuswap-bc.jpg",
+        "alt": "White mountain heather: small white bells with red sepals on scaly green stems",
+        "credit": "Jo Roberts (iNaturalist: bacchusrock)",
+        "source": "https://www.inaturalist.org/observations/385143156",
+        "licence": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "white-rhododendron",
+      "common": "White rhododendron",
+      "latin": "Rhododendron albiflorum",
+      "family": "Heath family",
+      "flowers": "June to August",
+      "spotting": [
+        "White cup-shaped flowers along last year’s branches",
+        "A shrub, 1 to 2 m tall",
+        "Shady subalpine forest edges"
+      ],
+      "note": {
+        "title": "Poisonous",
+        "text": "Its leaves and flowers are toxic to people and livestock."
+      },
+      "photo": {
+        "file": "fireweed-detail-14-white-rhododendron-central-kootenay-bc.jpg",
+        "alt": "Creamy white rhododendron flowers with long stamens, on a shrub",
+        "credit": "Caleb Catto (iNaturalist: calebcatto)",
+        "source": "https://www.inaturalist.org/observations/377642564",
+        "licence": "CC BY 4.0"
+      }
+    }
+  ]
+}

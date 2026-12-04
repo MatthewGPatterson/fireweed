@@ -1,0 +1,189 @@
+/* Fireweed design tokens, generated from the design system's tokens.json (v1).
+   Dark is the default. The page follows the device until Settings > Appearance sets
+   <html data-theme="light"> or <html data-theme="dark">. */
+
+:root {
+  color-scheme: dark;
+  --bg: #1f1d1b;
+  --surface: #2b2825;
+  --surface-raised: #35312d;
+  --glass: rgba(31, 29, 27, 0.55);
+  --glass-strong: rgba(31, 29, 27, 0.86);
+  --glass-line: rgba(239, 234, 228, 0.16);
+  --line: rgba(239, 234, 228, 0.12);
+  --line-strong: rgba(239, 234, 228, 0.46);
+  --ink: #efeae4;
+  --ink-muted: #ada69e;
+  --on-glass: #efeae4;
+  --ember: #f07a45;
+  --ember-text: var(--ember);
+  --on-ember: #1f1d1b;
+  --growth: #9db78a;
+  --on-growth: #1f1d1b;
+  --status-not-yet: var(--ink-muted);
+  --status-starting: var(--growth);
+  --status-peak: var(--ember);
+  --status-fading: #c9a27e;
+  --focus: #efeae4;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(18, 17, 16, 0.72);
+  --ink-on-photo: #efeae4;
+  --ink-on-photo-muted: #cfc8bf;
+  --brand-charcoal: #1f1d1b;
+  --brand-charred: #2b2825;
+  --brand-ash: #efeae4;
+  --brand-smoke: #8a847d;
+  --brand-dark-smoke: #6e6862;
+  --brand-ember: #f07a45;
+  --brand-new-growth: #9db78a;
+  --brand-deep-ember: #c4561f;
+  --brand-deep-growth: #4f6b42;
+  --brand-dry-grass: #c9a27e;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --blur-glass: 24px;
+  --blur-strong: 40px;
+  --size-control-sm: 36px;
+  --size-control-md: 44px;
+  --size-control-lg: 56px;
+  --size-badge: 28px;
+  --size-icon: 24px;
+  --size-icon-sm: 18px;
+  --size-thumb: 64px;
+  --size-nav: 56px;
+  --font-display: "Inter Display", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --type-display-xl: 300 48px/52px var(--font-display);
+  --type-display-xl-tracking: -0.02em;
+  --type-display-lg: 300 36px/40px var(--font-display);
+  --type-display-lg-tracking: -0.02em;
+  --type-stat-xl: 300 44px/44px var(--font-display);
+  --type-stat-xl-tracking: -0.02em;
+  --type-title-lg: 400 28px/34px var(--font-display);
+  --type-title-lg-tracking: -0.015em;
+  --type-title-md: 500 20px/26px var(--font-sans);
+  --type-title-md-tracking: -0.01em;
+  --type-title-sm: 500 17px/22px var(--font-sans);
+  --type-title-sm-tracking: normal;
+  --type-body: 400 16px/24px var(--font-sans);
+  --type-body-tracking: normal;
+  --type-body-sm: 400 14px/20px var(--font-sans);
+  --type-body-sm-tracking: normal;
+  --type-label: 500 14px/18px var(--font-sans);
+  --type-label-tracking: normal;
+  --type-caption: 400 12px/16px var(--font-sans);
+  --type-caption-tracking: 0.01em;
+  --type-micro: 500 11px/14px var(--font-sans);
+  --type-micro-tracking: 0.01em;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #efeae4;
+    --surface: #f8f5f1;
+    --surface-raised: #ffffff;
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.9);
+    --glass-line: rgba(31, 29, 27, 0.1);
+    --line: rgba(31, 29, 27, 0.12);
+    --line-strong: rgba(31, 29, 27, 0.55);
+    --ink: #1f1d1b;
+    --ink-muted: #66605a;
+    --on-glass: #1f1d1b;
+    --ember: #b84e1a;
+    --ember-text: #a3441a;
+    --on-ember: #ffffff;
+    --growth: #4f6b42;
+    --on-growth: #ffffff;
+    --status-not-yet: var(--ink-muted);
+    --status-starting: var(--growth);
+    --status-peak: var(--ember);
+    --status-fading: #7d5f3c;
+    --focus: #1f1d1b;
+    --shadow-float: 0 12px 32px rgba(31, 29, 27, 0.16);
+    --shadow-sheet: 0 -8px 40px rgba(31, 29, 27, 0.14);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #efeae4;
+  --surface: #f8f5f1;
+  --surface-raised: #ffffff;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --glass-line: rgba(31, 29, 27, 0.1);
+  --line: rgba(31, 29, 27, 0.12);
+  --line-strong: rgba(31, 29, 27, 0.55);
+  --ink: #1f1d1b;
+  --ink-muted: #66605a;
+  --on-glass: #1f1d1b;
+  --ember: #b84e1a;
+  --ember-text: #a3441a;
+  --on-ember: #ffffff;
+  --growth: #4f6b42;
+  --on-growth: #ffffff;
+  --status-not-yet: var(--ink-muted);
+  --status-starting: var(--growth);
+  --status-peak: var(--ember);
+  --status-fading: #7d5f3c;
+  --focus: #1f1d1b;
+  --shadow-float: 0 12px 32px rgba(31, 29, 27, 0.16);
+  --shadow-sheet: 0 -8px 40px rgba(31, 29, 27, 0.14);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1f1d1b;
+  --surface: #2b2825;
+  --surface-raised: #35312d;
+  --glass: rgba(31, 29, 27, 0.55);
+  --glass-strong: rgba(31, 29, 27, 0.86);
+  --glass-line: rgba(239, 234, 228, 0.16);
+  --line: rgba(239, 234, 228, 0.12);
+  --line-strong: rgba(239, 234, 228, 0.46);
+  --ink: #efeae4;
+  --ink-muted: #ada69e;
+  --on-glass: #efeae4;
+  --ember: #f07a45;
+  --ember-text: var(--ember);
+  --on-ember: #1f1d1b;
+  --growth: #9db78a;
+  --on-growth: #1f1d1b;
+  --status-not-yet: var(--ink-muted);
+  --status-starting: var(--growth);
+  --status-peak: var(--ember);
+  --status-fading: #c9a27e;
+  --focus: #efeae4;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* One class per type style: font, line height and tracking together. */
+.type-display-xl { font: var(--type-display-xl); letter-spacing: var(--type-display-xl-tracking); }
+.type-display-lg { font: var(--type-display-lg); letter-spacing: var(--type-display-lg-tracking); }
+.type-stat-xl { font: var(--type-stat-xl); letter-spacing: var(--type-stat-xl-tracking); }
+.type-title-lg { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-tracking); }
+.type-title-md { font: var(--type-title-md); letter-spacing: var(--type-title-md-tracking); }
+.type-title-sm { font: var(--type-title-sm); letter-spacing: var(--type-title-sm-tracking); }
+.type-body { font: var(--type-body); letter-spacing: var(--type-body-tracking); }
+.type-body-sm { font: var(--type-body-sm); letter-spacing: var(--type-body-sm-tracking); }
+.type-label { font: var(--type-label); letter-spacing: var(--type-label-tracking); }
+.type-caption { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); }
+.type-micro { font: var(--type-micro); letter-spacing: var(--type-micro-tracking); }

@@ -1,0 +1,261 @@
+/** The meadow page's sections, shared by every size. */
+import { Suspense, use, useMemo } from 'react';
+import { Link } from 'react-router';
+import { BloomMeter, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
+import type { CoreData } from '../../lib/data.ts';
+import { loadSightings, photoUrl, assetUrl } from '../../lib/data.ts';
+import type { MeadowView } from '../../lib/derive.ts';
+import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
+import { addDays, mondayOf, shortDate, toUTC } from '../../lib/dates.ts';
+import { count, cx, driveTime, people } from '../../lib/format.ts';
+import type { MeadowFlower, Species } from '../../lib/types.ts';
+
+/** "Bloom stage": the date line worded for the stage, then the four-step track. */
+export function StageCard({ v, asOf }: { v: MeadowView; asOf: string }) {
+  const year = asOf.slice(0, 4);
+  const line = stageDateLine(v.timing, v.status, year);
+  const stage = badgeStage(v.status.stage);
+  return (
+    <section className="m-card stage-card" aria-labelledby={`stage-${v.meadow.id}`}>
+      <div className="m-card-head">
+        <h2 className="title-sm" id={`stage-${v.meadow.id}`}>
+          Bloom stage
+        </h2>
+        <span className="caption muted">{line.note}</span>
+      </div>
+      <p className="caption muted stage-card-label">{line.label}</p>
+      <div className="stage-card-date">
+        <span className="stat-xl fw-num">{line.date ? shortDate(line.date) : '–'}</span>
+        <Link to={`/meadows/${v.meadow.id}/why`} className="text-link body-sm">
+          Why this date <Icon name="chevron-right" size={18} />
+        </Link>
+      </div>
+      <BloomMeter stage={stage} />
+    </section>
+  );
+}
+
+/** Eight weeks: five before this one, this week, and two ahead. Month names only where the month changes. */
+export function chartWeeks(v: MeadowView, asOf: string) {
+  const w = v.weekly!;
+  const at = w.weekStarts.indexOf(mondayOf(asOf));
+  const from = Math.max(0, at - 5);
+  const to = Math.min(w.weekStarts.length - 1, at + 2);
+  const year = asOf.slice(0, 4);
+  const [peakFrom, peakTo] = stageSpan(v.timing, 'peak', year);
+  const data = [];
+  let peak: [number, number] | undefined;
+  let lastMonth = -1;
+  for (let i = from; i <= to; i++) {
+    const day = w.weekStarts[i]!;
+    const d = toUTC(day);
+    const label = d.getUTCMonth() !== lastMonth ? shortDate(day) : String(d.getUTCDate());
+    lastMonth = d.getUTCMonth();
+    const future = i > at;
+    data.push({ label, value: future ? undefined : (w.people2026[i] ?? 0), lastYear: w.people2025[i] ?? 0, future });
+    const weekEnd = addDays(day, 6);
+    if (peakTo && weekEnd >= peakFrom && day <= peakTo) {
+      const k = data.length - 1;
+      peak = peak ? [peak[0], k] : [k, k];
+    }
+  }
+  return { data, peak, highlight: at - from };
+}
+
+/** Live meadows chart people per week; the rest show their usual timing. */
+export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
+  const s = v.status;
+  const hasChart = v.meadow.coverage !== 'usual-timing' && !!v.weekly && v.weekly.weekStarts.includes(mondayOf(asOf));
+  if (!hasChart) {
+    const year = asOf.slice(0, 4);
+    const span = (st: 'starting' | 'peak' | 'fading') => {
+      const [a, b] = stageSpan(v.timing, st, year);
+      return [a, b ?? a] as [string, string];
+    };
+    return (
+      <section className="m-card" aria-label="Usual timing">
+        <UsualTiming
+          starting={span('starting')}
+          peak={span('peak')}
+          fading={span('fading')}
+          today={asOf}
+          period="From 2016 to 2025"
+          note="Not many people post sightings here, so this is the usual timing."
+        />
+      </section>
+    );
+  }
+  const { data, peak, highlight } = chartWeeks(v, asOf);
+  const p = s.people ?? 0;
+  const lead =
+    p >= LIVE_PEOPLE ? `${people(p)} posted ${count(s.sightings ?? 0)} sightings this week.` : `Only ${people(p)} posted this week, so the stage is the usual timing.`;
+  return (
+    <section className="m-card" aria-label="People posting sightings">
+      <SightingsChart
+        data={data}
+        highlight={highlight}
+        total={p}
+        delta={s.peopleLastWeek != null ? p - s.peopleLastWeek : undefined}
+        {...(peak ? { peak } : {})}
+        lead={lead}
+      >
+        <Link to={`/meadows/${v.meadow.id}/sightings`} className="text-link caption m-chart-source">
+          From iNaturalist observers at this meadow <Icon name="chevron-right" size={16} />
+        </Link>
+      </SightingsChart>
+    </section>
+  );
+}
+
+const FACT_ICONS: Record<string, IconName> = { mountain: 'mountain', footprints: 'footprints', car: 'car', 'trending-up': 'trending-up' };
+
+/** "Getting there": the designs' facts where a meadow has them, else the drive and the trailhead. */
+export function GettingThere({ v, areaName }: { v: MeadowView; areaName: string }) {
+  const rows: { icon: IconName; label: string; value: string; to?: string }[] = v.facts?.rows.length
+    ? v.facts.rows.map((r) => {
+        const row: { icon: IconName; label: string; value: string; to?: string } = { icon: FACT_ICONS[r.icon] ?? 'map-pin', label: r.label, value: r.value };
+        if (r.to === 'trails') row.to = `/meadows/${v.meadow.id}/trails`;
+        return row;
+      })
+    : [
+        ...(v.driveMinutes != null ? [{ icon: 'clock' as IconName, label: `Drive from ${areaName}`, value: driveTime(v.driveMinutes) }] : []),
+        { icon: 'map-pin' as IconName, label: 'Trailhead', value: v.meadow.trailhead.name },
+        { icon: 'trees' as IconName, label: 'Managed by', value: v.meadow.managedBy },
+      ];
+  return (
+    <section className="getting-there" aria-labelledby={`gt-${v.meadow.id}`}>
+      <h2 className="title-sm m-section-title" id={`gt-${v.meadow.id}`}>
+        Getting there
+      </h2>
+      <ul className="m-card fact-list">
+        {rows.map((r) => {
+          const inner = (
+            <>
+              <Icon name={r.icon} size={20} className="muted" />
+              <span className="fact-label body-sm muted">{r.label}</span>
+              <span className="fact-value body-sm">{r.value}</span>
+              {r.to && <Icon name="chevron-right" size={18} className="muted" />}
+            </>
+          );
+          return <li key={r.label}>{r.to ? <Link to={r.to}>{inner}</Link> : <div>{inner}</div>}</li>;
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** "What's flowering": species tiles with their stage and sightings this week. */
+export function Flowering({ v, data, carousel }: { v: MeadowView; data: CoreData; carousel?: boolean }) {
+  const entry = data.flowers?.meadows[v.meadow.id];
+  const species = useMemo(() => new Map(data.species.species.map((s) => [s.id, s])), [data.species.species]);
+  if (!entry || entry.species.length === 0) return null;
+  const heading = v.status.stage === 'not-yet' ? 'What flowers here' : v.status.source === 'live' ? 'What’s flowering' : 'What usually flowers now';
+  const items = entry.species.filter((f) => species.has(f.id)).slice(0, 4);
+  return (
+    <section className="flowering" aria-labelledby={`fl-${v.meadow.id}`}>
+      <div className="m-section-head">
+        <h2 className="title-sm" id={`fl-${v.meadow.id}`}>
+          {heading}
+        </h2>
+        {entry.speciesThisSeason > items.length && (
+          <Link to={`/meadows/${v.meadow.id}/flowers`} className="text-link body-sm">
+            All {entry.speciesThisSeason} <Icon name="arrow-right" size={16} />
+          </Link>
+        )}
+      </div>
+      <ul className={cx('flower-tiles', carousel && 'is-carousel')}>
+        {items.map((f) => (
+          <FlowerTile key={f.id} f={f} s={species.get(f.id)!} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function FlowerTile({ f, s }: { f: MeadowFlower; s: Species }) {
+  const meta = f.usually ? `${f.lastYear ?? 0} in ${'2025'}` : `${count(f.sightingsThisWeek)} ${f.sightingsThisWeek === 1 ? 'sighting' : 'sightings'}`;
+  return (
+    <li className="flower-tile">
+      <img src={photoUrl(s.photo.file)} alt={s.photo.alt} />
+      <span className="flower-tile-scrim" aria-hidden="true" />
+      {f.usually ? (
+        <span className="fw-status fw-status-not-yet label flower-tile-badge">
+          <span className="fw-status-text">{f.usually}</span>
+        </span>
+      ) : (
+        <StatusBadge status={f.stage} className="flower-tile-badge" />
+      )}
+      <span className="flower-tile-body">
+        <Link to={`/flowers/${s.id}`} className="flower-tile-name title-sm">
+          {s.common}
+        </Link>
+        <span className="caption flower-tile-meta">{meta}</span>
+      </span>
+    </li>
+  );
+}
+
+/** Notices in force (fire bans, closures) first, then the meadow's standing advice. */
+export function MeadowNotices({ v }: { v: MeadowView }) {
+  const notices = [
+    ...(v.conditions?.notices ?? []).map((n) => ({ title: n.title, text: n.text, icon: 'triangle-alert' as IconName, urgent: n.kind === 'closure' })),
+    ...(v.facts?.tips ?? []).map((t) => ({ title: t.title, text: t.text, icon: 'triangle-alert' as IconName, urgent: false })),
+  ];
+  if (!notices.length) return null;
+  return (
+    <div className="m-notices">
+      {notices.map((n) => (
+        <Notice key={n.title} title={n.title} icon={n.icon} urgent={n.urgent}>
+          {n.text}
+        </Notice>
+      ))}
+    </div>
+  );
+}
+
+/** "Recent photos": the newest three Creative Commons photos from this week's records. */
+export function RecentPhotos({ v }: { v: MeadowView }) {
+  return (
+    <Suspense fallback={null}>
+      <RecentPhotosInner id={v.meadow.id} name={v.meadow.name} />
+    </Suspense>
+  );
+}
+
+function RecentPhotosInner({ id, name }: { id: string; name: string }) {
+  const file = use(loadSightings(id));
+  const photos = (file?.records ?? []).filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence)).slice(0, 3);
+  if (!photos.length) return null;
+  const sample = photos.some((r) => r.grade === 'sample');
+  return (
+    <section className="recent-photos" aria-labelledby={`rp-${id}`}>
+      <div className="m-section-head">
+        <h2 className="title-sm" id={`rp-${id}`}>
+          Recent photos
+        </h2>
+        <span className="caption muted">{sample ? 'Sample photos from the designs' : 'From iNaturalist observers'}</span>
+      </div>
+      <ul className="photo-strip">
+        {photos.map((r, i) => {
+          const url = /^https?:/.test(r.photo!.url) ? r.photo!.url : assetUrl(r.photo!.url);
+          return (
+            <li key={i}>
+              <Link to={`/meadows/${id}/photos/${i + 1}`} aria-label={`Photo ${i + 1} of ${photos.length} at ${name}, by ${r.photo!.credit}`}>
+                <img src={url} alt="" loading="lazy" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export function Reminder({ v }: { v: MeadowView }) {
+  return (
+    <p className="m-reminder body-sm muted">
+      <Icon name="leaf" size={18} />
+      {v.facts?.reminder ?? 'Stay on the trail to keep the meadow blooming.'}
+    </p>
+  );
+}

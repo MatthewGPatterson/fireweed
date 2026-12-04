@@ -1,0 +1,252 @@
+{
+ "about": "Sample from the designs (Saturday, July 18, 2026), until the nightly job writes the real file.",
+ "updated": "2026-07-18T08:40:00-07:00",
+ "meadows": {
+  "mits": {
+   "speciesThisSeason": 15,
+   "sightingsThisWeek": 37,
+   "species": [
+    {
+     "id": "subalpine-daisy",
+     "stage": "peak",
+     "sightingsThisWeek": 18,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "paintbrush",
+     "stage": "peak",
+     "sightingsThisWeek": 12,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "pearly-everlasting",
+     "stage": "starting",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "dwarf-fireweed",
+     "stage": "starting",
+     "sightingsThisWeek": 3,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "trophy": {
+   "speciesThisSeason": 3,
+   "sightingsThisWeek": 9,
+   "species": [
+    {
+     "id": "paintbrush",
+     "stage": "starting",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "subalpine-daisy",
+     "stage": "starting",
+     "sightingsThisWeek": 3,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "dwarf-fireweed",
+     "stage": "starting",
+     "sightingsThisWeek": 2,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "cheam": {
+   "speciesThisSeason": 4,
+   "sightingsThisWeek": 6,
+   "species": [
+    {
+     "id": "pearly-everlasting",
+     "stage": "peak",
+     "sightingsThisWeek": 3,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "paintbrush",
+     "stage": "fading",
+     "sightingsThisWeek": 1,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "subalpine-daisy",
+     "stage": "fading",
+     "sightingsThisWeek": 1,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "fireweed",
+     "stage": "starting",
+     "sightingsThisWeek": 1,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "bigwhite": {
+   "speciesThisSeason": 3,
+   "sightingsThisWeek": 0,
+   "species": [
+    {
+     "id": "paintbrush",
+     "stage": "not-yet",
+     "sightingsThisWeek": 0,
+     "lastSeen": "2025-08-10",
+     "usually": "Early Aug",
+     "lastYear": 14
+    },
+    {
+     "id": "subalpine-daisy",
+     "stage": "not-yet",
+     "sightingsThisWeek": 0,
+     "lastSeen": "2025-08-10",
+     "usually": "Early Aug",
+     "lastYear": 11
+    },
+    {
+     "id": "pearly-everlasting",
+     "stage": "not-yet",
+     "sightingsThisWeek": 0,
+     "lastSeen": "2025-08-10",
+     "usually": "Mid-Aug",
+     "lastYear": 3
+    }
+   ]
+  },
+  "cathedral": {
+   "speciesThisSeason": 2,
+   "sightingsThisWeek": 5,
+   "species": [
+    {
+     "id": "paintbrush",
+     "stage": "peak",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "pearly-everlasting",
+     "stage": "starting",
+     "sightingsThisWeek": 1,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "heather": {
+   "speciesThisSeason": 4,
+   "sightingsThisWeek": 41,
+   "species": [
+    {
+     "id": "paintbrush",
+     "stage": "peak",
+     "sightingsThisWeek": 15,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "arctic-lupine",
+     "stage": "peak",
+     "sightingsThisWeek": 11,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "subalpine-daisy",
+     "stage": "peak",
+     "sightingsThisWeek": 9,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "pink-mountain-heather",
+     "stage": "peak",
+     "sightingsThisWeek": 6,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "sunpeaks": {
+   "speciesThisSeason": 3,
+   "sightingsThisWeek": 21,
+   "species": [
+    {
+     "id": "subalpine-daisy",
+     "stage": "peak",
+     "sightingsThisWeek": 8,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "paintbrush",
+     "stage": "peak",
+     "sightingsThisWeek": 7,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "arctic-lupine",
+     "stage": "peak",
+     "sightingsThisWeek": 6,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "taylor": {
+   "speciesThisSeason": 4,
+   "sightingsThisWeek": 11,
+   "species": [
+    {
+     "id": "broadleaf-arnica",
+     "stage": "peak",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "dwarf-fireweed",
+     "stage": "starting",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "columbia-lily",
+     "stage": "peak",
+     "sightingsThisWeek": 2,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "fireweed",
+     "stage": "starting",
+     "sightingsThisWeek": 1,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  },
+  "paradise": {
+   "speciesThisSeason": 4,
+   "sightingsThisWeek": 21,
+   "species": [
+    {
+     "id": "pink-mountain-heather",
+     "stage": "peak",
+     "sightingsThisWeek": 9,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "paintbrush",
+     "stage": "peak",
+     "sightingsThisWeek": 5,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "sitka-valerian",
+     "stage": "peak",
+     "sightingsThisWeek": 4,
+     "lastSeen": "2026-07-18"
+    },
+    {
+     "id": "subalpine-daisy",
+     "stage": "peak",
+     "sightingsThisWeek": 3,
+     "lastSeen": "2026-07-18"
+    }
+   ]
+  }
+ }
+}

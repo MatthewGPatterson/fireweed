@@ -1,0 +1,313 @@
+{
+  "about": "The 6 trails with pages in v1, as the designs show them. km is the return or loop distance; profile = elevation at each labelled point; trailhead and notice are the two boxes under \"Flowering along it\". Check distances with the park before launch.",
+  "trails": [
+    {
+      "id": "heather-lake",
+      "meadowId": "mits",
+      "name": "Heather Lake",
+      "difficulty": "Easy",
+      "kind": "return",
+      "km": 2.0,
+      "climbM": 60,
+      "time": "45 min",
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1930
+        },
+        {
+          "km": 1.0,
+          "m": 1880
+        },
+        {
+          "km": 2.0,
+          "m": 1930
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "sitka-valerian",
+          "where": "Wet ground by the lake"
+        },
+        {
+          "speciesId": "arctic-lupine",
+          "where": "Open meadow"
+        },
+        {
+          "speciesId": "pink-mountain-heather",
+          "where": "Rocky edges"
+        }
+      ],
+      "trailhead": {
+        "title": "Summit area",
+        "text": "Park at Balsam Lake, then take the shuttle up the last stretch to the summit."
+      },
+      "notice": {
+        "title": "Bear country",
+        "text": "Carry bear spray and make noise on the trail."
+      }
+    },
+    {
+      "id": "meadows-in-the-sky-trail",
+      "meadowId": "mits",
+      "name": "Meadows in the Sky Trail",
+      "difficulty": "Easy",
+      "kind": "loop",
+      "km": 1.0,
+      "climbM": 20,
+      "time": "20 min",
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1920
+        },
+        {
+          "km": 0.5,
+          "m": 1935
+        },
+        {
+          "km": 1.0,
+          "m": 1920
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "subalpine-daisy",
+          "where": "Along the whole loop"
+        },
+        {
+          "speciesId": "paintbrush",
+          "where": "Open slopes"
+        },
+        {
+          "speciesId": "arctic-lupine",
+          "where": "Upper meadow"
+        }
+      ],
+      "trailhead": {
+        "title": "Summit area",
+        "text": "Park at Balsam Lake, then take the shuttle up the last stretch to the summit."
+      },
+      "notice": {
+        "title": "Bear country",
+        "text": "Carry bear spray and make noise on the trail."
+      }
+    },
+    {
+      "id": "miller-lake",
+      "meadowId": "mits",
+      "name": "Miller Lake",
+      "difficulty": "Moderate",
+      "kind": "return",
+      "km": 8.0,
+      "climbM": 250,
+      "time": "3 h",
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1930
+        },
+        {
+          "km": 2.0,
+          "m": 1870
+        },
+        {
+          "km": 4.0,
+          "m": 1810
+        },
+        {
+          "km": 6.0,
+          "m": 1880
+        },
+        {
+          "km": 8.0,
+          "m": 1930
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "leafy-aster",
+          "where": "Lower meadows"
+        },
+        {
+          "speciesId": "dwarf-fireweed",
+          "where": "Rocky stretches"
+        },
+        {
+          "speciesId": "broadleaf-arnica",
+          "where": "Forest openings"
+        }
+      ],
+      "trailhead": {
+        "title": "Summit area",
+        "text": "Park at Balsam Lake, then take the shuttle up the last stretch to the summit."
+      },
+      "notice": {
+        "title": "Bear country",
+        "text": "Carry bear spray and make noise on the trail."
+      }
+    },
+    {
+      "id": "eva-lake",
+      "meadowId": "mits",
+      "name": "Eva Lake",
+      "difficulty": "Moderate",
+      "kind": "return",
+      "km": 12.0,
+      "climbM": 300,
+      "time": "4 h",
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1930
+        },
+        {
+          "km": 3.0,
+          "m": 1875
+        },
+        {
+          "km": 6.0,
+          "m": 1850
+        },
+        {
+          "km": 9.0,
+          "m": 1885
+        },
+        {
+          "km": 12.0,
+          "m": 1930
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "pink-mountain-heather",
+          "where": "Near the lake"
+        },
+        {
+          "speciesId": "paintbrush",
+          "where": "Open slopes"
+        },
+        {
+          "speciesId": "western-anemone",
+          "where": "Seed heads now"
+        }
+      ],
+      "trailhead": {
+        "title": "Summit area",
+        "text": "Park at Balsam Lake, then take the shuttle up the last stretch to the summit."
+      },
+      "notice": {
+        "title": "Snow can linger",
+        "text": "Shaded stretches can hold snow into July. Wear boots with grip."
+      }
+    },
+    {
+      "id": "to-first-brother",
+      "meadowId": "heather",
+      "name": "To First Brother",
+      "difficulty": "Hard",
+      "kind": "return",
+      "km": 20.0,
+      "climbM": 830,
+      "time": "7 to 8 h",
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1980
+        },
+        {
+          "km": 5.0,
+          "m": 1995
+        },
+        {
+          "km": 10.0,
+          "m": 2270
+        },
+        {
+          "km": 15.0,
+          "m": 1995
+        },
+        {
+          "km": 20.0,
+          "m": 1980
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "arctic-lupine",
+          "where": "Big drifts on the ridge"
+        },
+        {
+          "speciesId": "paintbrush",
+          "where": "All along the trail"
+        },
+        {
+          "speciesId": "western-anemone",
+          "where": "Seed heads up top"
+        }
+      ],
+      "trailhead": {
+        "title": "Blackwall Peak parking",
+        "text": "At the end of Blackwall Road, near Manning Park Resort."
+      },
+      "notice": {
+        "title": "Little shade, little water",
+        "text": "Most of the route is open ridge. Carry plenty of water and sun cover."
+      }
+    },
+    {
+      "id": "full-route",
+      "meadowId": "heather",
+      "name": "Full route",
+      "difficulty": "Hard",
+      "kind": "return",
+      "km": 44.0,
+      "days": "2 to 3",
+      "camps": 2,
+      "profile": [
+        {
+          "km": 0.0,
+          "m": 1980
+        },
+        {
+          "km": 11.0,
+          "m": 2175
+        },
+        {
+          "km": 22.0,
+          "m": 1850
+        },
+        {
+          "km": 33.0,
+          "m": 2175
+        },
+        {
+          "km": 44.0,
+          "m": 1980
+        }
+      ],
+      "flowersAlong": [
+        {
+          "speciesId": "arctic-lupine",
+          "where": "Open ridges"
+        },
+        {
+          "speciesId": "subalpine-daisy",
+          "where": "Meadows near camp"
+        },
+        {
+          "speciesId": "paintbrush",
+          "where": "All along the trail"
+        }
+      ],
+      "trailhead": {
+        "title": "Camps on the way",
+        "text": "Kicking Horse and Nicomen Lake. Backcountry permits needed."
+      },
+      "notice": {
+        "title": "Bear country",
+        "text": "Use the food caches at camp and carry bear spray."
+      }
+    }
+  ]
+}
