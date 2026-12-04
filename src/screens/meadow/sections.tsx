@@ -80,7 +80,11 @@ export function PeopleOrTiming({ v, asOf }: { v: MeadowView; asOf: string }) {
           fading={span('fading')}
           today={asOf}
           period="From 2016 to 2025"
-          note="Not many people post sightings here, so this is the usual timing."
+          note={
+            v.meadow.coverage === 'usual-timing'
+              ? 'Not many people post sightings here, so this is the usual timing.'
+              : 'This week’s counts aren’t in yet, so this is the usual timing.'
+          }
         />
       </section>
     );
