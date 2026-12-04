@@ -1,10 +1,11 @@
 /**
  * Where the nightly job's data comes from: iNaturalist's public API (sightings, flowering tags), Open-Meteo (the
- * 5-day forecast) and the BC Parks API (advisories, campfire bans). Requests go one at a time, about one a second,
- * well within iNaturalist's guidance.
+ * 5-day forecast), the BC Parks API (advisories, campfire bans) and DriveBC's Open511 API (road closures). Requests
+ * go one at a time, about one a second, well within iNaturalist's guidance.
  */
 import type { Obs } from './aggregate.ts';
 import type { BcpAdvisory, BcpArea } from './parks.ts';
+import type { RoadEvent } from './roads.ts';
 
 const INAT = 'https://api.inaturalist.org/v1';
 const AGENT = 'Fireweed nightly job (https://github.com/MatthewGPatterson/fireweed)';
@@ -143,4 +144,16 @@ export async function parkAreas(orcs: number[]): Promise<BcpArea[]> {
   const which = orcs.map((o, i) => `filters[orcs][$in][${i}]=${o}`).join('&');
   const res = (await politeFetch(`${BC_PARKS_API}/protected-areas?${which}&fields[0]=orcs&fields[1]=hasCampfireBan&pagination[pageSize]=100`)) as { data?: BcpArea[] };
   return res.data ?? [];
+}
+
+/** Every active DriveBC road event, 500 a page (a page or two). */
+export async function roadEvents(): Promise<RoadEvent[]> {
+  const out: RoadEvent[] = [];
+  let url: string | null = 'https://api.open511.gov.bc.ca/events?status=ACTIVE&limit=500';
+  for (let page = 0; url && page < 4; page++) {
+    const res = (await politeFetch(url)) as { events?: RoadEvent[]; pagination?: { next_url?: string | null } };
+    out.push(...(res.events ?? []));
+    url = res.pagination?.next_url ?? null;
+  }
+  return out;
 }

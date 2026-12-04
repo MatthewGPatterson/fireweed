@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { binomial, creditName, forecastDays, meadowFlowers, rollWeekly, seasonWeeks, setWeek, sightingRecords, weekCounts, weatherSummary, type Obs } from '../scripts/nightly/aggregate.ts';
 import type { Species, WeeklyFile } from '../src/lib/types.ts';
 import { advisoriesFor, BC_PARKS, firstSentence, parkConditions, plainText, type BcpAdvisory } from '../scripts/nightly/parks.ts';
+import { closureReason, kmTo, roadNotices, type RoadEvent } from '../scripts/nightly/roads.ts';
 
 const obs = (id: number, user: string, observedOn: string, taxonName: string | null = 'Erigeron peregrinus', licence: string | null = 'cc-by-nc'): Obs => ({
   id,
@@ -126,5 +127,48 @@ describe('park advisories from BC Parks', () => {
     const summer = parkConditions(BC_PARKS.heather!, [], { orcs: 33, hasCampfireBan: true }, '2026-07-18', false);
     expect(summer.access).toBe('open');
     expect(summer.notices[0]).toMatchObject({ kind: 'fire-ban', title: 'Campfire ban in effect', text: 'No campfires in E.C. Manning Park for now.' });
+  });
+});
+
+describe('road closures from DriveBC', () => {
+  const now = Date.parse('2026-12-04T16:40:00Z'); // 8:40 a.m. in BC, when the job runs
+  const blackwall = { lat: 49.10281, lon: -120.75944 }; // Heather Trail's trailhead
+  const hwy3 = (extra: Partial<RoadEvent> = {}): RoadEvent => ({
+    id: 'drivebc.ca/DBC-1',
+    event_type: 'INCIDENT',
+    severity: 'MAJOR',
+    created: '2026-12-03T20:00:00-08:00',
+    description: 'Highway 3, in both directions. Closed due to a rock slide between Sunshine Valley Rd and Allison Pass for 23.6 km (14.7 mi). Next update time Fri Dec 4 at 2:00 PM. Last updated Fri Dec 4 at 7:47 AM. (DBC-1)',
+    roads: [{ name: 'Highway 3', from: 'Sunshine Valley Rd', to: 'Allison Pass', state: 'CLOSED' }],
+    geography: { type: 'LineString', coordinates: [[-121.2, 49.25], [-120.9, 49.12], [-120.79, 49.07]] },
+    schedule: { intervals: ['2026-12-03T20:00/'] },
+    ...extra,
+  });
+
+  it('measures how far a road runs from a trailhead', () => {
+    expect(kmTo(blackwall, { type: 'Point', coordinates: [-120.75944, 49.10281] })).toBeCloseTo(0);
+    expect(kmTo(blackwall, hwy3().geography!)).toBeLessThan(5);
+  });
+
+  it('keeps the sentence that says why the road is closed', () => {
+    expect(closureReason(hwy3().description)).toBe('Closed due to a rock slide between Sunshine Valley Rd and Allison Pass for 23.6 km (14.7 mi).');
+  });
+
+  it('gives a trailhead the lasting full closures nearby, and nothing else', () => {
+    expect(roadNotices([hwy3()], blackwall, now)).toEqual([
+      {
+        kind: 'road',
+        title: 'Highway 3 closed',
+        text: 'Closed due to a rock slide between Sunshine Valley Rd and Allison Pass for 23.6 km (14.7 mi).',
+        source: 'DriveBC',
+        url: 'https://www.drivebc.ca/',
+        urgent: true,
+      },
+    ]);
+    const lanesOpen = hwy3({ roads: [{ name: 'Highway 3', state: 'ALL_LANES_OPEN' }] });
+    const fresh = hwy3({ created: '2026-12-04T07:30:00-08:00' });
+    const shortWork = hwy3({ event_type: 'CONSTRUCTION', schedule: { intervals: ['2026-12-04T08:00/2026-12-04T17:00'] } });
+    const farAway = hwy3({ geography: { type: 'Point', coordinates: [-123.1, 49.3] } });
+    expect(roadNotices([lanesOpen, fresh, shortWork, farAway], blackwall, now)).toEqual([]);
   });
 });
