@@ -78,7 +78,8 @@ function Why() {
   const now = thisYearPeak(s, span('peak'), Number(year));
   const pastLine = past ? pastRange(past, s.stage === 'peak' || s.stage === 'fading' ? 'ended' : 'began') : null;
   const lengths = past ? peakLengths(past) : null;
-  const hasPast = !!past?.some((y) => y.from);
+  // A chart of mostly empty seasons says little: it needs three seasons with a peak, else the usual timing shows.
+  const hasPast = (past?.filter((y) => y.from).length ?? 0) >= 3;
   const head: { title: string; label: string; date: string | null } =
     s.stage === 'peak'
       ? { title: `Peak until about ${shortDate(s.likelyUntil ?? peakFrom)}.`, label: 'Likely end of peak', date: s.likelyUntil }

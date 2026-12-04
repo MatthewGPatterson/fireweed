@@ -73,6 +73,10 @@ The workflow builds with the repository name as the base path and writes a page 
 | 1200 to 1679 px | Desktop | 240 px side nav |
 | 1680 px and up | Large | 240 px side nav with saved meadows |
 
+## Backfill
+
+`public/data/peak-years.json` holds when peak fell at each meadow in each of the last five seasons. Actions › Backfill › Run workflow reads iNaturalist for people posting the tracked flowers each week of each season (about 15 minutes) and prints the counts, which live in `scripts/backfill/season-people.json`; `node scripts/backfill/peak-years.ts` then works out the peaks from that file, so the rule in `scripts/backfill/peaks.ts` can change without asking iNaturalist again. One season is noisy, so a season's busiest week must sit within five weeks of the meadow's usual busiest week, and its peak needs 3 people in a week. Run it again each winter to add the season just ended (and move `YEARS` on by one).
+
 ## What's built
 
 - **Discover** (with the map), **Meadow** and **Plan a visit**, at every size, in dark and light, plus the phone Map tab and the meadow menu, save and undo.
@@ -92,6 +96,7 @@ The workflow builds with the repository name as the base path and writes a page 
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 - **Map peek panel** (large screens): choosing a pin opens a panel beside the map with the meadow's photo, stage, what's flowering, any notice, Open meadow and Plan a visit; the map keeps its left edge as the panel opens, Esc or Close shuts it and focus returns to the pin. Smaller windows keep the label card. Pointing at a card in the list points out its pin without opening anything.
 - **Count bubbles on the map**: pins that would hide most of each other merge into a bubble with their count (the map boards' bubble); choosing it zooms in until they part, and focus moves to the first of them. The selected meadow always shows as its own pin, and pointing at a card lights the bubble that holds it.
+- **Peak in other years** on Why this date (the ForecastWhy board): each of the last five seasons' peak on one calendar beside this year's, where three or more seasons have enough sightings (Paradise Meadows, Heather Trail and Trophy Meadows have all five), with "Peak lasted 1 to 3 weeks here" and the range past peaks ended in. Other meadows keep the usual timing chart. See Backfill below.
 - **Chart tooltips**: pointing at, tapping or focusing a week on a meadow's chart tints its column and shows that week's people, sightings and last year's count. The weeks are one tab stop (arrow keys, Home, End; Esc closes), each reads its numbers to screen readers, and the chart's summary states the trend and the usual peak in words.
 
 - **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.

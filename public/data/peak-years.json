@@ -1,0 +1,908 @@
+{
+  "about": "When peak fell in each of the last five seasons, from people posting iNaturalist sightings of Fireweed’s tracked flowers each week (scripts/backfill: a 3-week mean, peak the weeks at 85% of the busiest or more, the busiest within five weeks of the usual one). Null where too few people posted. People posting iNaturalist sightings of Fireweed’s tracked flowers each week, mid-May to mid-October, fetched 2026-12-04.",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "meadows": {
+    "paradise": [
+      {
+        "year": 2021,
+        "from": "2021-07-05",
+        "to": "2021-08-08",
+        "people": 8
+      },
+      {
+        "year": 2022,
+        "from": "2022-07-11",
+        "to": "2022-07-24",
+        "people": 6
+      },
+      {
+        "year": 2023,
+        "from": "2023-06-19",
+        "to": "2023-07-09",
+        "people": 8
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-01",
+        "to": "2024-07-21",
+        "people": 12
+      },
+      {
+        "year": 2025,
+        "from": "2025-06-30",
+        "to": "2025-07-13",
+        "people": 11
+      }
+    ],
+    "heather": [
+      {
+        "year": 2021,
+        "from": "2021-07-12",
+        "to": "2021-07-18",
+        "people": 9
+      },
+      {
+        "year": 2022,
+        "from": "2022-07-25",
+        "to": "2022-07-31",
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": "2023-07-17",
+        "to": "2023-08-06",
+        "people": 9
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-08",
+        "to": "2024-07-21",
+        "people": 10
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-07",
+        "to": "2025-07-20",
+        "people": 20
+      }
+    ],
+    "whistler": [
+      {
+        "year": 2021,
+        "from": "2021-08-02",
+        "to": "2021-08-08",
+        "people": 4
+      },
+      {
+        "year": 2022,
+        "from": "2022-08-01",
+        "to": "2022-08-21",
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 9
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-22",
+        "to": "2024-08-04",
+        "people": 5
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-14",
+        "to": "2025-08-03",
+        "people": 10
+      }
+    ],
+    "mits": [
+      {
+        "year": 2021,
+        "from": "2021-06-28",
+        "to": "2021-07-18",
+        "people": 3
+      },
+      {
+        "year": 2022,
+        "from": "2022-07-18",
+        "to": "2022-08-07",
+        "people": 6
+      },
+      {
+        "year": 2023,
+        "from": "2023-07-17",
+        "to": "2023-07-30",
+        "people": 9
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-15",
+        "to": "2024-08-04",
+        "people": 8
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 8
+      }
+    ],
+    "taylor": [
+      {
+        "year": 2021,
+        "from": "2021-07-12",
+        "to": "2021-08-01",
+        "people": 3
+      },
+      {
+        "year": 2022,
+        "from": "2022-08-08",
+        "to": "2022-08-21",
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": "2023-07-24",
+        "to": "2023-08-06",
+        "people": 6
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 4
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-21",
+        "to": "2025-08-03",
+        "people": 7
+      }
+    ],
+    "blackcomb": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2022,
+        "from": "2022-08-01",
+        "to": "2022-08-21",
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": "2023-07-10",
+        "to": "2023-07-23",
+        "people": 5
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-15",
+        "to": "2024-08-04",
+        "people": 5
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-21",
+        "to": "2025-08-03",
+        "people": 8
+      }
+    ],
+    "frosty": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": "2023-06-19",
+        "to": "2023-07-02",
+        "people": 3
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 9
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 4
+      }
+    ],
+    "trophy": [
+      {
+        "year": 2021,
+        "from": "2021-06-28",
+        "to": "2021-07-11",
+        "people": 4
+      },
+      {
+        "year": 2022,
+        "from": "2022-07-25",
+        "to": "2022-08-14",
+        "people": 5
+      },
+      {
+        "year": 2023,
+        "from": "2023-06-12",
+        "to": "2023-06-18",
+        "people": 3
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-01",
+        "to": "2024-07-14",
+        "people": 7
+      },
+      {
+        "year": 2025,
+        "from": "2025-06-23",
+        "to": "2025-07-06",
+        "people": 6
+      }
+    ],
+    "brandywine": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 4
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "elk": [
+      {
+        "year": 2021,
+        "from": "2021-06-14",
+        "to": "2021-06-20",
+        "people": 3
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-08",
+        "to": "2024-07-21",
+        "people": 3
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 3
+      }
+    ],
+    "silverstar": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "arrowsmith": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "sunpeaks": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2022,
+        "from": "2022-07-18",
+        "to": "2022-07-24",
+        "people": 5
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-22",
+        "to": "2024-08-11",
+        "people": 3
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-07",
+        "to": "2025-07-20",
+        "people": 4
+      }
+    ],
+    "ohara": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "berg": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2025,
+        "from": "2025-06-30",
+        "to": "2025-07-06",
+        "people": 5
+      }
+    ],
+    "zoa": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2023,
+        "from": "2023-07-10",
+        "to": "2023-07-23",
+        "people": 3
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "kokanee": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 4
+      }
+    ],
+    "assiniboine": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "hudson": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "bigwhite": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": "2024-07-08",
+        "to": "2024-07-21",
+        "people": 5
+      },
+      {
+        "year": 2025,
+        "from": "2025-07-07",
+        "to": "2025-07-27",
+        "people": 5
+      }
+    ],
+    "cheam": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2025,
+        "from": "2025-06-30",
+        "to": "2025-07-06",
+        "people": 4
+      }
+    ],
+    "elfin": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "floe": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 1
+      }
+    ],
+    "oldglory": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 1
+      }
+    ],
+    "rogers": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 1
+      }
+    ],
+    "gimli": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2022,
+        "from": "2022-08-15",
+        "to": "2022-08-28",
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 2
+      }
+    ],
+    "babine": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 1
+      }
+    ],
+    "cathedral": [
+      {
+        "year": 2021,
+        "from": null,
+        "to": null,
+        "people": 1
+      },
+      {
+        "year": 2022,
+        "from": null,
+        "to": null,
+        "people": 3
+      },
+      {
+        "year": 2023,
+        "from": null,
+        "to": null,
+        "people": 2
+      },
+      {
+        "year": 2024,
+        "from": null,
+        "to": null,
+        "people": 0
+      },
+      {
+        "year": 2025,
+        "from": null,
+        "to": null,
+        "people": 0
+      }
+    ]
+  }
+}
