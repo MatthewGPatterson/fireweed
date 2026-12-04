@@ -167,10 +167,15 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+/* The whole tile opens the flower or meadow: its name's link stretches over it, so the body is laid out by flex, not positioned. */
 .flower-tile {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   height: 168px;
+  padding: 0 14px 12px;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -201,12 +206,9 @@
   background: var(--glass-strong) !important;
 }
 .flower-tile-body {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .flower-tile-name {
   color: var(--ink-on-photo);

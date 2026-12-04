@@ -10,11 +10,17 @@
 
 /* ---------- Meadow cards ---------- */
 
+/* The whole card opens the meadow: the name's link stretches over it (.meadow-card-link::after), so nothing between
+   the link and the card may be positioned. The text sits at the bottom by flex layout, not by position. */
 .meadow-card {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   height: 180px;
+  padding: 16px;
   border-radius: var(--radius-xl);
   background: var(--surface);
   color: var(--ink-on-photo);
@@ -52,18 +58,15 @@
   pointer-events: none;
 }
 .meadow-card-body {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+}
+.meadow-card.is-featured {
+  padding: 20px;
 }
 .meadow-card.is-featured .meadow-card-body {
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
   gap: 4px;
 }
 .meadow-card-park {
