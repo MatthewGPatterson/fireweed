@@ -12,6 +12,7 @@ import type {
   MeadowFlowersFile,
   MeadowsFile,
   PeakYearsFile,
+  SightingRecord,
   SightingsFile,
   SpeciesFile,
   StatusFile,
@@ -121,6 +122,17 @@ export function loadCore(): Promise<CoreData> {
     });
   }
   return core;
+}
+
+/** The preview inside Claude may only load its own files, so photos hosted elsewhere can't show there. */
+const REMOTE_PHOTOS = import.meta.env.VITE_TARGET !== 'artifact';
+
+/**
+ * The photos Recent photos and the photo viewer show, newest first: Creative Commons ones only, never all rights
+ * reserved, and in the preview only those kept with the app.
+ */
+export function shownPhotos(records: SightingRecord[]): SightingRecord[] {
+  return records.filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence) && (REMOTE_PHOTOS || !/^https?:/.test(r.photo.url))).slice(0, 12);
 }
 
 /** This week's records at one meadow, or null before the nightly job has written them. */

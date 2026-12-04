@@ -100,6 +100,27 @@ export function meadowFlowers(trackedObs: Obs[], weekStart: string, meadowStage:
     .sort((a, b) => b.sightingsThisWeek - a.sightingsThisWeek || b.lastSeen.localeCompare(a.lastSeen));
 }
 
+/**
+ * People and sightings in each of `weeks`, as the nightly job would have counted them on `until`: nothing after
+ * that day, so its own week is counted as far as it had gone. A backfill's way to fill a whole season at once.
+ */
+export function seasonCounts(obs: Obs[], weeks: string[], until?: string): { people: number[]; sightings: number[] } {
+  const seen = until ? obs.filter((o) => o.observedOn <= until) : obs;
+  const counts = weeks.map((w) => weekCounts(seen, w));
+  return { people: counts.map((c) => c.people), sightings: counts.map((c) => c.sightings) };
+}
+
+/**
+ * The photos Recent photos shows (the first `n` with a Creative Commons licence), each with the file it's kept in
+ * under public/, for a fixed day whose photos have to load where outside hosts can't.
+ */
+export function photosToKeep(records: SightingRecord[], meadowId: string, n = 3): { record: SightingRecord; file: string }[] {
+  return records
+    .filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence))
+    .slice(0, n)
+    .map((record) => ({ record, file: `photos/sightings/${meadowId}-${record.url.split('/').pop()}.jpg` }));
+}
+
 /** The weeks a season's file covers: Mondays from late April to late October. */
 export function seasonWeeks(year: number): string[] {
   const first = mondayOf(`${year}-04-20`);

@@ -4,7 +4,7 @@ import { Suspense, use, useMemo } from 'react';
 import { Link } from 'react-router';
 import { BloomMeter, chartTrend, Icon, Notice, SightingsChart, StatusBadge, UsualTiming, type IconName } from '../../ds/components.tsx';
 import type { CoreData } from '../../lib/data.ts';
-import { loadSightings, photoUrl, assetUrl } from '../../lib/data.ts';
+import { loadSightings, photoUrl, assetUrl, shownPhotos } from '../../lib/data.ts';
 import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
 import { addDays, mondayOf, monthDay, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
@@ -288,7 +288,7 @@ export function RecentPhotos({ v }: { v: MeadowView }) {
 
 function RecentPhotosInner({ id, name }: { id: string; name: string }) {
   const file = use(loadSightings(id));
-  const photos = (file?.records ?? []).filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence)).slice(0, 3);
+  const photos = shownPhotos(file?.records ?? []).slice(0, 3);
   if (!photos.length) return null;
   const sample = photos.some((r) => r.grade === 'sample');
   return (

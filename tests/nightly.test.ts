@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { binomial, creditName, forecastDays, meadowFlowers, rollWeekly, seasonWeeks, setWeek, sightingRecords, weekCounts, weatherSummary, type Obs } from '../scripts/nightly/aggregate.ts';
+import { binomial, creditName, forecastDays, meadowFlowers, photosToKeep, rollWeekly, seasonCounts, seasonWeeks, setWeek, sightingRecords, weekCounts, weatherSummary, type Obs } from '../scripts/nightly/aggregate.ts';
 import type { Species, WeeklyFile } from '../src/lib/types.ts';
 import { advisoriesFor, BC_PARKS, firstSentence, parkConditions, plainText, type BcpAdvisory } from '../scripts/nightly/parks.ts';
 import { closureReason, kmTo, roadNotices, type RoadEvent } from '../scripts/nightly/roads.ts';
@@ -34,6 +34,18 @@ describe('the nightly job', () => {
     expect(recs[0]!.photo).toBeUndefined();
     expect(recs[1]!.photo).toMatchObject({ url: expect.stringContaining('/medium.jpg'), licence: 'CC BY-NC 4.0', credit: 'ana' });
     expect(recs[1]!.observer).toBe('@ana');
+  });
+
+  it('fills a season week by week, counting nothing after the day it is seen from', () => {
+    const season = [obs(1, 'ana', '2026-07-06'), obs(2, 'kwan', '2026-07-07'), obs(3, 'ana', '2026-07-14'), obs(4, 'lee', '2026-07-18'), obs(5, 'mo', '2026-07-19'), obs(6, 'mo', '2026-07-21')];
+    expect(seasonCounts(season, ['2026-07-06', '2026-07-13', '2026-07-20'], '2026-07-18')).toEqual({ people: [2, 2, 0], sightings: [2, 2, 0] });
+    expect(seasonCounts(season, ['2026-07-13', '2026-07-20'])).toEqual({ people: [3, 1], sightings: [3, 1] });
+  });
+
+  it('keeps the photos Recent photos shows, named for the meadow and the observation', () => {
+    const recs = sightingRecords([obs(11, 'ana', '2026-07-15'), obs(12, 'kwan', '2026-07-16', 'Lupinus arcticus', null), obs(13, 'lee', '2026-07-17')], byLatin);
+    expect(photosToKeep(recs, 'gimli', 1)).toEqual([{ record: recs[0], file: 'photos/sightings/gimli-13.jpg' }]);
+    expect(photosToKeep(recs, 'gimli').map((p) => p.file)).toEqual(['photos/sightings/gimli-13.jpg', 'photos/sightings/gimli-11.jpg']);
   });
 
   it('names an observer from the attribution line', () => {

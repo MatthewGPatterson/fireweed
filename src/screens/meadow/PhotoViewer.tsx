@@ -4,10 +4,9 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Icon, IconButton } from '../../ds/components.tsx';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { useTitle } from '../../components/page.tsx';
-import { assetUrl, loadCore, loadSightings } from '../../lib/data.ts';
+import { assetUrl, loadCore, loadSightings, shownPhotos } from '../../lib/data.ts';
 import { now } from '../../lib/dates.ts';
 import { cx } from '../../lib/format.ts';
-import type { SightingRecord } from '../../lib/types.ts';
 import './photo.css';
 
 export function PhotoViewerPage() {
@@ -16,11 +15,6 @@ export function PhotoViewerPage() {
       <PhotoViewer />
     </Suspense>
   );
-}
-
-/** The photos Recent photos shows: Creative Commons ones only, never all rights reserved. */
-export function shownPhotos(records: SightingRecord[]): SightingRecord[] {
-  return records.filter((r) => r.photo && !/all rights reserved/i.test(r.photo.licence)).slice(0, 12);
 }
 
 function ago(iso: string): string {

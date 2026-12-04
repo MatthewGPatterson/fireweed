@@ -3,6 +3,8 @@
 # Peak in other years: people posting each week of the last five seasons at each meadow (about 15 minutes),
 # printed for scripts/backfill/season-people.json.
 # BC by month: checks the off-season chart's source and prints bc-months.json as the nightly job would write it.
+# Sample day: fills the preview's July 18, 2026 for the meadows without the designs' samples (about 3 minutes), and
+# pushes the result to the throwaway branch sample-day for scripts/backfill/sample-day.ts --apply.
 name: Backfill
 
 on:
@@ -11,7 +13,7 @@ on:
       job:
         description: Which backfill to run
         type: choice
-        options: [bc-months, peak-years]
+        options: [bc-months, peak-years, sample-day]
         default: bc-months
 
 permissions:
@@ -44,3 +46,29 @@ jobs:
       - run: npm ci
       - name: Flowering sightings across BC by month
         run: node scripts/backfill/bc-months.ts
+  sample-day:
+    if: inputs.job == 'sample-day'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: The preview day from iNaturalist
+        run: node scripts/backfill/sample-day.ts --fetch out
+      - name: To the sample-day branch
+        run: |
+          cd out
+          git init -q -b sample-day
+          git config user.name "fireweed-backfill"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sample day, $(date -u +%F)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sample-day
+        env:
+          GH_TOKEN: ${{ github.token }}
