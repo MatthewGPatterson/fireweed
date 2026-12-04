@@ -833,6 +833,8 @@
 .map-screen-search {
   flex: 1;
   min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -895,4 +897,9 @@
   :root:not([data-theme='dark']) {
     --attrib-filter: none;
   }
+}
+
+.fw-pin-glyph {
+  display: grid !important;
+  place-items: center;
 }

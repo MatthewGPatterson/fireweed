@@ -1,11 +1,12 @@
 /**
- * The map: MapLibre with AWS Terrain Tiles hillshade and, when VITE_PROTOMAPS_KEY is set, the Protomaps basemap in
- * Fireweed's colours. Meadow pins are the design system's MapPin markup, ringed in their stage colour, and follow
- * the list's filters (build spec: Interactions, Map).
+ * The map: MapLibre with AWS Terrain Tiles hillshade. Without a key it draws the app's own base map, Natural Earth
+ * water, rivers, highways, borders, places and peaks around BC (public/map/), so it works with nothing to sign up
+ * for. With VITE_PROTOMAPS_KEY it draws the Protomaps basemap in Fireweed's colours instead. Meadow pins are the
+ * design system's MapPin markup, ringed in their stage colour, and follow the list's filters (build spec: Map).
  */
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
-import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { layers as basemapLayers, namedFlavor } from '@protomaps/basemaps';
@@ -21,38 +22,152 @@ import { useTheme, type Theme } from './useTheme.ts';
 maplibregl.setWorkerUrl(workerUrl);
 
 const KEY = import.meta.env.VITE_PROTOMAPS_KEY;
-const GLYPHS = 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf';
 const TERRAIN = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+const NATURAL_EARTH = '<a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>';
 
-/** Colours read from tokens.css so the map follows the theme. */
-function palette(): { bg: string; ink: string; muted: string } {
-  const css = getComputedStyle(document.documentElement);
-  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-  return { bg: v('--bg', '#1f1d1b'), ink: v('--ink', '#efeae4'), muted: v('--ink-muted', '#ada69e') };
+/** The app's own files, as absolute URLs (MapLibre resolves glyph templates against the style, not the page). */
+function local(path: string): string {
+  return `${window.location.origin}${import.meta.env.BASE_URL}${path}`;
 }
 
-function waterColour(theme: Theme): string {
-  return theme === 'dark' ? '#1c262b' : '#cdd6d8';
+interface Palette {
+  land: string;
+  ink: string;
+  muted: string;
+  water: string;
+  river: string;
+  waterLabel: string;
+  road: string;
+  roadMajor: string;
+  border: string;
+}
+
+/** Colours from tokens.css, plus the map's own water and line colours for each theme. */
+function palette(theme: Theme): Palette {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  const dark = theme === 'dark';
+  return {
+    land: v('--bg', dark ? '#1f1d1b' : '#efeae4'),
+    ink: v('--ink', dark ? '#efeae4' : '#1f1d1b'),
+    muted: v('--ink-muted', dark ? '#ada69e' : '#66605a'),
+    water: dark ? '#18232a' : '#c5d3d8',
+    river: dark ? '#26353e' : '#a8bec6',
+    waterLabel: dark ? '#7f97a2' : '#4d6d79',
+    road: dark ? 'rgba(239,234,228,0.10)' : 'rgba(31,29,27,0.13)',
+    roadMajor: dark ? 'rgba(239,234,228,0.20)' : 'rgba(31,29,27,0.24)',
+    border: dark ? 'rgba(239,234,228,0.34)' : 'rgba(31,29,27,0.36)',
+  };
+}
+
+const kind = (k: string): ExpressionSpecification => ['==', ['get', 'kind'], k];
+
+/** The keyless base map's layers, drawn from public/map/bc.geojson. */
+function naturalEarthLayers(c: Palette, homeName: string | null): { below: LayerSpecification[]; above: LayerSpecification[] } {
+  const label = { 'text-halo-color': c.land, 'text-halo-width': 1.4, 'text-halo-blur': 0.4 };
+  const place = (id: string, maxRank: number, minRank: number, minzoom: number, size: number): LayerSpecification => ({
+    id,
+    type: 'symbol',
+    source: 'base',
+    minzoom,
+    filter: ['all', kind('place'), ['<=', ['coalesce', ['get', 'rank'], 9], maxRank], ['>=', ['coalesce', ['get', 'rank'], 9], minRank], ['!=', ['get', 'name'], homeName ?? '']],
+    layout: {
+      'text-field': ['get', 'name'],
+      'text-font': ['Noto Sans Regular'],
+      'text-size': size,
+      'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+      'text-radial-offset': 0.6,
+      'text-padding': 4,
+      'icon-allow-overlap': false,
+    },
+    paint: { 'text-color': c.muted, ...label },
+  });
+  return {
+    // Water covers the relief; lines sit on top of both.
+    below: [
+      { id: 'ocean', type: 'fill', source: 'base', filter: kind('ocean'), paint: { 'fill-color': c.water } },
+      { id: 'lakes', type: 'fill', source: 'base', filter: kind('lake'), paint: { 'fill-color': c.water } },
+      {
+        id: 'rivers',
+        type: 'line',
+        source: 'base',
+        filter: kind('river'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': c.river, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 8, 1.2, 11, 2] },
+      },
+      {
+        id: 'roads',
+        type: 'line',
+        source: 'base',
+        minzoom: 5,
+        filter: kind('road'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': ['case', ['==', ['get', 'major'], 1], c.roadMajor, c.road],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['case', ['==', ['get', 'major'], 1], 0.8, 0.5], 10, ['case', ['==', ['get', 'major'], 1], 2, 1.2]],
+        },
+      },
+      {
+        id: 'borders',
+        type: 'line',
+        source: 'base',
+        filter: kind('border'),
+        paint: {
+          'line-color': c.border,
+          'line-width': ['case', ['==', ['get', 'level'], 0], 1.1, 0.8],
+          'line-dasharray': ['case', ['==', ['get', 'level'], 0], ['literal', [4, 3]], ['literal', [1.5, 2.5]]],
+        },
+      },
+    ],
+    above: [
+      {
+        id: 'lake-labels',
+        type: 'symbol',
+        source: 'base',
+        minzoom: 6,
+        filter: ['all', kind('lake'), ['has', 'name']],
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 11, 'text-max-width': 6, 'text-padding': 6 },
+        paint: { 'text-color': c.waterLabel, ...label },
+      },
+      {
+        id: 'peaks',
+        type: 'symbol',
+        source: 'base',
+        minzoom: 6,
+        filter: ['all', kind('peak'), ['has', 'name']],
+        layout: {
+          'text-field': ['format', '▲ ', { 'font-scale': 0.7 }, ['get', 'name'], {}, '\n', {}, ['concat', ['number-format', ['get', 'elevation'], { locale: 'en-CA' }], ' m'], { 'font-scale': 0.85 }],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 11,
+          'text-padding': 6,
+        },
+        paint: { 'text-color': c.muted, ...label },
+      },
+      place('places-major', 5, 0, 3, 13),
+      place('places-mid', 7, 6, 6, 12),
+      place('places-minor', 9, 8, 7.5, 11),
+    ],
+  };
 }
 
 function buildStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
-  const c = palette();
+  const c = palette(theme);
+  const homeName = home ? home.routedFrom.replace(/^Downtown /, '') : null;
   const style: StyleSpecification = {
     version: 8,
-    glyphs: GLYPHS,
+    glyphs: KEY ? 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf' : local('map/fonts/{fontstack}/{range}.pbf'),
     sources: {
       dem: { type: 'raster-dem', tiles: [TERRAIN], encoding: 'terrarium', tileSize: 256, maxzoom: 13, attribution: 'Terrain: Mapzen Terrain Tiles on AWS' },
       places: {
         type: 'geojson',
         data: {
           type: 'FeatureCollection',
-          features: home ? [{ type: 'Feature', properties: { name: home.routedFrom.replace(/^Downtown /, '') }, geometry: { type: 'Point', coordinates: [home.lon, home.lat] } }] : [],
+          features: home ? [{ type: 'Feature', properties: { name: homeName }, geometry: { type: 'Point', coordinates: [home.lon, home.lat] } }] : [],
         },
-        attribution: OSM,
       },
     },
-    layers: [{ id: 'background', type: 'background', paint: { 'background-color': c.bg } }],
+    layers: [{ id: 'background', type: 'background', paint: { 'background-color': c.land } }],
   };
   const hillshade: LayerSpecification = {
     id: 'hillshade',
@@ -70,31 +185,33 @@ function buildStyle(theme: Theme, home: HomeArea | null): StyleSpecification {
     style.sources.protomaps = { type: 'vector', url: `https://api.protomaps.com/tiles/v4.json?key=${KEY}`, attribution: OSM };
     const flavor = {
       ...namedFlavor(theme),
-      background: c.bg,
-      earth: c.bg,
-      water: waterColour(theme),
-      park_a: c.bg,
-      park_b: c.bg,
-      wood_a: c.bg,
-      wood_b: c.bg,
-      scrub_a: c.bg,
-      scrub_b: c.bg,
+      background: c.land,
+      earth: c.land,
+      water: c.water,
+      park_a: c.land,
+      park_b: c.land,
+      wood_a: c.land,
+      wood_b: c.land,
+      scrub_a: c.land,
+      scrub_b: c.land,
     };
     const base = basemapLayers('protomaps', flavor, { lang: 'en' }).filter((l) => l.id !== 'background');
     // Relief sits on the land and under water, roads and labels.
     const at = base.findIndex((l) => l.id === 'water');
     style.layers.push(...base.slice(0, at < 0 ? 1 : at), hillshade, ...base.slice(at < 0 ? 1 : at));
   } else {
-    style.layers.push(hillshade);
+    style.sources.base = { type: 'geojson', data: local('map/bc.geojson'), attribution: NATURAL_EARTH };
+    const ne = naturalEarthLayers(c, homeName);
+    style.layers.push(hillshade, ...ne.below, ...ne.above);
   }
   style.layers.push(
-    { id: 'home-dot', type: 'circle', source: 'places', paint: { 'circle-radius': 5, 'circle-color': c.ink, 'circle-stroke-color': c.bg, 'circle-stroke-width': 2 } },
+    { id: 'home-dot', type: 'circle', source: 'places', paint: { 'circle-radius': 5, 'circle-color': c.ink, 'circle-stroke-color': c.land, 'circle-stroke-width': 2 } },
     {
       id: 'home-label',
       type: 'symbol',
       source: 'places',
-      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 13, 'text-offset': [0.9, 0], 'text-anchor': 'left' },
-      paint: { 'text-color': c.ink, 'text-halo-color': c.bg, 'text-halo-width': 1.5 },
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 13, 'text-offset': [0.9, 0], 'text-anchor': 'left', 'text-allow-overlap': true },
+      paint: { 'text-color': c.ink, 'text-halo-color': c.land, 'text-halo-width': 1.5 },
     },
   );
   return style;
@@ -271,7 +388,9 @@ function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_ST
   el.className = cx('fw-pin', `fw-pin-${stage}`, selected && 'is-selected');
   el.setAttribute('aria-label', `${v.meadow.name}, ${STAGE_WORD[stage]}`);
   el.setAttribute('aria-pressed', String(selected));
-  const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoUrl(v.meadow.photo.file)}" alt="" />` : '<span class="fw-pin-dot"></span>';
+  const glyph = { 'not-yet': '', starting: '<path d="M7 7 L7 1.75 A5.25 5.25 0 0 1 12.25 7 Z" fill="currentColor"/>', peak: '<circle cx="7" cy="7" r="5.25" fill="currentColor"/>', fading: '<path d="M7 1.75 A5.25 5.25 0 0 0 7 12.25 Z" fill="currentColor"/>' }[stage];
+  const dot = `<span class="fw-pin-dot fw-pin-glyph"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/>${glyph}</svg></span>`;
+  const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoUrl(v.meadow.photo.file)}" alt="" />` : dot;
   el.innerHTML = `<span class="fw-pin-ring">${img}</span>`;
   el.style.zIndex = selected ? '2' : '1';
 }
