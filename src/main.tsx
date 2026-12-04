@@ -1,13 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
-import { router } from './router.tsx';
-import { applyAccessibility, applyAppearance, getSettings } from './lib/settings.ts';
+// Global styles first, so each screen's stylesheet comes after them in the cascade.
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/type.css';
 import './ds/ds.css';
 import './styles/app.css';
+import { router } from './router.tsx';
+import { applyAccessibility, applyAppearance, getSettings } from './lib/settings.ts';
 
 applyAppearance(getSettings().appearance);
 applyAccessibility(getSettings());

@@ -55,7 +55,7 @@ export interface RadioOption<T extends string | number> {
 }
 
 /** One choice from a list. Arrow keys move the choice, as radio groups do. */
-export function RadioList<T extends string | number>({ label, options, value, onChange }: { label: string; options: RadioOption<T>[]; value: T; onChange: (v: T) => void }) {
+export function RadioList<T extends string | number>({ label, options, value, onChange }: { label: string; options: RadioOption<T>[]; value: T; onChange: (v: T, via: 'click' | 'key') => void }) {
   const list = useRef<HTMLDivElement>(null);
   const index = Math.max(
     0,
@@ -66,7 +66,7 @@ export function RadioList<T extends string | number>({ label, options, value, on
     if (!step) return;
     e.preventDefault();
     const i = (index + step + options.length) % options.length;
-    onChange(options[i]!.value);
+    onChange(options[i]!.value, 'key');
     list.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[i]?.focus();
   };
   return (
@@ -74,7 +74,7 @@ export function RadioList<T extends string | number>({ label, options, value, on
       {options.map((o, i) => {
         const on = o.value === value;
         return (
-          <button key={String(o.value)} type="button" role="radio" aria-checked={on} tabIndex={i === index ? 0 : -1} className="set-row radio-row" onClick={() => onChange(o.value)}>
+          <button key={String(o.value)} type="button" role="radio" aria-checked={on} tabIndex={i === index ? 0 : -1} className="set-row radio-row" onClick={() => onChange(o.value, 'click')}>
             <span className="set-text">
               <span className="set-label">{o.title}</span>
               {o.note && <span className="caption muted">{o.note}</span>}

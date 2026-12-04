@@ -521,3 +521,25 @@
 .m-loading {
   min-height: 60dvh;
 }
+
+/* Closed for winter */
+.m-winter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.m-winter .m-photo-park {
+  margin: 0;
+}
+.m-winter-badge {
+  border-color: var(--line-strong);
+}
+.m-winter-badge .fw-icon {
+  color: var(--on-glass);
+}
+.next-season-when {
+  margin: 2px 0 12px;
+}
+.next-season .fw-chart-head {
+  display: none;
+}

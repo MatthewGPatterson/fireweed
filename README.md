@@ -71,9 +71,12 @@ The workflow builds with the repository name as the base path and writes a page 
 - **Search** across meadows, trails and flowers, with recent searches, meadows at peak, flowers to browse, a spelling fix when nothing matches ("Showing results for heather") and a no-match page. Meadows also turn up through the flowers in bloom there. Hidden meadows stay in search.
 - **Flower** pages (how to spot it, when it blooms, typical peak by elevation from the meadows where it grows, where it's flowering now), **Trail** pages (stats, elevation profile, flowers along it, trailhead) and each meadow's **trails**.
 - A meadow's own pages: **Why this date**, **This week's sightings** (filters, by flower, open on iNaturalist), **What's flowering** (by stage, with colour chips), **Directions** (Open in Maps) and the **photo viewer** (arrow keys, Esc).
+- Discover's **Filters** (bloom stage, drive time, difficulty) and **area switch**, with the filters in the address so a filtered list can be shared.
+- States: **offline** (what's on the device, refreshing by itself once back online), **out of season** ("Resting under snow"), **couldn't load** inside the frame, **closed for winter** on meadow pages, and **location off** on the map.
+- **First run**: Welcome, then home area and drive time, then the location prompt for Use my location. Discover sends a first visit there once; links to other pages open directly.
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 
-The other screens in the spec are next; their routes show a placeholder for now.
+The installable app (offline copy, install prompt) and the nightly data job are next.
 
 ## Code map
 

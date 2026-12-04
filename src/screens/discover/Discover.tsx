@@ -1,6 +1,6 @@
 import { Suspense, use, useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { IconButton, Icon } from '../../ds/components.tsx';
+import { Link, Navigate } from 'react-router';
+import { Icon } from '../../ds/components.tsx';
 import { useLayout, type Layout } from '../../app/layout.ts';
 import { loadCore, photoUrl, type CoreData } from '../../lib/data.ts';
 import { discoverLists, homeArea, nearLabel, type MeadowView } from '../../lib/derive.ts';
@@ -8,7 +8,11 @@ import { useSettings } from '../../lib/settings.ts';
 import { longDate, updatedAgo } from '../../lib/dates.ts';
 import type { ConditionsNotice } from '../../lib/types.ts';
 import { MeadowMap } from '../../map/LazyMap.tsx';
-import { AreaPicker, FilterChips, FILTERS, Headline, RegionNotices, StageCounts, WeekendCard, type Filter } from './parts.tsx';
+import { FilterChips, FILTERS, Headline, RegionNotices, StageCounts, WeekendCard, type Filter } from './parts.tsx';
+import { AreaButton, FiltersButton, applyPanel, useDiscoverFilter, type DiscoverFilter } from './panels.tsx';
+import { STAGE_WORD } from '../../lib/bloom.ts';
+import { useOnline } from '../../lib/data.ts';
+import { isOffSeason, OffSeason, OfflineCard } from './states.tsx';
 import { driveText, MapMeadowCard, MeadowCard, MeadowRow, SectionHead } from '../../components/meadows.tsx';
 import './discover.css';
 
@@ -33,21 +37,33 @@ export interface DiscoverModel {
   updated: string;
 }
 
-/** What Discover shows for the chosen filter. */
-export function useDiscover(filter: Filter): DiscoverModel {
+/** "Peak and starting", "Easy hikes": the list's title for the Filters panel's choices. */
+function panelTitle(f: DiscoverFilter): string {
+  const words = f.stages.map((st, i) => (i === 0 ? STAGE_WORD[st] : STAGE_WORD[st].toLowerCase()));
+  const stages = words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : (words[0] ?? '');
+  const levels = f.levels.length ? `${f.levels.join(' or ').toLowerCase()} hikes` : '';
+  if (stages && levels) return `${stages}, ${levels}`;
+  return stages || (levels ? levels[0]!.toUpperCase() + levels.slice(1) : 'Your filters');
+}
+
+/** What Discover shows for the chosen chip or filters. */
+export function useDiscover(f: DiscoverFilter): DiscoverModel {
   const data = use(loadCore());
   const settings = useSettings();
   return useMemo(() => {
     const lists = discoverLists(data, settings);
     const easyMeadows = new Set(data.trails.trails.filter((t) => t.difficulty === 'Easy').map((t) => t.meadowId));
+    const filter = f.chip;
     const views =
-      filter === 'peak'
-        ? lists.peakNow
-        : filter === 'starting'
-          ? lists.starting
-          : filter === 'near'
-            ? [...lists.reachable].sort((a, b) => (a.driveMinutes ?? 0) - (b.driveMinutes ?? 0))
-            : lists.reachable.filter((v) => easyMeadows.has(v.meadow.id));
+      filter === null
+        ? applyPanel(data, settings, f.stages, f.levels)
+        : filter === 'peak'
+          ? lists.peakNow
+          : filter === 'starting'
+            ? lists.starting
+            : filter === 'near'
+              ? [...lists.reachable].sort((a, b) => (a.driveMinutes ?? 0) - (b.driveMinutes ?? 0))
+              : lists.reachable.filter((v) => easyMeadows.has(v.meadow.id));
     const shown = new Set(views.map((v) => v.meadow.id));
     const coming = lists.coming.filter((v) => !shown.has(v.meadow.id));
     const seen = new Set<string>();
@@ -60,25 +76,31 @@ export function useDiscover(filter: Filter): DiscoverModel {
       coming,
       lists,
       notices,
-      title: FILTERS.find((f) => f.id === filter)!.title,
+      title: filter ? FILTERS.find((x) => x.id === filter)!.title : panelTitle(f),
       area: nearLabel(homeArea(data, settings)),
       updated: updatedAgo(data.status.updated),
     };
-  }, [data, settings, filter]);
+  }, [data, settings, f]);
 }
 
 function DiscoverContent() {
   const layout = useLayout();
-  const [filter, setFilter] = useState<Filter>('peak');
+  const [f, setFilter] = useDiscoverFilter();
+  const filter = f.chip;
   const [selected, setSelected] = useState<string | null>(null);
-  const m = useDiscover(filter);
+  const m = useDiscover(f);
+  const settings = useSettings();
+  // First visit: Welcome, home area and drive time first (build spec: First run).
+  if (!settings.welcomed) return <Navigate to="/welcome" replace />;
+  if (isOffSeason(m.lists.counts)) return <OffSeason data={m.data} settings={settings} area={m.area} layout={layout} />;
   if (layout === 'phone' || layout === 'tablet') return <DiscoverPortrait m={m} filter={filter} setFilter={setFilter} layout={layout} />;
   return <DiscoverSplit m={m} filter={filter} setFilter={setFilter} layout={layout} selected={selected} setSelected={setSelected} />;
 }
 
 interface ViewProps {
   m: DiscoverModel;
-  filter: Filter;
+  /** null: the Filters panel's choices are on. */
+  filter: Filter | null;
   setFilter: (f: Filter) => void;
   layout: Layout;
 }
@@ -86,6 +108,7 @@ interface ViewProps {
 /** Phone and tablet portrait: photo header, counts, a carousel or grid of cards, then what's coming. */
 function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
   const phone = layout === 'phone';
+  const online = useOnline();
   const { lists, data } = m;
   const asOf = data.status.asOf;
   const [first, ...rest] = m.views;
@@ -95,7 +118,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
         <img className="disc-hero-img" src={photoUrl(HERO)} alt="" />
         <div className="disc-hero-scrim" aria-hidden="true" />
         <div className="disc-hero-top">
-          <AreaPicker label={m.area} tone="glass" />
+          <AreaButton label={m.area} tone="glass" />
           {phone ? (
             <Link to="/search" className="fw-iconbtn fw-iconbtn-glass" aria-label="Search meadows or trails">
               <Icon name="search" size={22} />
@@ -117,6 +140,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
       </header>
       <div className="disc-portrait-body">
         {phone && <WeekendCard counts={lists.counts} updated={m.updated} peopleCount={lists.people} sightings={lists.sightings} />}
+        {!online && <OfflineCard updated={data.status.updated} />}
         <FilterChips value={filter} onChange={setFilter} scroll />
         <section aria-labelledby="disc-main">
           <SectionHead id="disc-main" title={m.title} to={filter === 'peak' ? '/peak-now' : undefined} count={filter === 'peak' ? `See all ${m.views.length}` : `${m.views.length} meadows`} />
@@ -173,6 +197,7 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
   const asOf = data.status.asOf;
   const landscape = layout === 'tablet-landscape';
   const settings = useSettings();
+  const online = useOnline();
   const home = homeArea(data, settings);
   const pins = useMemo(() => [...new Map([...m.views, ...m.coming].map((v) => [v.meadow.id, v])).values()], [m.views, m.coming]);
   const sel = pins.find((v) => v.meadow.id === selected) ?? null;
@@ -181,22 +206,20 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
     <div className={`disc-split is-${layout}`}>
       <section className="disc-list" aria-label="Meadows">
         <div className="disc-list-top">
-          <AreaPicker label={m.area} />
+          <AreaButton label={m.area} />
           {landscape ? (
             <>
               <span className="grow" />
               <Link to="/search" className="fw-iconbtn fw-iconbtn-surface" aria-label="Search meadows or trails">
                 <Icon name="search" size={22} />
               </Link>
-              <IconButton icon="sliders-horizontal" label="Filters" variant="surface" />
+              <FiltersButton compact />
             </>
           ) : (
-            <button type="button" className="area-picker label">
-              <Icon name="sliders-horizontal" size={20} />
-              <span>Filters</span>
-            </button>
+            <FiltersButton />
           )}
         </div>
+        {!online && <OfflineCard updated={data.status.updated} />}
         {!landscape && <p className="caption muted disc-date">{longDate(asOf)}</p>}
         <Headline count={lists.peakNow.length} asOf={asOf} weekend={landscape} className={landscape ? 'is-landscape' : 'is-desktop'} />
         <StageCounts counts={lists.counts} updated={m.updated} compact={landscape} />
@@ -240,7 +263,16 @@ function DiscoverSplit({ m, filter, setFilter, layout, selected, setSelected }: 
   );
 }
 
-function EmptyList({ filter }: { filter: Filter }) {
+function EmptyList({ filter }: { filter: Filter | null }) {
+  if (filter === null)
+    return (
+      <div className="empty-list body muted">
+        <p>Nothing within your drive time matches these filters.</p>
+        <Link to="/" className="text-link">
+          Clear filters <Icon name="arrow-right" size={16} />
+        </Link>
+      </div>
+    );
   const text =
     filter === 'easy'
       ? 'No easy hikes are listed within your drive time yet.'

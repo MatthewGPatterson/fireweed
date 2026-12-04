@@ -1,6 +1,5 @@
 /** Pieces Discover shares across sizes: area picker, headline, stage counts and filters. Cards and rows are in components/meadows.tsx. */
-import { Link } from 'react-router';
-import { Chip, Icon, Notice, StatusGlyph } from '../../ds/components.tsx';
+import { Chip, Notice, StatusGlyph } from '../../ds/components.tsx';
 import { STAGE_WORD } from '../../lib/bloom.ts';
 import { countWord, cx, people } from '../../lib/format.ts';
 import { weekdayName } from '../../lib/dates.ts';
@@ -14,16 +13,6 @@ export const FILTERS: { id: Filter; label: string; title: string }[] = [
   { id: 'near', label: 'Near me', title: 'Closest first' },
   { id: 'easy', label: 'Easy hikes', title: 'Easy hikes' },
 ];
-
-export function AreaPicker({ label, tone = 'surface' }: { label: string; tone?: 'surface' | 'glass' }) {
-  return (
-    <Link to="/settings/home-area" className={cx('area-picker label', tone === 'glass' && 'is-glass')} aria-label={`${label}. Change home area`}>
-      <Icon name="map-pin" size={20} />
-      <span>{label}</span>
-      <Icon name="chevron-down" size={18} />
-    </Link>
-  );
-}
 
 /** "Five meadows are at peak this weekend." */
 export function peakLine(n: number, asOf: string, weekend: boolean): string {
@@ -87,7 +76,7 @@ export function WeekendCard({ counts, updated, peopleCount, sightings }: { count
   );
 }
 
-export function FilterChips({ value, onChange, scroll }: { value: Filter; onChange: (f: Filter) => void; scroll?: boolean }) {
+export function FilterChips({ value, onChange, scroll }: { value: Filter | null; onChange: (f: Filter) => void; scroll?: boolean }) {
   return (
     <div className={cx('chip-row', scroll && 'is-scroll')} role="group" aria-label="Show meadows">
       {FILTERS.map((f) => (

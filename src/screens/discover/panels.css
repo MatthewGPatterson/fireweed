@@ -1,0 +1,97 @@
+/* Discover's Filters and area panels. */
+
+.area-picker.is-filtered {
+  border-color: var(--ink);
+}
+.fw-iconbtn.is-filtered {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.dialog.filters-dialog {
+  width: min(400px, calc(100vw - 32px));
+}
+.dialog.filters-dialog.is-sheet,
+.dialog.area-dialog.is-sheet {
+  width: 100%;
+}
+.dialog.area-dialog {
+  width: min(440px, calc(100vw - 32px));
+}
+.filters-dialog .dialog-panel {
+  gap: 20px;
+}
+.filters-head {
+  align-items: center;
+}
+.filters-head h2 {
+  flex: 1;
+}
+.filters-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filters-group legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.stage-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stage-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.stage-pick > .label {
+  flex: 1;
+  text-align: left;
+}
+.stage-pick > span:first-child {
+  display: inline-flex;
+}
+.stage-pick.is-on {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.drive-slider {
+  width: 100%;
+  accent-color: var(--ink);
+  height: 28px;
+}
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+}
+.area-dialog .dialog-panel {
+  gap: 14px;
+}

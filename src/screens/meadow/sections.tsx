@@ -7,7 +7,7 @@ import type { CoreData } from '../../lib/data.ts';
 import { loadSightings, photoUrl, assetUrl } from '../../lib/data.ts';
 import type { MeadowView } from '../../lib/derive.ts';
 import { badgeStage, stageDateLine, stageSpan, LIVE_PEOPLE } from '../../lib/bloom.ts';
-import { addDays, mondayOf, shortDate, toUTC } from '../../lib/dates.ts';
+import { addDays, mondayOf, partOfMonth, shortDate, toUTC } from '../../lib/dates.ts';
 import { count, cx, driveTime, people } from '../../lib/format.ts';
 import type { MeadowFlower, Species } from '../../lib/types.ts';
 
@@ -32,6 +32,30 @@ export function StageCard({ v, asOf }: { v: MeadowView; asOf: string }) {
         </Link>
       </div>
       <BloomMeter stage={stage} />
+    </section>
+  );
+}
+
+/** Closed for winter: next season's usual timing leads the page (build spec: States, Closed for winter). */
+export function NextSeasonCard({ v, asOf }: { v: MeadowView; asOf: string }) {
+  const month = Number(asOf.slice(5, 7));
+  const year = Number(asOf.slice(0, 4)) + (month >= 8 ? 1 : 0);
+  const span = (st: 'starting' | 'peak' | 'fading') => {
+    const [a, b] = stageSpan(v.timing, st, year);
+    return [a, b ?? a] as [string, string];
+  };
+  const closure = v.conditions?.notices.find((n) => n.kind === 'closure');
+  return (
+    <section className="m-card next-season" aria-labelledby={`ns-${v.meadow.id}`}>
+      <div className="m-card-head">
+        <h2 className="title-sm" id={`ns-${v.meadow.id}`}>
+          Next season
+        </h2>
+        <span className="caption muted">From 2016 to 2025</span>
+      </div>
+      <p className="caption muted stage-card-label">Usually at peak</p>
+      <p className="stat-xl next-season-when">{partOfMonth(stageSpan(v.timing, 'peak', year)[0]).replace(/^./, (c) => c.toUpperCase())}</p>
+      <UsualTiming starting={span('starting')} peak={span('peak')} fading={span('fading')} note={closure?.text} />
     </section>
   );
 }
@@ -154,7 +178,12 @@ export function Flowering({ v, data, carousel }: { v: MeadowView; data: CoreData
   const entry = data.flowers?.meadows[v.meadow.id];
   const species = useMemo(() => new Map(data.species.species.map((s) => [s.id, s])), [data.species.species]);
   if (!entry || entry.species.length === 0) return null;
-  const heading = v.status.stage === 'not-yet' ? 'What flowers here' : v.status.source === 'live' ? 'What’s flowering' : 'What usually flowers now';
+  const heading =
+    v.status.stage === 'not-yet' || v.status.stage === 'over' || v.conditions?.access === 'closed-for-winter'
+      ? 'What flowers here'
+      : v.status.source === 'live'
+        ? 'What’s flowering'
+        : 'What usually flowers now';
   const items = entry.species.filter((f) => species.has(f.id)).slice(0, 4);
   return (
     <section className="flowering" aria-labelledby={`fl-${v.meadow.id}`}>

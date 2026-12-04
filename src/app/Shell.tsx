@@ -1,10 +1,10 @@
-import { Suspense, use, useEffect } from 'react';
+import { Suspense, use, useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Icon, StatusGlyph, type IconName } from '../ds/components.tsx';
 import { hasBottomNav, hasSideNav, useLayout, type Layout } from './layout.ts';
 import { Logo } from './Logo.tsx';
 import { DEMO_DATE, longDate } from '../lib/dates.ts';
-import { loadCore, photoUrl } from '../lib/data.ts';
+import { loadCore, photoUrl, refreshData, useDataVersion, useOnline } from '../lib/data.ts';
 import { useSettings } from '../lib/settings.ts';
 import { badgeStage, STAGE_WORD } from '../lib/bloom.ts';
 import { cx } from '../lib/format.ts';
@@ -20,6 +20,8 @@ export function Shell() {
   useEffect(() => {
     if (!pathname.startsWith('/feedback')) notePage(pathname + search);
   }, [pathname, search]);
+  const version = useDataVersion();
+  useRefreshWhenBackOnline();
   return (
     <div className={cx('shell', `layout-${layout}`, DEMO_DATE && 'has-banner')}>
       <a className="skip-link label" href="#content">
@@ -30,7 +32,7 @@ export function Shell() {
       <div className="shell-main">
         {DEMO_DATE && <DemoBanner />}
         <main id="content" tabIndex={-1}>
-          <Outlet />
+          <Outlet key={version} />
         </main>
       </div>
       {hasBottomNav(layout) && <BottomNav layout={layout} />}
@@ -53,6 +55,16 @@ function DemoBanner() {
       {text}
     </p>
   );
+}
+
+/** Coming back online fetches the latest bloom status and redraws the page (build spec: States, Offline). */
+function useRefreshWhenBackOnline() {
+  const online = useOnline();
+  const was = useRef(online);
+  useEffect(() => {
+    if (online && !was.current) refreshData();
+    was.current = online;
+  }, [online]);
 }
 
 /** `/` focuses search, from anywhere but a text field (build spec: Keys). */

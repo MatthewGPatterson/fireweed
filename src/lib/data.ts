@@ -2,6 +2,7 @@
  * Loads the static JSON in /data/. Each file is fetched once and cached as a promise, so components can read it
  * with React's use() under a Suspense boundary. Files the nightly job writes are optional: a missing one reads as null.
  */
+import { useSyncExternalStore } from 'react';
 import type {
   ConditionsFile,
   DriveTimesFile,
@@ -129,4 +130,42 @@ export function loadSightings(meadowId: string): Promise<SightingsFile | null> {
 export function resetData(): void {
   cache.clear();
   core = null;
+}
+
+let version = 0;
+const versionListeners = new Set<() => void>();
+
+/** Fetch everything again and redraw the page with it: Try again, and coming back online. */
+export function refreshData(): void {
+  resetData();
+  version += 1;
+  versionListeners.forEach((l) => l());
+}
+
+export function useDataVersion(): number {
+  return useSyncExternalStore(
+    (l) => {
+      versionListeners.add(l);
+      return () => versionListeners.delete(l);
+    },
+    () => version,
+    () => version,
+  );
+}
+
+function subscribeOnline(l: () => void): () => void {
+  window.addEventListener('online', l);
+  window.addEventListener('offline', l);
+  return () => {
+    window.removeEventListener('online', l);
+    window.removeEventListener('offline', l);
+  };
+}
+
+export function useOnline(): boolean {
+  return useSyncExternalStore(
+    subscribeOnline,
+    () => navigator.onLine,
+    () => true,
+  );
 }

@@ -1,0 +1,154 @@
+/* Discover offline and out of season. */
+
+.offline-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.offline-card > .fw-icon {
+  flex: none;
+  margin-top: 1px;
+}
+.offline-card .fw-btn {
+  margin-top: 12px;
+}
+.disc-list > .offline-card,
+.disc-portrait-body > .offline-card {
+  margin: 16px 0 4px;
+}
+
+.off-season {
+  position: relative;
+}
+.off-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 420px;
+  color: var(--ink-on-photo);
+  background: var(--surface);
+}
+.off-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.off-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.35) 0%, rgba(18, 17, 16, 0) 25%, rgba(18, 17, 16, 0.2) 50%, rgba(18, 17, 16, 0.88) 100%);
+}
+.off-hero-top {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.off-hero-text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+}
+.off-hero-text .caption,
+.off-sub {
+  color: var(--ink-on-photo-muted);
+}
+.off-title {
+  margin: 6px 0 8px;
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+  color: var(--ink-on-photo);
+}
+.off-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: 20px 30px;
+  padding: 20px;
+}
+.off-body .section-head {
+  margin-top: 0;
+}
+.off-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.off-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.off-card-head h2 {
+  margin: 0;
+}
+.off-months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+}
+.off-months > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.off-months dd {
+  margin: 2px 0 0;
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+}
+
+/* Tablet landscape and wider: the photo on the right, as on meadow pages. */
+.off-season.is-desktop,
+.off-season.is-large,
+.off-season.is-tablet-landscape {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+}
+.off-season.is-desktop .off-hero,
+.off-season.is-large .off-hero,
+.off-season.is-tablet-landscape .off-hero {
+  position: sticky;
+  top: 0;
+  flex: 1 1 360px;
+  min-width: 300px;
+  height: calc(100dvh - var(--banner-h, 0px));
+  max-height: 1080px;
+}
+.off-season.is-desktop .off-body,
+.off-season.is-large .off-body,
+.off-season.is-tablet-landscape .off-body {
+  flex: 0 1 800px;
+  min-width: 0;
+  padding: 40px 25px;
+}
+.off-season.is-large .off-body {
+  flex-basis: 1200px;
+  padding: 40px;
+}
+.off-season.is-desktop .off-hero-text,
+.off-season.is-large .off-hero-text {
+  left: 32px;
+  right: 32px;
+  bottom: 40px;
+}
+.off-season.is-desktop .off-title,
+.off-season.is-large .off-title {
+  font: var(--type-display-xl);
+  letter-spacing: var(--type-display-xl-tracking);
+}

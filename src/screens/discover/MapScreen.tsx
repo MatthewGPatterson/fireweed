@@ -5,7 +5,8 @@ import { hasBottomNav, useLayout } from '../../app/layout.ts';
 import { homeArea } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { MeadowMap } from '../../map/LazyMap.tsx';
-import { AreaPicker, FilterChips, type Filter } from './parts.tsx';
+import { FilterChips } from './parts.tsx';
+import { AreaButton, FiltersButton, useDiscoverFilter } from './panels.tsx';
 import { MapMeadowCard } from '../../components/meadows.tsx';
 import { useDiscover } from './Discover.tsx';
 import './discover.css';
@@ -22,9 +23,9 @@ export function MapScreen() {
 }
 
 function MapContent() {
-  const [filter, setFilter] = useState<Filter>('peak');
+  const [f, setFilter] = useDiscoverFilter();
   const [selected, setSelected] = useState<string | null>(null);
-  const m = useDiscover(filter);
+  const m = useDiscover(f);
   const settings = useSettings();
   const home = homeArea(m.data, settings);
   const pins = useMemo(() => [...new Map([...m.views, ...m.coming].map((v) => [v.meadow.id, v])).values()], [m.views, m.coming]);
@@ -33,13 +34,14 @@ function MapContent() {
     <div className="map-screen">
       <div className="map-screen-top">
         <div className="map-screen-bar">
-          <AreaPicker label={m.area} tone="glass" />
+          <AreaButton label={m.area} tone="glass" />
           <Link to="/search" className="map-screen-search body-sm">
             <Icon name="search" size={20} />
             <span>Search meadows</span>
           </Link>
+          <FiltersButton compact glass />
         </div>
-        <FilterChips value={filter} onChange={setFilter} scroll />
+        <FilterChips value={f.chip} onChange={setFilter} scroll />
       </div>
       <MeadowMap
         views={pins}

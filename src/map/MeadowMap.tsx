@@ -10,7 +10,8 @@ import type { ExpressionSpecification, LayerSpecification, StyleSpecification } 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { layers as basemapLayers, namedFlavor } from '@protomaps/basemaps';
-import { IconButton, StatusGlyph } from '../ds/components.tsx';
+import { Icon, IconButton, StatusGlyph } from '../ds/components.tsx';
+import { Link } from 'react-router';
 import type { HomeArea } from '../lib/types.ts';
 import type { MeadowView } from '../lib/derive.ts';
 import { badgeStage, STAGE_WORD, BADGE_STAGES } from '../lib/bloom.ts';
@@ -261,6 +262,7 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
   const [failed, setFailed] = useState(false);
+  const [locationOff, setLocationOff] = useState(false);
   const theme = useTheme();
   const bold = boldMapLabels(useSettings());
   const fitted = useRef(false);
@@ -381,7 +383,8 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
         else m.flyTo({ center: ll, zoom: Math.max(m.getZoom(), 7), duration: 800 });
       },
       () => {
-        /* Location off: drive times keep coming from the home area; nothing breaks. */
+        /* Location off: drive times keep coming from the home area; nothing breaks, and the map says so. */
+        setLocationOff(true);
       },
       { maximumAge: 600000, timeout: 10000 },
     );
@@ -403,7 +406,24 @@ export function MeadowMap({ views, home, selected, onSelect, card, className, in
         </div>
         <IconButton icon="navigation" label="Show my location" variant="surface" onClick={locate} />
       </div>
-      {card && <div className="meadow-map-card">{card}</div>}
+      {(card || locationOff) && (
+        <div className="meadow-map-card">
+          {locationOff && (
+            <div className="map-locoff body-sm" role="status">
+              <Icon name="locate-off" size={20} />
+              <span className="map-locoff-text">
+                <span className="label">Location is off</span>
+                <span className="caption muted">Drive times from {home?.name ?? 'your home area'}</span>
+              </span>
+              <Link to="/settings/home-area" className="fw-btn fw-btn-outline fw-btn-sm label">
+                <span>Turn on</span>
+              </Link>
+              <IconButton icon="x" label="Dismiss" variant="surface" size="sm" onClick={() => setLocationOff(false)} />
+            </div>
+          )}
+          {card}
+        </div>
+      )}
     </div>
   );
 }

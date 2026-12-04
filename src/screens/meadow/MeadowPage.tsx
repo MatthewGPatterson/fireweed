@@ -9,7 +9,7 @@ import { setSetting, toggleSaved, useSettings } from '../../lib/settings.ts';
 import { badgeSource, badgeStage } from '../../lib/bloom.ts';
 import { cx, driveTime } from '../../lib/format.ts';
 import { Toast } from '../../components/page.tsx';
-import { Flowering, GettingThere, MeadowNotices, PeopleOrTiming, RecentPhotos, Reminder, StageCard } from './sections.tsx';
+import { Flowering, GettingThere, MeadowNotices, NextSeasonCard, PeopleOrTiming, RecentPhotos, Reminder, StageCard } from './sections.tsx';
 import './meadow.css';
 
 export function MeadowPage() {
@@ -41,11 +41,12 @@ function MeadowContent() {
     setToast(nowSaved ? 'Saved to your meadows' : 'Removed from your meadows');
   };
   const header = <PhotoHeader v={v} layout={layout} areaName={area.routedFrom.replace(/^Downtown /, '')} onSave={onSave} />;
+  const closed = v.conditions?.access === 'closed-for-winter';
   const sections = (
     <>
-      <StageCard v={v} asOf={asOf} />
-      {layout === 'tablet' && <Actions v={v} />}
-      <PeopleOrTiming v={v} asOf={asOf} />
+      {closed ? <NextSeasonCard v={v} asOf={asOf} /> : <StageCard v={v} asOf={asOf} />}
+      {layout === 'tablet' && <Actions v={v} onSave={onSave} />}
+      {!closed && <PeopleOrTiming v={v} asOf={asOf} />}
       <GettingThere v={v} areaName={area.routedFrom.replace(/^Downtown /, '')} />
       <Flowering v={v} data={data} carousel={layout === 'phone'} />
       <MeadowNotices v={v} />
@@ -62,7 +63,7 @@ function MeadowContent() {
       </div>
       {layout === 'phone' && (
         <div className="m-actionbar">
-          <Actions v={v} />
+          <Actions v={v} onSave={onSave} />
         </div>
       )}
       {toast && <Toast text={toast} onUndo={() => toggleSaved(v.meadow.id)} onDone={() => setToast(null)} link={{ to: '/saved', label: 'Open Saved' }} />}
@@ -75,6 +76,7 @@ function PhotoHeader({ v, layout, areaName, onSave }: { v: MeadowView; layout: L
   const navigate = useNavigate();
   const location = useLocation();
   const stage = badgeStage(v.status.stage);
+  const closed = v.conditions?.access === 'closed-for-winter';
   const back = () => (location.key !== 'default' ? navigate(-1) : navigate('/'));
   const actionsInHeader = layout === 'desktop' || layout === 'large' || layout === 'tablet-landscape';
   return (
@@ -88,25 +90,48 @@ function PhotoHeader({ v, layout, areaName, onSave }: { v: MeadowView; layout: L
         <MoreMenu v={v} />
       </div>
       <div className="m-photo-body">
-        <StatusBadge status={stage} source={badgeSource(v.status)} />
+        {closed ? (
+          <span className="m-winter">
+            <span className="fw-status label m-winter-badge">
+              <Icon name="snowflake" size={14} />
+              <span className="fw-status-text">Closed for winter</span>
+            </span>
+            <span className="caption m-photo-park">Photo from July</span>
+          </span>
+        ) : (
+          <StatusBadge status={stage} source={badgeSource(v.status)} />
+        )}
         <p className="caption m-photo-park">{v.meadow.park}</p>
         <h1 className="m-photo-name">{v.meadow.name}</h1>
-        {v.driveMinutes != null && (
+        {closed ? (
+          <p className="body-sm m-photo-drive">
+            <Icon name="lock" size={18} />
+            {v.conditions?.notices.find((n) => n.kind === 'closure')?.title ?? 'Closed until the snow melts'}
+          </p>
+        ) : v.driveMinutes != null && (
           <p className="body-sm m-photo-drive">
             <Icon name="clock" size={18} />
             {driveTime(v.driveMinutes)} drive from {areaName}
             {v.ferry && ', with ferry'}
           </p>
         )}
-        {actionsInHeader && <Actions v={v} stacked={layout === 'tablet-landscape'} />}
+        {actionsInHeader && <Actions v={v} stacked={layout === 'tablet-landscape'} onSave={onSave} />}
       </div>
     </header>
   );
 }
 
-/** Directions, then Plan a visit: the screen's one Ember button. */
-function Actions({ v, stacked }: { v: MeadowView; stacked?: boolean }) {
+/** Directions, then Plan a visit: the screen's one Ember button. Closed for winter: Plan next summer saves it. */
+function Actions({ v, stacked, onSave }: { v: MeadowView; stacked?: boolean; onSave: () => void }) {
   const navigate = useNavigate();
+  if (v.conditions?.access === 'closed-for-winter')
+    return (
+      <div className={cx('m-actions', stacked && 'is-stacked')}>
+        <Button variant="primary" icon={v.saved ? 'calendar-check' : 'calendar'} size="lg" aria-pressed={v.saved} onClick={onSave}>
+          {v.saved ? 'Saved for next summer' : 'Plan next summer'}
+        </Button>
+      </div>
+    );
   return (
     <div className={cx('m-actions', stacked && 'is-stacked')}>
       {stacked ? (

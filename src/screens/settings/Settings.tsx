@@ -242,7 +242,8 @@ function nearestArea(data: CoreData, lat: number, lon: number): string {
   return best.id;
 }
 
-function HomeAreaBody({ data, s }: { data: CoreData; s: Settings }) {
+/** Use my location, or pick one of the eight areas. With `counts`, each area says how many meadows are in reach. */
+export function HomeAreaBody({ data, s, counts, onPicked }: { data: CoreData; s: Settings; counts?: boolean; onPicked?: () => void }) {
   const [state, setState] = useState<Locating>(() => ('geolocation' in navigator ? 'idle' : 'unsupported'));
   const [permission, setPermission] = useState<PermissionState | null>(null);
   useEffect(() => {
@@ -268,6 +269,7 @@ function HomeAreaBody({ data, s }: { data: CoreData; s: Settings }) {
         setSetting('homeAreaFrom', 'location');
         setPermission('granted');
         setState('idle');
+        onPicked?.();
       },
       () => {
         setState('off');
@@ -303,11 +305,17 @@ function HomeAreaBody({ data, s }: { data: CoreData; s: Settings }) {
       <RadioList
         label="Home area"
         value={usingLocation ? '' : s.homeArea}
-        onChange={(id) => {
+        onChange={(id, via) => {
           setSetting('homeArea', id);
           setSetting('homeAreaFrom', 'pick');
+          if (via === 'click') onPicked?.();
         }}
-        options={data.homeAreas.areas.map((a) => ({ value: a.id, title: a.name, note: nearLabel(a) }))}
+        options={data.homeAreas.areas.map((a) => {
+          if (!counts) return { value: a.id, title: a.name, note: nearLabel(a) };
+          const n = Object.values(data.drive.minutes[a.id] ?? {}).filter((m) => m <= s.maxDrive).length;
+          const within = s.maxDrive >= ANY_DRIVE ? 'in all' : `within ${driveTime(s.maxDrive)}`;
+          return { value: a.id, title: a.name, note: `${nearLabel(a)} · ${n} ${n === 1 ? 'meadow' : 'meadows'} ${within}` };
+        })}
       />
       <p className="caption muted">Drive times and lists near you start from here when location is off.</p>
     </>
