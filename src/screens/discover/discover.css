@@ -746,6 +746,40 @@
   width: 60px;
   height: 60px;
 }
+/* Meadows too close to tell apart at this zoom: their count, which zooms in on them (the map boards' count bubble). */
+.fw-cluster {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  color: var(--ink);
+  font: var(--type-label);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  cursor: pointer;
+  z-index: 1;
+}
+/* A 44 px target around the 36 px bubble (build spec: Accessibility, touch targets). */
+.fw-cluster::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+}
+.fw-cluster.is-highlighted {
+  border: 2px solid var(--ink);
+  z-index: 2;
+}
+.fw-cluster:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 .maplibregl-ctrl-attrib {
   font: 11px/1.4 var(--font-sans) !important;
 }

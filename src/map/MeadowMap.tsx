@@ -19,6 +19,7 @@ import { photoUrl } from '../lib/data.ts';
 import { cx } from '../lib/format.ts';
 import { boldMapLabels, reduceMotion, useSettings } from '../lib/settings.ts';
 import { useTheme, type Theme } from './useTheme.ts';
+import { clusterPoints, CLUSTER_PX, NO_CLUSTER_ZOOM } from './cluster.ts';
 
 // Bundled apps can't find MapLibre's worker beside its module, so point to the copy Vite emits.
 maplibregl.setWorkerUrl(workerUrl);
@@ -263,6 +264,7 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
+  const bubbles = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement; members: MeadowView[] }>());
   const [failed, setFailed] = useState(false);
   const [locationOff, setLocationOff] = useState(false);
   const theme = useTheme();
@@ -271,6 +273,75 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const width = useRef(0);
+  const latest = useRef({ views, selected, highlight, inset });
+  latest.current = { views, selected, highlight, inset };
+  const fitPadding = () => ({ top: 90 + (latest.current.inset?.top ?? 0), bottom: 150 + (latest.current.inset?.bottom ?? 0), left: 60, right: 80 });
+
+  /**
+   * Pins too close to tell apart at this zoom merge into a count bubble; choosing it zooms in until they part. The
+   * selected meadow always shows as its own pin.
+   */
+  const recluster = () => {
+    const m = map.current;
+    if (!m) return;
+    const { views, selected, highlight } = latest.current;
+    const placed = views.map((v) => ({ item: v, ...m.project([v.meadow.point.lon, v.meadow.point.lat]) }));
+    const groups = m.getZoom() >= NO_CLUSTER_ZOOM ? [] : clusterPoints(placed, CLUSTER_PX, (v) => v.meadow.id === selected).filter((g) => g.members.length > 1);
+    const hidden = new Set<string>();
+    const shown = new Set<string>();
+    for (const g of groups) {
+      const ids = g.members.map((v) => v.meadow.id);
+      ids.forEach((id) => hidden.add(id));
+      const key = [...ids].sort().join('+');
+      shown.add(key);
+      const at = m.unproject([g.x, g.y]);
+      let entry = bubbles.current.get(key);
+      if (entry) {
+        entry.members = g.members;
+        entry.marker.setLngLat(at);
+      } else {
+        const el = document.createElement('button');
+        el.type = 'button';
+        const made = { el, members: g.members, marker: new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(at).addTo(m) };
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCluster(made.members, el);
+        });
+        bubbles.current.set(key, made);
+        entry = made;
+      }
+      renderBubble(entry.el, g.members, highlight);
+    }
+    bubbles.current.forEach(({ marker }, key) => {
+      if (shown.has(key)) return;
+      marker.remove();
+      bubbles.current.delete(key);
+    });
+    markers.current.forEach(({ el }, id) => {
+      el.style.display = hidden.has(id) ? 'none' : '';
+    });
+  };
+
+  /**
+   * Zooms in on a bubble's meadows. If the bubble had focus, focus moves to the first of them that now shows as a pin,
+   * or to the smaller bubble still holding them.
+   */
+  const openCluster = (members: MeadowView[], from: HTMLElement) => {
+    const m = map.current;
+    if (!m) return;
+    const bounds = new maplibregl.LngLatBounds();
+    members.forEach((v) => bounds.extend([v.meadow.point.lon, v.meadow.point.lat]));
+    const focused = document.activeElement === from;
+    m.once('moveend', () => {
+      recluster();
+      if (!focused) return;
+      const ids = members.map((v) => v.meadow.id);
+      const pin = ids.map((id) => markers.current.get(id)?.el).find((el) => el && el.style.display !== 'none');
+      const bubble = [...bubbles.current.values()].find((b) => b.members.some((v) => ids.includes(v.meadow.id)))?.el;
+      (pin ?? bubble)?.focus();
+    });
+    m.fitBounds(bounds, { padding: fitPadding(), maxZoom: NO_CLUSTER_ZOOM, duration: reducedMotion() ? 0 : 500 });
+  };
 
   /**
    * Keeps the map's left edge where it was when its width changes, as when the peek panel opens beside it, so the
@@ -316,6 +387,7 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
     m.on('error', () => {
       /* A tile that fails to load (offline, a blocked host) leaves the rest of the map working. */
     });
+    m.on('zoomend', () => recluster());
     map.current = m;
     width.current = box.current.clientWidth;
     const watch = new ResizeObserver(() => syncSize());
@@ -324,6 +396,8 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
       watch.disconnect();
       markers.current.forEach(({ marker }) => marker.remove());
       markers.current.clear();
+      bubbles.current.forEach(({ marker }) => marker.remove());
+      bubbles.current.clear();
       m.remove();
       map.current = null;
       fitted.current = false;
@@ -371,9 +445,12 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
       const b = new maplibregl.LngLatBounds();
       views.forEach((v) => b.extend([v.meadow.point.lon, v.meadow.point.lat]));
       if (home) b.extend([home.lon, home.lat]);
-      m.fitBounds(b, { padding: { top: 90 + (inset?.top ?? 0), bottom: 150 + (inset?.bottom ?? 0), left: 60, right: 80 }, maxZoom: 9, animate: false });
+      m.fitBounds(b, { padding: fitPadding(), maxZoom: 9, animate: false });
       fitted.current = true;
     }
+    recluster();
+    // recluster and fitPadding read the latest props through a ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [views, selected, highlight, home, inset?.top, inset?.bottom]);
 
   // Bring the selected pin into view, after any change in the map's width that came with it (the peek panel).
@@ -470,6 +547,15 @@ function renderPin(el: HTMLButtonElement, v: MeadowView, stage: (typeof BADGE_ST
   const dot = `<span class="fw-pin-dot fw-pin-glyph"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/>${glyph}</svg></span>`;
   const img = v.meadow.photo ? `<img class="fw-pin-img" src="${photoUrl(v.meadow.photo.file)}" alt="" />` : dot;
   el.innerHTML = `<span class="fw-pin-ring">${img}</span>`;
+}
+
+/** A count bubble: how many meadows, and for screen readers which ones and their stages. */
+function renderBubble(el: HTMLButtonElement, members: MeadowView[], highlight: string | null) {
+  el.classList.add('fw-cluster');
+  el.classList.toggle('is-highlighted', members.some((v) => v.meadow.id === highlight));
+  el.textContent = String(members.length);
+  const which = members.map((v) => `${v.meadow.name}, ${STAGE_WORD[badgeStage(v.status.stage)]}`).join('; ');
+  el.setAttribute('aria-label', `${members.length} meadows: ${which}. Zoom in to see them`);
 }
 
 /** The four stage glyphs, so colour is never the only key. */
