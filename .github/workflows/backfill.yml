@@ -1,6 +1,7 @@
 # One-off backfills that read the live sources and print what they'd write, without committing anything.
 #   Actions > Backfill > Run workflow
-# Peak in other years: when peak fell at each meadow in each of the last five seasons (about five minutes).
+# Peak in other years: people posting each week of the last five seasons at each meadow (about 15 minutes),
+# printed for scripts/backfill/season-people.json.
 name: Backfill
 
 on:
@@ -21,4 +22,4 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Peak in other years
-        run: node scripts/backfill/peak-years.ts --print
+        run: node scripts/backfill/peak-years.ts --fetch

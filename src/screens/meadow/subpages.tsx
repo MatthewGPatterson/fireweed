@@ -5,7 +5,8 @@ import { Button, Icon, IconButton, Notice, StatusGlyph, UsualTiming, type IconNa
 import { useLayout } from '../../app/layout.ts';
 import { NotFound } from '../../app/Placeholder.tsx';
 import { BackButton, PageTitle, useTitle } from '../../components/page.tsx';
-import { loadCore, loadSightings, photoUrl, assetUrl, resetData, type CoreData } from '../../lib/data.ts';
+import { loadCore, loadPeakYears, loadSightings, photoUrl, assetUrl, resetData, type CoreData } from '../../lib/data.ts';
+import { pastRange, peakLengths, PeakYears, thisYearPeak } from './PeakYears.tsx';
 import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { FLOWERING_PEOPLE, LIVE_PEOPLE, STAGE_WORD, badgeStage, stageSpan, stageStart, stageWeeks, weekCounts } from '../../lib/bloom.ts';
@@ -68,6 +69,16 @@ function Why() {
   const t = v.timing;
   const live = s.source === 'live';
   const peakFrom = stageStart(t, 'peak', year);
+  // Each of the last five seasons' peak, once the backfill has written them.
+  const past = use(loadPeakYears())?.meadows[v.meadow.id] ?? null;
+  const span = (st: 'starting' | 'peak' | 'fading') => {
+    const [a, b] = stageSpan(t, st, year);
+    return [a, b ?? a] as [string, string];
+  };
+  const now = thisYearPeak(s, span('peak'), Number(year));
+  const pastLine = past ? pastRange(past, s.stage === 'peak' || s.stage === 'fading' ? 'ended' : 'began') : null;
+  const lengths = past ? peakLengths(past) : null;
+  const hasPast = !!past?.some((y) => y.from);
   const head: { title: string; label: string; date: string | null } =
     s.stage === 'peak'
       ? { title: `Peak until about ${shortDate(s.likelyUntil ?? peakFrom)}.`, label: 'Likely end of peak', date: s.likelyUntil }
@@ -106,11 +117,8 @@ function Why() {
     );
   }
   const stageForWeeks = s.stage === 'starting' || s.stage === 'peak' || s.stage === 'fading' ? s.stage : 'peak';
-  reasons.push({ icon: 'history', title: `${STAGE_WORD[stageForWeeks]} usually lasts ${weeksText(stageWeeks(t, stageForWeeks, year))} here`, text: 'From sightings in 2016 to 2025.' });
-  const span = (st: 'starting' | 'peak' | 'fading') => {
-    const [a, b] = stageSpan(t, st, year);
-    return [a, b ?? a] as [string, string];
-  };
+  if (lengths && stageForWeeks === 'peak') reasons.push({ icon: 'history', ...lengths });
+  else reasons.push({ icon: 'history', title: `${STAGE_WORD[stageForWeeks]} usually lasts ${weeksText(stageWeeks(t, stageForWeeks, year))} here`, text: 'From sightings in 2016 to 2025.' });
   return (
     <SubLayout title={head.title} sub="How we got there." back={`/meadows/${v.meadow.id}`}>
       <section className="m-card why-card" aria-label={head.label}>
@@ -128,10 +136,14 @@ function Why() {
           </span>
           <span>
             <span className="label">{live ? 'Fairly sure' : 'Less sure'}</span>
-            <span className="caption muted">{live ? `This week’s sightings agree with the usual timing at ${v.meadow.name}, from 2016 to 2025.` : `From the usual timing at ${v.meadow.name}, 2016 to 2025. This week’s sightings are too few to check it.`}</span>
+            <span className="caption muted">
+              {live ? `This week’s sightings agree with the usual timing at ${v.meadow.name}, from 2016 to 2025.` : `From the usual timing at ${v.meadow.name}, 2016 to 2025. This week’s sightings are too few to check it.`}
+              {pastLine && ` ${pastLine}`}
+            </span>
           </span>
         </div>
       </section>
+      {hasPast && <PeakYears years={past!} now={now} today={asOf} />}
       <Group title="What it’s based on" id="why-basis">
         <ul className="set-list why-list">
           {reasons.map((r) => (
@@ -147,9 +159,11 @@ function Why() {
           ))}
         </ul>
       </Group>
-      <section className="m-card" aria-label="Usual timing">
-        <UsualTiming starting={span('starting')} peak={span('peak')} fading={span('fading')} today={asOf} title={`Usual timing at ${v.meadow.name}`} period="From 2016 to 2025" />
-      </section>
+      {!hasPast && (
+        <section className="m-card" aria-label="Usual timing">
+          <UsualTiming starting={span('starting')} peak={span('peak')} fading={span('fading')} today={asOf} title={`Usual timing at ${v.meadow.name}`} period="From 2016 to 2025" />
+        </section>
+      )}
       <div className="note-card">
         <Icon name="cloud-sun" size={20} />
         <div className="body-sm">

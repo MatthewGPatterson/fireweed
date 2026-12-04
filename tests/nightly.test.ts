@@ -200,7 +200,15 @@ describe('peak in other years', () => {
   });
 
   it('leaves a season with too few people without a peak', () => {
-    expect(seasonPeak(season([0, 1, 2, 1, 0, 0]))).toBeNull();
+    expect(seasonPeak(season([0, 1, 2, 1, 1, 0]))).toBeNull();
     expect(seasonPeak(season([0, 0, 9, 0, 0, 0]))).toBeNull();
+  });
+
+  it('looks for the busiest week within five weeks of the usual one, so a September crowd isn’t peak', () => {
+    // Frosty Mountain, 2024-like: a few people in early July, then larch hikers in September.
+    const weeks = season([0, 1, 3, 4, 3, 1, 0, 0, 0, 0, 0, 0, 0, 6, 9, 7, 2]);
+    // Unanchored, the busiest 3-week mean is the week of September 8; near the usual week, it's the week of June 23.
+    expect(seasonPeak(weeks)?.from).toBe('2025-09-08');
+    expect(seasonPeak(weeks, '2025-06-30')).toEqual({ from: '2025-06-23', to: '2025-06-29', people: 4 });
   });
 });
