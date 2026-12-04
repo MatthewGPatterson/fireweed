@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="vite-plugin-pwa/client" />
 
 interface ImportMetaEnv {
   /** Freeze the app's clock at this ISO date (YYYY-MM-DD) and read the demo data snapshot. Used for previews. */

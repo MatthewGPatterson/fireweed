@@ -9,6 +9,7 @@ import './ds/ds.css';
 import './styles/app.css';
 import { router } from './router.tsx';
 import { applyAccessibility, applyAppearance, getSettings } from './lib/settings.ts';
+import { registerSW } from 'virtual:pwa-register';
 
 applyAppearance(getSettings().appearance);
 applyAccessibility(getSettings());
@@ -22,3 +23,6 @@ createRoot(document.getElementById('root')!).render(
     <RouterProvider router={router} />
   </StrictMode>,
 );
+
+// The service worker keeps the app and the last bloom data on the device, and updates itself on the next visit.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) registerSW({ immediate: true });

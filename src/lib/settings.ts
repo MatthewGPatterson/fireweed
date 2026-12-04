@@ -40,6 +40,8 @@ export interface Settings {
   /** First run is done: Welcome, then home area and drive time, then the location prompt. */
   welcomed: boolean;
   recent: RecentItem[];
+  /** The install prompt shows once, after the first save. */
+  installAsked: boolean;
 }
 
 export const DEFAULTS: Settings = {
@@ -56,6 +58,7 @@ export const DEFAULTS: Settings = {
   homeAreaFrom: 'pick',
   welcomed: false,
   recent: [],
+  installAsked: false,
 };
 const PREFIX = 'fireweed.';
 const listeners = new Set<() => void>();
@@ -96,7 +99,9 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
 
 export function toggleSaved(meadowId: string): boolean {
   const saved = snapshot.saved.includes(meadowId);
+  const first = !saved && snapshot.saved.length === 0;
   setSetting('saved', saved ? snapshot.saved.filter((id) => id !== meadowId) : [...snapshot.saved, meadowId]);
+  if (first && typeof window !== 'undefined') window.dispatchEvent(new Event('fireweed:first-save'));
   return !saved;
 }
 

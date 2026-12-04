@@ -76,7 +76,9 @@ The workflow builds with the repository name as the base path and writes a page 
 - **First run**: Welcome, then home area and drive time, then the location prompt for Use my location. Discover sends a first visit there once; links to other pages open directly.
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 
-The installable app (offline copy, install prompt) and the nightly data job are next.
+- **Installable app**: a web app manifest and service worker (vite-plugin-pwa). The app shell is precached; bloom data is network-first, so the last copy shows offline; photos and terrain tiles are kept as they're seen. After the first save, Fireweed offers to install (Chrome and Edge show their prompt; Safari on iPhone gets the Share › Add to Home Screen hint) and asks the browser to keep its storage.
+
+The nightly data job is next.
 
 ## Code map
 

@@ -466,3 +466,50 @@
 .empty-state .fw-btn {
   margin-top: 16px;
 }
+
+/* Install Fireweed */
+.dialog.install-dialog {
+  width: min(420px, calc(100vw - 32px));
+}
+.dialog.install-dialog.is-sheet {
+  width: 100%;
+}
+.install-head {
+  align-items: center;
+}
+.install-icon {
+  flex: none;
+  border-radius: 14px;
+}
+.install-why {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.install-why .set-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+.install-why .set-row + .set-row {
+  border-top: 1px solid var(--line);
+}
+.install-why .set-text {
+  display: flex;
+  flex-direction: column;
+}
+.install-ios {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.install-later {
+  align-self: center;
+  min-height: 44px;
+}

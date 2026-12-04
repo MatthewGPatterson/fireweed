@@ -11,6 +11,7 @@ import { cx } from '../lib/format.ts';
 import { clearToast, useToast } from '../lib/toast.ts';
 import { notePage } from '../lib/history.ts';
 import { Toast } from '../components/page.tsx';
+import { InstallOffer } from '../components/InstallSheet.tsx';
 
 /** The page frame: skip link, the navigation for the window size, and the screen. */
 export function Shell() {
@@ -37,6 +38,7 @@ export function Shell() {
       </div>
       {hasBottomNav(layout) && <BottomNav layout={layout} />}
       <ToastHost />
+      <InstallOffer />
     </div>
   );
 }
