@@ -7,8 +7,13 @@ name: Photos
 on:
   workflow_dispatch:
     inputs:
+      step:
+        description: candidates finds and previews photos; fetch downloads the ones in scripts/photos/picks.json
+        type: choice
+        options: [candidates, fetch]
+        default: candidates
       meadows:
-        description: Meadow ids, space-separated. Leave empty for every meadow without a photo.
+        description: For candidates, meadow ids, space-separated. Leave empty for every meadow without a photo.
         required: false
 
 permissions:
@@ -24,19 +29,23 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Find candidates
+        if: inputs.step == 'candidates'
         env:
           MEADOWS: ${{ inputs.meadows }}
-        run: node scripts/photos/candidates.ts $MEADOWS
-      - uses: actions/upload-artifact@v6
-        with:
-          name: photo-candidates
-          path: out/
-          retention-days: 7
-      - name: Contact sheets to the photo-candidates branch
         run: |
+          node scripts/photos/candidates.ts $MEADOWS
           pip install --quiet pillow
           python3 scripts/photos/sheets.py out sheets
           cp out/candidates.json sheets/
+      - name: Fetch the picks
+        if: inputs.step == 'fetch'
+        run: |
+          node scripts/photos/fetch.ts
+          pip install --quiet pillow
+          python3 scripts/photos/shrink.py
+          mv picked sheets
+      - name: To the photo-candidates branch
+        run: |
           cd sheets
           git init -q -b photo-candidates
           git config user.name "fireweed-photos"
