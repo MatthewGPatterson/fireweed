@@ -10,6 +10,10 @@ import { PlanTripPage, SavedPage } from './screens/saved/Saved.tsx';
 import { FeedbackPage, SettingsPage, SettingsSubPage } from './screens/settings/Settings.tsx';
 import { AboutPage } from './screens/about/About.tsx';
 import { SearchPage } from './screens/search/Search.tsx';
+import { FlowerPage } from './screens/flower/Flower.tsx';
+import { TrailPage, TrailsPage } from './screens/trail/Trail.tsx';
+import { DirectionsPage, FlowersAllPage, SightingsPage, WhyPage } from './screens/meadow/subpages.tsx';
+import { PhotoViewerPage } from './screens/meadow/PhotoViewer.tsx';
 
 /** Routes from the build spec's "Screens and routes". Screens not built yet show a placeholder. */
 export const router = createBrowserRouter(
@@ -26,18 +30,18 @@ export const router = createBrowserRouter(
           element: <MeadowPage />,
           children: [{ path: 'plan', element: <PlanVisit /> }],
         },
-        { path: 'meadows/:meadowId/why', element: <Placeholder title="Why this date" /> },
-        { path: 'meadows/:meadowId/sightings', element: <Placeholder title="This week's sightings" /> },
-        { path: 'meadows/:meadowId/flowers', element: <Placeholder title="What's flowering" /> },
-        { path: 'meadows/:meadowId/directions', element: <Placeholder title="Directions" /> },
-        { path: 'meadows/:meadowId/trails', element: <Placeholder title="Trails" /> },
-        { path: 'meadows/:meadowId/photos/:n', element: <Placeholder title="Photo" /> },
+        { path: 'meadows/:meadowId/why', element: <WhyPage /> },
+        { path: 'meadows/:meadowId/sightings', element: <SightingsPage /> },
+        { path: 'meadows/:meadowId/flowers', element: <FlowersAllPage /> },
+        { path: 'meadows/:meadowId/directions', element: <DirectionsPage /> },
+        { path: 'meadows/:meadowId/trails', element: <TrailsPage /> },
+        { path: 'meadows/:meadowId/photos/:n', element: <PhotoViewerPage /> },
         { path: 'peak-now', element: <PeakNowPage /> },
         { path: 'coming', element: <ComingPage /> },
         { path: 'search', element: <SearchPage /> },
         { path: 'plan', element: <PlanTripPage /> },
-        { path: 'trails/:trailId', element: <Placeholder title="Trail" /> },
-        { path: 'flowers/:speciesId', element: <Placeholder title="Flower" /> },
+        { path: 'trails/:trailId', element: <TrailPage /> },
+        { path: 'flowers/:speciesId', element: <FlowerPage /> },
         { path: 'saved', element: <SavedPage /> },
         { path: 'settings', element: <SettingsPage /> },
         { path: 'settings/:page', element: <SettingsSubPage /> },

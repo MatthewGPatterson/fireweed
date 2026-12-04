@@ -1,0 +1,202 @@
+/* Trail pages and a meadow's trail list. */
+
+.tr-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 14px 16px;
+}
+.tr-stats > div {
+  padding: 0 12px;
+}
+.tr-stats > div:first-child {
+  padding-left: 0;
+}
+.tr-stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.tr-stats dd {
+  margin: 2px 0 0;
+}
+.tr-stat {
+  font: 400 22px/28px var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-profile {
+  padding: 16px 16px 12px;
+}
+.tr-plot {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  height: 140px;
+}
+.tr-yticks {
+  position: relative;
+  flex: 0 0 40px;
+}
+.tr-yticks span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}
+.tr-svg-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.tr-svg-wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.tr-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.tr-area {
+  fill: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.tr-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.tr-high {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.tr-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.tr-high-label {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  transform: translateX(-10%);
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink);
+}
+.tr-xticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0 48px;
+}
+.tr-thumb {
+  width: 52px;
+  height: 52px;
+}
+.tr-trailhead {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.tr-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tr-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tr-card {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: background-color 200ms ease-out;
+}
+.tr-card:hover {
+  background: var(--surface-raised);
+}
+.tr-card:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.tr-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.tr-card-head h2 {
+  margin: 0;
+}
+.tr-card-link {
+  color: var(--ink);
+}
+.tr-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tr-card-link:focus-visible {
+  outline: none;
+}
+.tr-level {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+}
+.tr-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+.tr-card-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tr-card-flowers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.tr-card-flowers > span:first-child {
+  display: inline-flex;
+}
+
+/* A meadow's trails read as one list, cards two to a row where there's room. */
+.m-page.trails-page .m-columns {
+  columns: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.m-page.trails-page .m-columns > * {
+  margin: 0;
+}
+.trails-page .tr-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+}
+.trails-page .fw-notice {
+  max-width: 560px;
+}

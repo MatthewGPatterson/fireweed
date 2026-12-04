@@ -7,6 +7,7 @@
       "latin": "Erigeron peregrinus",
       "family": "Aster family",
       "flowers": "July to August",
+      "colour": "purple",
       "spotting": [
         "Many thin pink to purple petals around a yellow centre",
         "One flower per stem, 10 to 70 cm tall",
@@ -30,6 +31,7 @@
       "latin": "Lupinus arcticus",
       "family": "Pea family",
       "flowers": "June to August",
+      "colour": "blue",
       "spotting": [
         "Blue to purple pea-like flowers in an upright spike",
         "Leaves split into 6 to 8 fingers, like an open hand",
@@ -53,6 +55,7 @@
       "latin": "Arnica latifolia",
       "family": "Aster family",
       "flowers": "June to August",
+      "colour": "yellow",
       "spotting": [
         "Yellow daisy-like flowers with notched petal tips",
         "Two to four pairs of broad, toothed leaves on the stem",
@@ -76,6 +79,7 @@
       "latin": "Lilium columbianum",
       "family": "Lily family",
       "flowers": "June to August",
+      "colour": "orange",
       "spotting": [
         "Orange, nodding flowers with dark spots and swept-back petals",
         "Leaves in whorls around the stem",
@@ -99,6 +103,7 @@
       "latin": "Chamaenerion latifolium",
       "family": "Evening primrose family",
       "flowers": "July to August",
+      "colour": "pink",
       "spotting": [
         "Big magenta flowers, 3 to 5 cm across, with four petals",
         "Low and sprawling, under 40 cm",
@@ -122,6 +127,7 @@
       "latin": "Veratrum viride",
       "family": "Bunchflower family",
       "flowers": "July to August",
+      "colour": "green",
       "spotting": [
         "Drooping tassels of small yellow-green flowers",
         "Large pleated leaves that clasp a stout stem",
@@ -145,6 +151,7 @@
       "latin": "Chamaenerion angustifolium",
       "family": "Evening primrose family",
       "flowers": "July to September",
+      "colour": "pink",
       "spotting": [
         "Tall spikes of magenta flowers that open from the bottom up",
         "Up to 2 m tall",
@@ -168,6 +175,7 @@
       "latin": "Erythronium grandiflorum",
       "family": "Lily family",
       "flowers": "May to July",
+      "colour": "yellow",
       "spotting": [
         "Nodding yellow flowers with petals swept back",
         "Two shiny, broad leaves at the base",
@@ -191,6 +199,7 @@
       "latin": "Symphyotrichum foliaceum",
       "family": "Aster family",
       "flowers": "July to September",
+      "colour": "purple",
       "spotting": [
         "Lavender to purple rays around a yellow centre",
         "Leafy green bracts under each flower head",
@@ -214,6 +223,7 @@
       "latin": "Castilleja miniata",
       "family": "Broomrape family",
       "flowers": "June to August",
+      "colour": "red",
       "spotting": [
         "Red to scarlet bracts, like a brush dipped in paint",
         "Clumps of stems, 20 to 60 cm tall",
@@ -237,6 +247,7 @@
       "latin": "Anaphalis margaritacea",
       "family": "Aster family",
       "flowers": "July to September",
+      "colour": "white",
       "spotting": [
         "Papery white bracts around small yellow centres",
         "Narrow leaves, woolly white underneath",
@@ -260,6 +271,7 @@
       "latin": "Phyllodoce empetriformis",
       "family": "Heath family",
       "flowers": "July to August",
+      "colour": "pink",
       "spotting": [
         "Small pink bells that hang in clusters at the stem tips",
         "Evergreen, needle-like leaves",
@@ -283,6 +295,7 @@
       "latin": "Valeriana sitchensis",
       "family": "Honeysuckle family",
       "flowers": "June to August",
+      "colour": "white",
       "spotting": [
         "Flat-topped clusters of tiny white flowers, pink in bud",
         "Square stems, 30 to 100 cm tall",
@@ -306,6 +319,7 @@
       "latin": "Pulsatilla occidentalis",
       "family": "Buttercup family",
       "flowers": "June to July",
+      "colour": "white",
       "spotting": [
         "Creamy white cups with hairy backs, right after snowmelt",
         "Finely divided, fern-like leaves",
@@ -329,6 +343,7 @@
       "latin": "Cassiope mertensiana",
       "family": "Heath family",
       "flowers": "July to August",
+      "colour": "white",
       "spotting": [
         "White bells on red stalks, like lily of the valley",
         "Tiny scale-like leaves pressed in four rows along the stem",
@@ -352,6 +367,7 @@
       "latin": "Rhododendron albiflorum",
       "family": "Heath family",
       "flowers": "June to August",
+      "colour": "white",
       "spotting": [
         "White cup-shaped flowers along last year’s branches",
         "A shrub, 1 to 2 m tall",

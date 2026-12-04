@@ -1,0 +1,19 @@
+/* Flower, trail and trail-list pages reuse the meadow page's layout; these are the few differences. */
+
+.detail-overline {
+  margin-top: 12px;
+  color: var(--ink-on-photo-muted);
+}
+.detail-overline + .m-photo-park {
+  margin-top: 2px;
+}
+.detail-page .m-photo-name {
+  max-width: 11em;
+}
+.detail-page .m-photo-drive {
+  margin-top: 6px;
+}
+/* Without an action bar, the content just clears the bottom of the window. */
+.layout-phone:has(.detail-page:not(.has-actionbar)) main {
+  padding-bottom: calc(var(--space-12) + env(safe-area-inset-bottom));
+}

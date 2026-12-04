@@ -1,0 +1,194 @@
+/* A meadow's own pages share the Settings layout: the title in its own column, cards in columns beside it. */
+
+.sub-caption {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.sub-page .m-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.spot-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+
+/* Why this date */
+.why-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.why-date {
+  margin-top: 6px;
+  font: var(--type-display-lg);
+  letter-spacing: var(--type-display-lg-tracking);
+}
+.why-sure {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.why-sure > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.why-meter {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+.why-meter span {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.why-meter span.is-on {
+  background: var(--ink);
+}
+.why-list .set-row {
+  align-items: flex-start;
+}
+.why-more {
+  align-self: center;
+}
+
+/* Sightings */
+.sub-source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.sub-source > .caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.sg-filters {
+  margin-top: 0;
+}
+.sg-head {
+  margin: 20px 0 10px;
+}
+.sg-sample {
+  margin-bottom: 10px;
+}
+.sg-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  color: var(--ink);
+  transition: background-color 200ms ease-out;
+}
+.sg-row:hover {
+  background: var(--surface-raised);
+}
+.sg-row:focus-visible {
+  outline-offset: -2px;
+}
+.sg-row > .fw-icon {
+  flex: none;
+}
+.sg-list > li + li {
+  border-top: 1px solid var(--line);
+}
+.sg-thumb {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.sg-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+}
+.sg-more {
+  margin-top: 12px;
+}
+.sg-by .set-row {
+  min-height: 44px;
+  padding: 8px 0;
+  gap: 12px;
+}
+.sg-bar {
+  flex: 0 0 35%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.sg-bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink-muted);
+}
+.sg-count {
+  flex: 0 0 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What's flowering */
+.fa-colours {
+  margin-top: 4px;
+}
+.fa-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.fa-head > span:first-child {
+  display: inline-flex;
+}
+.flowers-all .set-columns > section {
+  margin-bottom: 24px;
+}
+.fa-row .result-thumb {
+  width: 44px;
+  height: 44px;
+}
+.result-list > li + li,
+.flowers-all .row-list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Directions */
+.dir-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 10px;
+}
+.dir-stats > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.dir-big {
+  font: var(--type-title-lg);
+  letter-spacing: var(--type-title-lg-tracking);
+}
+.dir-open {
+  margin-top: 16px;
+}

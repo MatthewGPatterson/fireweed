@@ -119,6 +119,8 @@ export interface Species {
   latin: string;
   family: string;
   flowers: string;
+  /** The flower's main colour, for What's flowering's colour chips: purple, pink, red, orange, yellow, white, blue, green. */
+  colour?: string;
   spotting: string[];
   note?: { title: string; text: string };
   photo: Photo;

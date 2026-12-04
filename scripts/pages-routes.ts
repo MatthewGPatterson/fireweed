@@ -62,8 +62,13 @@ for (const m of meadows) {
   const about = `When ${m.name} in ${m.park} is in bloom, and how to plan a visit.`;
   page(`meadows/${m.id}`, m.name, about);
   page(`meadows/${m.id}/plan`, `Plan a visit to ${m.name}`, about);
+  page(`meadows/${m.id}/why`, `Why this date · ${m.name}`, about);
+  page(`meadows/${m.id}/sightings`, `This week’s sightings · ${m.name}`, about);
+  page(`meadows/${m.id}/flowers`, `What’s flowering · ${m.name}`, about);
+  page(`meadows/${m.id}/directions`, `Directions · ${m.name}`, about);
+  page(`meadows/${m.id}/trails`, `Trails · ${m.name}`, about);
 }
 for (const s of species) page(`flowers/${s.id}`, s.common, `${s.common} (${s.latin}): how to spot it and where it's flowering now.`);
 for (const t of trails) page(`trails/${t.id}`, t.name);
 writeFileSync(join(dist, '404.html'), shell);
-console.log(`Wrote ${fixed.length + meadows.length * 2 + species.length + trails.length} pages and 404.html`);
+console.log(`Wrote ${fixed.length + meadows.length * 7 + species.length + trails.length} pages and 404.html`);

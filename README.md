@@ -69,6 +69,8 @@ The workflow builds with the repository name as the base path and writes a page 
 - **About and legal**: How bloom status works, Privacy and data, the accessibility statement, privacy policy, terms and licences. The statement, policy and terms are marked as samples until they're settled before release.
 - **Send feedback**, with "Report a wrong status" filling in the topic and meadow. Set `VITE_FEEDBACK_URL` to a form service's endpoint and Send posts the note there as JSON; without it, the form says nothing is sent.
 - **Search** across meadows, trails and flowers, with recent searches, meadows at peak, flowers to browse, a spelling fix when nothing matches ("Showing results for heather") and a no-match page. Meadows also turn up through the flowers in bloom there. Hidden meadows stay in search.
+- **Flower** pages (how to spot it, when it blooms, typical peak by elevation from the meadows where it grows, where it's flowering now), **Trail** pages (stats, elevation profile, flowers along it, trailhead) and each meadow's **trails**.
+- A meadow's own pages: **Why this date**, **This week's sightings** (filters, by flower, open on iNaturalist), **What's flowering** (by stage, with colour chips), **Directions** (Open in Maps) and the **photo viewer** (arrow keys, Esc).
 - Units: data stays metric and Imperial converts on display, including distances written into the data's sentences.
 
 The other screens in the spec are next; their routes show a placeholder for now.
