@@ -3,10 +3,11 @@
  * Licence – BC), for the meadows inside a provincial park. Parks Canada, resorts and Crown land have no such feed,
  * so their meadows get no notices from here.
  *
- * An advisory reaches a meadow when it's urgent (High), shuts the whole park, or names the meadow's trails or the
- * road to its trailhead; a few small parks are the meadow, so all their advisories count. Reservations, campground
- * and facility notices never do. Out of season, a closure that reaches a meadow marks it "Closed for winter"
- * (build spec: States).
+ * An advisory reaches a meadow when it names the meadow's trails or the road to its trailhead, shuts the whole park,
+ * or is an urgent one about the whole area (a wildfire, flood or evacuation). BC Parks also marks one-spot hazards
+ * High, such as a mine road or a cave in a park of thousands of square kilometres, so urgency alone isn't enough.
+ * A few small parks are the meadow, so all their advisories above Low count. Reservations, campground and facility
+ * notices never do. Out of season, a closure that reaches a meadow marks it "Closed for winter" (build spec: States).
  */
 import type { ConditionsNotice, MeadowConditions, NoticeKind } from '../../src/lib/types.ts';
 
@@ -86,7 +87,10 @@ export function firstSentence(text: string, max = 180): string {
 }
 
 const urgencyRank = (a: BcpAdvisory) => ({ HI: 0, MD: 1, LO: 2 })[a.urgency?.code ?? ''] ?? 3;
-const shutsPark = (a: BcpAdvisory) => /closed/i.test(`${a.accessStatus?.groupLabel ?? ''} ${a.accessStatus?.accessStatus ?? ''}`);
+/** The whole park closed: "Closed", not "Partially closed". */
+const shutsPark = (a: BcpAdvisory) => [a.accessStatus?.accessStatus, a.accessStatus?.groupLabel].some((x) => x?.trim().toLowerCase() === 'closed');
+/** Urgent advisories about the whole area rather than one spot. */
+const AREA_WIDE = /wildfire|fire danger|flood|evacuat|emergency|park closure/i;
 
 function kindOf(a: BcpAdvisory): NoticeKind {
   const event = a.eventType?.eventType ?? '';
@@ -113,7 +117,13 @@ export function advisoriesFor(link: ParkLink, advisories: BcpAdvisory[], day: st
   return advisories
     .filter((a) => a.title && (a.advisoryStatus?.code ?? 'PUB') === 'PUB' && inForce(a, day))
     .filter((a) => !NOT_FOR_MEADOWS.test(`${a.eventType?.eventType ?? ''} ${a.title}`))
-    .filter((a) => urgencyRank(a) === 0 || shutsPark(a) || link.wholePark || named(a))
+    .filter(
+      (a) =>
+        named(a) ||
+        shutsPark(a) ||
+        (urgencyRank(a) === 0 && AREA_WIDE.test(a.eventType?.eventType ?? '')) ||
+        (link.wholePark && (urgencyRank(a) <= 1 || ['closure', 'road'].includes(kindOf(a)))),
+    )
     .sort((a, b) => urgencyRank(a) - urgencyRank(b) || (b.advisoryDate ?? '').localeCompare(a.advisoryDate ?? ''));
 }
 
@@ -130,7 +140,7 @@ export function parkConditions(
   const notices: ConditionsNotice[] = reaching.slice(0, 3).map((a) => {
     const text = firstSentence(plainText(a.description));
     const kind = kindOf(a);
-    const notice: ConditionsNotice = { kind, title: a.title!.trim(), text: text || `${link.park} has posted an advisory.`, source: 'BC Parks', url };
+    const notice: ConditionsNotice = { kind, title: a.title!.replace(/\s+/g, ' ').trim(), text: text || `${link.park} has posted an advisory.`, source: 'BC Parks', url };
     if (urgencyRank(a) === 0 || shutsPark(a) || kind === 'closure') notice.urgent = true;
     return notice;
   });

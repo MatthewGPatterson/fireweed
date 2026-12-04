@@ -106,10 +106,25 @@ describe('park advisories from BC Parks', () => {
     expect(advisoriesFor(BC_PARKS.frosty!, manning, '2026-12-04')).toEqual([]);
   });
 
-  it('gives every meadow in the park an urgent advisory or one that shuts the park, most urgent first', () => {
+  it('gives every meadow in the park an urgent area-wide advisory or one that shuts the park, most urgent first', () => {
     const fire = adv('Wildfire evacuation order', 'Wildfire', 'HI', { advisoryDate: '2026-08-02T10:00:00.000Z' });
     const shut = adv('Park closed', 'Park closure', 'MD', { accessStatus: { accessStatus: 'Closed', groupLabel: 'Closed' } });
     expect(advisoriesFor(BC_PARKS.frosty!, [...manning, shut, fire], '2026-08-03').map((a) => a.title)).toEqual(['Wildfire evacuation order', 'Park closed']);
+  });
+
+  it('keeps an urgent hazard at one spot, or a partial closure, to the meadows it names', () => {
+    // Strathcona Park and Wells Gray Park, December 2026: High, but nowhere near Paradise Meadows or Trophy Meadows.
+    const mine = adv('Myra Falls Mine access', 'Public safety', 'HI');
+    const cave = adv('Cave and surrounding area is closed to public access', 'Cultural', 'HI');
+    const partly = adv('Bedwell Trail closed', 'Trail closure', 'MD', { accessStatus: { accessStatus: 'Partially closed', groupLabel: 'Partially closed' } });
+    expect(advisoriesFor(BC_PARKS.paradise!, [mine, partly], '2026-12-04')).toEqual([]);
+    expect(advisoriesFor(BC_PARKS.trophy!, [cave], '2026-12-04')).toEqual([]);
+  });
+
+  it('counts a small park\'s advisories for its meadow unless they are low-urgency notes', () => {
+    const note = adv('New Cronin Creek Trail open', 'Trail conditions', 'LO');
+    const hazard = adv('Trail washed out at km 3', 'Trail conditions', 'MD');
+    expect(advisoriesFor(BC_PARKS.babine!, [note, hazard], '2026-12-04').map((a) => a.title)).toEqual(['Trail washed out at km 3']);
   });
 
   it('skips advisories that have ended or not started', () => {
