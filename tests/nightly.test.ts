@@ -3,6 +3,8 @@ import { binomial, creditName, forecastDays, meadowFlowers, rollWeekly, seasonWe
 import type { Species, WeeklyFile } from '../src/lib/types.ts';
 import { advisoriesFor, BC_PARKS, firstSentence, parkConditions, plainText, type BcpAdvisory } from '../scripts/nightly/parks.ts';
 import { closureReason, kmTo, roadNotices, type RoadEvent } from '../scripts/nightly/roads.ts';
+import { seasonPeak } from '../scripts/backfill/peaks.ts';
+import { addDays } from '../src/lib/dates.ts';
 
 const obs = (id: number, user: string, observedOn: string, taxonName: string | null = 'Erigeron peregrinus', licence: string | null = 'cc-by-nc'): Obs => ({
   id,
@@ -185,5 +187,20 @@ describe('road closures from DriveBC', () => {
     const shortWork = hwy3({ event_type: 'CONSTRUCTION', schedule: { intervals: ['2026-12-04T08:00/2026-12-04T17:00'] } });
     const farAway = hwy3({ geography: { type: 'Point', coordinates: [-123.1, 49.3] } });
     expect(roadNotices([lanesOpen, fresh, shortWork, farAway], blackwall, now)).toEqual([]);
+  });
+});
+
+describe('peak in other years', () => {
+  const season = (people: number[]) => people.map((p, i) => ({ weekOf: addDays('2025-06-02', 7 * i), people: p }));
+
+  it('finds the weeks around the busiest at 85% of it or more, on a 3-week mean', () => {
+    // Means: 1, 2.7, 5.7, 8.3, 10, 9, 6.3, 3, 1, 0.5. The busiest is 10 in the week of June 30, and 85% of it is 8.5,
+    // so peak is that week and the next; the week before (8.3) just misses.
+    expect(seasonPeak(season([0, 2, 6, 9, 10, 11, 6, 2, 1, 0]))).toEqual({ from: '2025-06-30', to: '2025-07-13', people: 11 });
+  });
+
+  it('leaves a season with too few people without a peak', () => {
+    expect(seasonPeak(season([0, 1, 2, 1, 0, 0]))).toBeNull();
+    expect(seasonPeak(season([0, 0, 9, 0, 0, 0]))).toBeNull();
   });
 });

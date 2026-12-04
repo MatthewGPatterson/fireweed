@@ -240,3 +240,20 @@ export interface MeadowFactsFile {
   about: string;
   meadows: Record<string, MeadowFacts>;
 }
+
+/** When peak fell at each meadow in each of the last five seasons (scripts/backfill/peak-years.ts). */
+export interface PeakYear {
+  year: number;
+  /** Monday peak began, or null when too few people posted that season. */
+  from: string | null;
+  /** Sunday peak ended. */
+  to: string | null;
+  /** The most people who posted in one week of peak (of the season, when there's no peak). */
+  people: number;
+}
+
+export interface PeakYearsFile {
+  about?: string;
+  years: number[];
+  meadows: Record<string, PeakYear[]>;
+}

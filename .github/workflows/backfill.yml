@@ -1,0 +1,24 @@
+# One-off backfills that read the live sources and print what they'd write, without committing anything.
+#   Actions > Backfill > Run workflow
+# Peak in other years: when peak fell at each meadow in each of the last five seasons (about five minutes).
+name: Backfill
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  peak-years:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Peak in other years
+        run: node scripts/backfill/peak-years.ts --print
