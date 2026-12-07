@@ -1,6 +1,16 @@
+/** A drive time to the nearest 5 minutes, as Fireweed shows it. */
+export function shownDrive(minutes: number): number {
+  return Math.max(5, Math.round(minutes / 5) * 5);
+}
+
+/** Whether a drive fits a drive-time limit, going by the time shown: a meadow shown as "2 h" is within "Up to 2 h". */
+export function withinDrive(minutes: number, limit: number): boolean {
+  return shownDrive(minutes) <= limit;
+}
+
 /** Drive times round to the nearest 5 minutes: 454 → "7 h 35 min", 242 → "4 h", 43 → "45 min". */
 export function driveTime(minutes: number): string {
-  const rounded = Math.max(5, Math.round(minutes / 5) * 5);
+  const rounded = shownDrive(minutes);
   const h = Math.floor(rounded / 60);
   const m = rounded % 60;
   if (h === 0) return `${m} min`;

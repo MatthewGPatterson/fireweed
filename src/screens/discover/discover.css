@@ -614,6 +614,7 @@
 }
 .meadow-map-legend {
   position: absolute;
+  z-index: 3;
   top: calc(24px + var(--map-top));
   left: 24px;
   display: flex;
@@ -672,8 +673,10 @@
 }
 .meadow-map-card {
   position: absolute;
+  z-index: 4;
   right: 24px;
-  bottom: calc(24px + var(--map-bottom));
+  /* Clear of the map credits along the bottom edge. */
+  bottom: calc(40px + var(--map-bottom));
   width: min(340px, calc(100% - 48px));
 }
 .is-tablet-landscape .meadow-map-card {
@@ -787,7 +790,8 @@
 .maplibregl-ctrl-attrib {
   font: 11px/1.4 var(--font-sans) !important;
 }
-.maplibregl-ctrl-bottom-right {
+/* MapLibre's stylesheet arrives later with the map, so this needs the extra class to win. */
+.meadow-map .maplibregl-ctrl-bottom-right {
   bottom: var(--map-bottom);
 }
 
@@ -829,14 +833,15 @@
 }
 .map-screen .meadow-map-legend {
   top: auto;
-  bottom: calc(var(--map-bottom) + 24px);
+  /* Above the map credits, which sit just over the tab bar. */
+  bottom: calc(var(--map-bottom) + 52px);
   left: 20px;
 }
 .map-screen .meadow-map-card {
   left: 20px;
   right: 20px;
   width: auto;
-  bottom: calc(var(--map-bottom) + 24px);
+  bottom: calc(var(--map-bottom) + 40px);
 }
 .map-screen .meadow-map-controls {
   right: 20px;

@@ -145,7 +145,7 @@ function DiscoverPortrait({ m, filter, setFilter, layout }: ViewProps) {
         {!online && <OfflineCard updated={data.status.updated} />}
         <FilterChips value={filter} onChange={setFilter} scroll />
         <section aria-labelledby="disc-main">
-          <SectionHead id="disc-main" title={m.title} to={filter === 'peak' ? '/peak-now' : undefined} count={filter === 'peak' ? `See all ${m.views.length}` : `${m.views.length} meadows`} />
+          <SectionHead id="disc-main" title={m.title} to={filter === 'peak' ? '/peak-now' : undefined} count={filter === 'peak' ? `See all ${m.views.length}` : `${m.views.length} ${m.views.length === 1 ? 'meadow' : 'meadows'}`} />
           {m.views.length === 0 ? (
             <EmptyList filter={filter} />
           ) : phone ? (

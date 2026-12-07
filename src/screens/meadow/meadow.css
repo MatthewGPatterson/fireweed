@@ -322,6 +322,21 @@
 .m-actionbar .m-actions {
   margin: 0;
 }
+/* The narrowest phones (320 px): two equal buttons with less padding, so both fit. */
+@media (max-width: 359px) {
+  .m-actionbar {
+    left: 12px;
+    right: 12px;
+  }
+  .m-actionbar .m-actions {
+    gap: 8px;
+  }
+  .m-actionbar .m-actions .fw-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+}
 .m-actionbar .m-directions.fw-btn-secondary {
   border-color: var(--line-strong);
   color: var(--ink);

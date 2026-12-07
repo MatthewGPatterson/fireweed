@@ -68,28 +68,44 @@ async function fetchJSON<T>(path: string, optional: boolean): Promise<T | null> 
   } catch {
     throw new DataError(path, typeof navigator !== 'undefined' && !navigator.onLine);
   }
-  if (res.status === 404 && optional) return null;
-  if (!res.ok) throw new DataError(path, false);
-  return (await res.json()) as T;
+  // A host that answers every address with the app's own page (vite preview, single-page-app rewrites) says 200 for a
+  // file that isn't there: that counts as missing too.
+  const missing = res.status === 404 || (res.ok && (res.headers.get('content-type') ?? '').includes('text/html'));
+  if (missing && optional) return null;
+  if (!res.ok || missing) throw new DataError(path, false);
+  try {
+    return (await res.json()) as T;
+  } catch {
+    throw new DataError(path, false);
+  }
 }
 
 /**
- * Notes a promise's value on it once it arrives, the way React's use() reads it, so a page drawn after its data is in
+ * Notes a promise's outcome on it once it settles, the way React's use() reads it, so a page drawn after its data is in
  * shows straight away. Otherwise use() waits a moment on a promise it hasn't seen, and React then holds the page back
  * for up to 300 ms after the loading state it showed meanwhile.
  */
 function settled<T>(p: Promise<T>): Promise<T> {
-  p.then((value) => Object.assign(p, { status: 'fulfilled', value }), () => {});
+  // Braces matter: Object.assign returns the promise itself, and a handler returning it would hand its failure on to a
+  // promise nobody handles.
+  p.then(
+    (value) => {
+      Object.assign(p, { status: 'fulfilled', value });
+    },
+    (reason: unknown) => {
+      Object.assign(p, { status: 'rejected', reason });
+    },
+  );
   return p;
 }
 
 function load<T>(path: string, optional = false): Promise<T | null> {
   let p = cache.get(path) as Promise<T | null> | undefined;
   if (!p) {
+    // A failed load stays failed, so the page shows its error instead of asking again on every render (the same
+    // promise has to come back for that). Try again and coming back online clear it: refreshData().
     p = settled(fetchJSON<T>(path, optional));
     cache.set(path, p);
-    // A failed load can be tried again.
-    p.catch(() => cache.delete(path));
   }
   return p;
 }
@@ -144,9 +160,6 @@ export function loadCore(): Promise<CoreData> {
       flowers,
       conditions,
     })));
-    core.catch(() => {
-      core = null;
-    });
   }
   return core;
 }
@@ -176,6 +189,21 @@ export function loadSightings(meadowId: string): Promise<SightingsFile | null> {
   return load<SightingsFile>(`sightings/${meadowId}.json`, true);
 }
 
+const soft = new Map<string, Promise<SightingsFile | null>>();
+
+/**
+ * A meadow's sightings for a part of a page that can do without them (the meadow page's recent photos): null when the
+ * file didn't load, offline say, so the rest of the page still shows. Cached like loadSightings, until refreshData().
+ */
+export function sightingsIfLoaded(meadowId: string): Promise<SightingsFile | null> {
+  let p = soft.get(meadowId);
+  if (!p) {
+    p = settled(loadSightings(meadowId).catch(() => null));
+    soft.set(meadowId, p);
+  }
+  return p;
+}
+
 /**
  * Reads the data the page at this address opens with: everything loadCore() reads, and on a meadow page that meadow's
  * sightings. index.html has usually fetched these already, so this mostly waits on reading the JSON.
@@ -198,6 +226,7 @@ export function loadPeakYears(): Promise<PeakYearsFile | null> {
 /** Forget cached data, so the next read fetches again (Try again, back online). */
 export function resetData(): void {
   cache.clear();
+  soft.clear();
   core = null;
 }
 

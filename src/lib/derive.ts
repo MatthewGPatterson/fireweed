@@ -1,7 +1,8 @@
 /** Joins the data files into what screens show, so Discover, the map and the meadow pages read the same numbers. */
 import type { CoreData } from './data.ts';
 import type { ForecastDay, HomeArea, Meadow, MeadowConditions, MeadowFacts, MeadowStatus, Stage, UsualTiming, WeeklyMeadow } from './types.ts';
-import { STAGE_ORDER, badgeStage, likelyStageOn, statusOn } from './bloom.ts';
+import { STAGE_ORDER, badgeStage, likelyStageOn, statusOn, weekCounts } from './bloom.ts';
+import { withinDrive } from './format.ts';
 import type { Plan, Settings } from './settings.ts';
 
 /** Meadows on Vancouver Island: from the mainland the drive includes a ferry, and the other way round. */
@@ -89,7 +90,7 @@ export interface DiscoverLists {
 export function discoverLists(data: CoreData, settings: Settings): DiscoverLists {
   const views = allViews(data, settings);
   const reachable = views.filter(
-    (v) => v.driveMinutes != null && v.driveMinutes <= settings.maxDrive && !settings.hidden.includes(v.meadow.id),
+    (v) => v.driveMinutes != null && withinDrive(v.driveMinutes, settings.maxDrive) && !settings.hidden.includes(v.meadow.id),
   );
   const asOf = data.status.asOf;
   const peakNow = reachable.filter((v) => v.status.stage === 'peak').sort(byLiveThenDrive);
@@ -104,15 +105,15 @@ export function discoverLists(data: CoreData, settings: Settings): DiscoverLists
   for (const v of views) {
     const s = badgeStage(v.status.stage);
     if (v.status.stage !== 'over' && s !== 'not-yet') counts[s] += 1;
-    if (v.status.source === 'live') {
-      people += v.status.people ?? 0;
-      sightings += v.status.sightings ?? 0;
-    }
+    // Every meadow's week, not only those with enough people for a live stage: the card says "across BC".
+    const week = weekCounts(v.weekly, data.status.asOf);
+    people += week?.people ?? 0;
+    sightings += week?.sightings ?? 0;
   }
   const farther = views.filter(
     (v) =>
       (v.status.stage === 'starting' || v.status.stage === 'not-yet') &&
-      (v.driveMinutes == null || v.driveMinutes > settings.maxDrive) &&
+      (v.driveMinutes == null || !withinDrive(v.driveMinutes, settings.maxDrive)) &&
       !settings.hidden.includes(v.meadow.id),
   ).length;
   return { reachable, peakNow, coming, starting, counts, people, sightings, farther };

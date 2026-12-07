@@ -60,8 +60,11 @@ export function MeadowCard({
   onFocusPin,
   meta = 'discover',
   year,
+  level = 3,
 }: {
   v: MeadowView;
+  /** The name's heading level: 3 under a section heading (Discover), 2 straight under the page title (the lists). */
+  level?: 2 | 3;
   featured?: boolean;
   height?: number;
   selected?: boolean;
@@ -88,11 +91,11 @@ export function MeadowCard({
       </span>
       <div className="meadow-card-body">
         <span className="meadow-card-park caption">{v.meadow.park}</span>
-        <h3 className="meadow-card-name">
+        <Heading level={level} className="meadow-card-name">
           <Link to={to} className="meadow-card-link">
             {v.meadow.name}
           </Link>
-        </h3>
+        </Heading>
         <div className="meadow-card-meta caption">
           {meta === 'coming' && year && (
             <span>
@@ -227,4 +230,8 @@ export function MoreRow({ icon, title, text, to }: { icon: IconName; title: stri
       <Icon name="chevron-right" size={20} className="muted" />
     </Link>
   );
+}
+
+function Heading({ level, className, children }: { level: 2 | 3; className: string; children: ReactNode }) {
+  return level === 2 ? <h2 className={className}>{children}</h2> : <h3 className={className}>{children}</h3>;
 }

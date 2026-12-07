@@ -169,7 +169,21 @@ function MoreMenu({ v }: { v: MeadowView }) {
   const settings = useSettings();
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const trigger = () => box.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]');
+    // The menu pattern: arrows (and Home, End) move between items, Escape closes back to More, and Tab closes it
+    // and carries on from More to the next thing on the page.
+    const onKey = (e: KeyboardEvent) => {
+      const items = [...(box.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const move = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (move !== undefined && items.length) {
+        e.preventDefault();
+        items[(move + items.length) % items.length]?.focus();
+      } else if (e.key === 'Escape' || e.key === 'Tab') {
+        trigger()?.focus();
+        setOpen(false);
+      }
+    };
     const onDown = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
     window.addEventListener('keydown', onKey);
     window.addEventListener('pointerdown', onDown);

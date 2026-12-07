@@ -65,6 +65,7 @@ function Search() {
 
   return (
     <div className={cx('page search-page', `is-${layout}`)}>
+      <h1 className="sr-only">Search</h1>
       <div className="search-wrap">
         <form
           className="search-bar"

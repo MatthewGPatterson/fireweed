@@ -144,7 +144,7 @@ function SeasonCurve() {
   });
   const area = `M0,${base} L${pts.join(' L')} L${W},${base} Z`;
   return (
-    <figure className="season" role="img" aria-label="A season of sightings rises from Not yet through Starting to Peak near the high point, then drops through Fading.">
+    <figure className="season">
       <div className="season-key caption" aria-hidden="true">
         {(['not-yet', 'starting', 'peak', 'fading'] as const).map((s) => (
           <span key={s}>
@@ -155,7 +155,7 @@ function SeasonCurve() {
           </span>
         ))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="A season of sightings rises from Not yet through Starting to Peak near the high point, then drops through Fading.">
         <defs>
           <clipPath id="season-under">
             <path d={area} />
@@ -165,7 +165,7 @@ function SeasonCurve() {
         <path d={`M${pts.join(' L')}`} className="season-line" vectorEffect="non-scaling-stroke" />
         <line x1="0" x2={W} y1={base} y2={base} className="season-base" vectorEffect="non-scaling-stroke" />
       </svg>
-      <figcaption className="caption muted" aria-hidden="true">
+      <figcaption className="caption muted">
         A usual season at one meadow
       </figcaption>
     </figure>

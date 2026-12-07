@@ -46,6 +46,11 @@ function PhotoViewer() {
   const photos = shownPhotos(file?.records ?? []);
   const i = Math.min(Math.max(1, Number(n) || 1), Math.max(1, photos.length)) - 1;
   const r = photos[i];
+  // The current photo's thumbnail stays in view as the photos change, in a row that scrolls on a phone.
+  const strip = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    strip.current?.querySelector<HTMLElement>('.is-current')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [i]);
   const species = r?.species ? data.species.species.find((s) => s.id === r.species) : undefined;
   const title = species?.common ?? (r?.grade === 'sample' ? 'Sample photo' : 'Plant sighting');
   useTitle(`${title} · ${meadow?.name ?? 'Photo'}`);
@@ -108,7 +113,7 @@ function PhotoViewer() {
           </a>
         </div>
         {photos.length > 1 && (
-          <ul className="pv-thumbs" aria-label="Photos">
+          <ul className="pv-thumbs" aria-label="Photos" ref={strip}>
             {photos.map((p, k) => (
               <li key={k}>
                 <Link to={`/meadows/${meadowId}/photos/${k + 1}`} replace className={cx('pv-thumb', k === i && 'is-current')} aria-current={k === i ? 'true' : undefined} aria-label={`Photo ${k + 1}`}>

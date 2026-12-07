@@ -8,6 +8,7 @@ import { MeadowMap } from '../../map/LazyMap.tsx';
 import { FilterChips } from './parts.tsx';
 import { AreaButton, FiltersButton, useDiscoverFilter } from './panels.tsx';
 import { MapMeadowCard } from '../../components/meadows.tsx';
+import { useTitle } from '../../components/page.tsx';
 import { useDiscover } from './Discover.tsx';
 import './discover.css';
 
@@ -23,6 +24,7 @@ export function MapScreen() {
 }
 
 function MapContent() {
+  useTitle('Map');
   const [f, setFilter] = useDiscoverFilter();
   const [selected, setSelected] = useState<string | null>(null);
   const m = useDiscover(f);

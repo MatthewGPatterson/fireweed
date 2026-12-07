@@ -35,7 +35,9 @@ export function Headline({ count, asOf, weekend, className }: { count: number; a
 /** Desktop and tablet landscape: one row of counts with the update time. */
 export function StageCounts({ counts, updated, compact }: { counts: { peak: number; starting: number; fading: number }; updated: string; compact?: boolean }) {
   return (
-    <div className={cx('stage-counts', compact && 'is-compact')}>
+    <div className={cx('stage-counts', compact && 'is-compact')} role="group" aria-label="Meadows by stage across BC">
+      {/* The headline counts meadows within the drive time; these are all of BC, so say so. */}
+      <span className="caption muted">Across BC</span>
       {(['peak', 'starting', 'fading'] as const).map((s) => (
         <span key={s} className={cx('stage-count caption', `fw-pin-${s}`)}>
           <StatusGlyph status={s} size={12} />

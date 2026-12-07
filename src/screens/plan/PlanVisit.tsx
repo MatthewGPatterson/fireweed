@@ -109,7 +109,9 @@ function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaNa
             <Icon name="sun" size={18} />
             {f && f.high != null
               ? `${f.summary ? `${f.summary}, ` : ''}${temp(f.high)} ${v.facts?.weatherWhere ?? 'up top'}`
-              : `Forecast from about ${shortDate(addDays(day, -5))}`}
+              : addDays(day, -5) > asOf
+                ? `Forecast from about ${shortDate(addDays(day, -5))}`
+                : 'No forecast for this day yet'}
           </p>
           {(f?.bestLight || v.facts?.planTip) && (
             <p className="body-sm">
@@ -161,9 +163,10 @@ function PlanDialog({ v, asOf, areaName }: { v: MeadowView; asOf: string; areaNa
 
 function DayButton({ day, f, selected, onPick }: { day: string; f?: ForecastDay; selected: boolean; onPick: () => void }) {
   return (
-    <button type="button" className={cx('plan-day', selected && 'is-selected')} aria-pressed={selected} onClick={onPick} aria-label={`${weekdayName(day)} ${shortDate(day)}${f?.high != null ? `, high ${temp(f.high)}` : ''}`}>
-      <span className="caption">{weekdayShort(day)}</span>
-      <span className="plan-day-num">{dayOfMonth(day)}</span>
+    <button type="button" className={cx('plan-day', selected && 'is-selected')} aria-pressed={selected} onClick={onPick} aria-label={`${weekdayShort(day)} ${dayOfMonth(day)}${f?.high != null ? ` ${temp(f.high)}` : ''}, ${weekdayName(day)} ${shortDate(day)}`}>
+      {/* Spaces between the parts, so the button's text reads "Sun 19", as its name does. */}
+      <span className="caption">{weekdayShort(day)}</span>{' '}
+      <span className="plan-day-num">{dayOfMonth(day)}</span>{' '}
       <span className="caption plan-day-temp">{f?.high != null ? temp(f.high) : '–'}</span>
     </button>
   );

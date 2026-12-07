@@ -12,7 +12,7 @@ import { findView, homeArea, type MeadowView } from '../../lib/derive.ts';
 import { useSettings } from '../../lib/settings.ts';
 import { FLOWERING_PEOPLE, LIVE_PEOPLE, STAGE_WORD, badgeStage, stageSpan, stageStart, stageWeeks, weekCounts } from '../../lib/bloom.ts';
 import { addDays, isoInZone, now, partOfMonth, shortDate, updatedAgo, weekdayShort } from '../../lib/dates.ts';
-import { count, cx, driveTime, people } from '../../lib/format.ts';
+import { count, cx, driveTime, people, sightings } from '../../lib/format.ts';
 import { convertText, dist } from '../../lib/units.ts';
 import type { BadgeStage, MeadowFlower, SightingRecord, Species } from '../../lib/types.ts';
 import { Group } from '../settings/controls.tsx';
@@ -227,7 +227,8 @@ function SightingsList({ data, v }: { data: CoreData; v: MeadowView }) {
   const [shown, setShown] = useState(PAGE);
   const records = useMemo(() => [...(file?.records ?? [])].sort((a, b) => b.observedAt.localeCompare(a.observedAt)), [file]);
   const filtered = records.filter((r) => grade === 'all' || gradeOf(r).key === grade);
-  const total = v.status.sightings ?? records.length;
+  // The week's count: live status has it; otherwise the weekly counts (the file keeps only the newest 120 records).
+  const total = v.status.sightings ?? weekCounts(v.weekly, data.status.asOf)?.sightings ?? records.length;
   const sample = records.some((r) => r.grade === 'sample');
   const byFlower = useMemo(() => {
     const m = new Map<string, number>();
@@ -282,8 +283,13 @@ function SightingsList({ data, v }: { data: CoreData; v: MeadowView }) {
           <span className="caption muted">{filtered.length}</span>
         </div>
         {sample && <p className="caption muted sg-sample">These are the designs’ sample photos until the nightly job writes this week’s records.</p>}
-        {filtered.length === 0 ? (
-          <p className="body-sm muted">No {grade === 'research' ? 'research-grade sightings' : 'sightings that need an ID'} this week.</p>
+        {file != null && !sample && records.length < total && (
+          <p className="caption muted sg-sample">The newest {count(records.length)} of the week’s {count(total)}, as the nightly job keeps them.</p>
+        )}
+        {file == null ? (
+          <p className="body-sm muted">This week’s records aren’t written yet: the nightly job adds them.</p>
+        ) : filtered.length === 0 ? (
+          <p className="body-sm muted">No {grade === 'all' ? 'sightings' : grade === 'research' ? 'research-grade sightings' : 'sightings that need an ID'} this week.</p>
         ) : (
           <ul className="row-list sg-list">
             {filtered.slice(0, shown).map((r, i) => (
@@ -384,7 +390,9 @@ function FlowersAll() {
   const groups: { stage: BadgeStage; items: MeadowFlower[] }[] = (['peak', 'starting', 'fading', 'not-yet'] as const)
     .map((stage) => ({ stage, items: shown.filter((f) => f.stage === stage).sort((a, b) => b.sightingsThisWeek - a.sightingsThisWeek) }))
     .filter((g) => g.items.length > 0);
-  const caption = entry ? `${entry.speciesThisSeason} species this season · ${count(entry.sightingsThisWeek)} sightings this week` : 'No flowers recorded here yet this season.';
+  // The week's sightings from the weekly counts, the number the sightings page shows too.
+  const week = weekCounts(v.weekly, data.status.asOf)?.sightings ?? entry?.sightingsThisWeek ?? 0;
+  const caption = entry ? `${entry.speciesThisSeason} species this season · ${sightings(week)} this week` : 'No flowers recorded here yet this season.';
   return (
     <SubLayout
       title="What’s flowering"

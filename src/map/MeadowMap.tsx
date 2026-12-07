@@ -395,6 +395,13 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
         style: buildStyle(theme, home, bold),
         center: [home?.lon ?? -121.5, home?.lat ?? 50.2],
         zoom: 5.4,
+        // The keyless base map covers this box only (scripts/basemap/build_basemap.py BBOX); past it the map would show
+        // empty background, so the view stays inside.
+        maxBounds: [
+          [-140, 39.5],
+          [-109.5, 61],
+        ],
+        renderWorldCopies: false,
         attributionControl: { compact: true },
         dragRotate: false,
         pitchWithRotate: false,
@@ -405,6 +412,14 @@ export function MeadowMap({ views, home, selected, highlight = null, onSelect, c
       return;
     }
     m.touchZoomRotate.disableRotation();
+    // On a narrow map the credits start folded into their (i) button, which opens them; open, they would cover the
+    // pins along the bottom until the first drag (MapLibre's compact default).
+    m.once('load', () => {
+      if ((box.current?.clientWidth ?? 0) > 640) return;
+      const attrib = box.current?.querySelector('.maplibregl-ctrl-attrib');
+      attrib?.classList.remove('maplibregl-compact-show');
+      attrib?.removeAttribute('open');
+    });
     m.on('click', (e) => {
       if ((e.originalEvent.target as HTMLElement).closest('.fw-pin')) return;
       onSelectRef.current(null);

@@ -162,7 +162,7 @@ function FiltersPanel({ onClose }: { onClose: () => void }) {
           max={SLIDER_ANY}
           step={1}
           value={slider}
-          aria-valuetext={slider >= SLIDER_ANY ? 'Any distance' : `Up to ${slider} hours`}
+          aria-valuetext={slider >= SLIDER_ANY ? 'Any distance' : `Up to ${slider} ${slider === 1 ? 'hour' : 'hours'}`}
           onChange={(e) => setSlider(Number(e.target.value))}
         />
         <div className="slider-ticks caption muted" aria-hidden="true">

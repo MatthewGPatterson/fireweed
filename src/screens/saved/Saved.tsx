@@ -141,7 +141,7 @@ function Saved({ pick }: { pick: boolean }) {
         ) : (
           <ul className="plan-list">
             {plans.coming.map((p) => (
-              <PlanItem key={`${p.plan.meadowId}-${p.plan.date}`} p={p} />
+              <PlanItem key={`${p.plan.meadowId}-${p.plan.date}`} p={p} asOf={data.status.asOf} />
             ))}
           </ul>
         )}
@@ -284,13 +284,20 @@ function weatherText(p: PlanView): string | null {
   return `${f.summary ? `${f.summary}, ` : ''}${temp(f.high)}`;
 }
 
-function PlanItem({ p }: { p: PlanView }) {
+/** When a day's forecast should show up: about five days ahead, or not yet for a day that close already. */
+function forecastWhen(day: string, asOf: string): string {
+  const from = addDays(day, -5);
+  return from > asOf ? `forecast from about ${shortDate(from)}` : 'no forecast yet';
+}
+
+function PlanItem({ p, asOf }: { p: PlanView; asOf: string }) {
   const stage = badgeStage(p.stage);
   const weather = weatherText(p);
   const drive = driveText(p.view, true);
   return (
     <li>
-      <Link to={planLink(p)} className="plan-item" aria-label={`${longDate(p.plan.date)}, ${p.view.meadow.name}. ${likelyWord(p.stage)}.`}>
+      <Link to={planLink(p)} className="plan-item">
+        <span className="sr-only">{longDate(p.plan.date)}: </span>
         <span className="plan-date" aria-hidden="true">
           <span>{monthName(p.plan.date).slice(0, 3)}</span>
           <b>{dayOfMonth(p.plan.date)}</b>
@@ -305,7 +312,7 @@ function PlanItem({ p }: { p: PlanView }) {
             <span className="plan-item-word">{likelyWord(p.stage)}</span>
             {weather && <span className="muted">· {weather}</span>}
           </span>
-          <span className="caption muted">{weather ? drive : [drive, `forecast from about ${shortDate(addDays(p.plan.date, -5))}`].filter(Boolean).join(' · ')}</span>
+          <span className="caption muted">{weather ? drive : [drive, forecastWhen(p.plan.date, asOf)].filter(Boolean).join(' · ')}</span>
         </span>
         <Icon name="chevron-right" size={20} className="muted" />
       </Link>

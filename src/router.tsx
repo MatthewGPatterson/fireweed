@@ -32,6 +32,8 @@ export const router = createRouter(
       path: '/',
       element: <Shell />,
       errorElement: <RouteError />,
+      // While a separately loaded screen's code arrives on the first visit: the page's own background, marked busy.
+      hydrateFallbackElement: <div className="page" aria-busy="true" />,
       children: [
         {
           // Errors inside a page show within the frame, so the navigation stays.

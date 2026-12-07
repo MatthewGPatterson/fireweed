@@ -61,7 +61,7 @@ function PeakNow() {
       ) : (
         <div className="list-grid">
           {views.map((v) => (
-            <MeadowCard key={v.meadow.id} v={v} meta="list" height={220} />
+            <MeadowCard key={v.meadow.id} level={2} v={v} meta="list" height={220} />
           ))}
         </div>
       )}
@@ -99,7 +99,7 @@ function Coming() {
       ) : (
         <div className="list-grid">
           {views.map((v) => (
-            <MeadowCard key={v.meadow.id} v={v} meta="coming" year={year} height={220} />
+            <MeadowCard key={v.meadow.id} level={2} v={v} meta="coming" year={year} height={220} />
           ))}
           {more && (
             <Link to="/settings/drive-time" className="more-card">

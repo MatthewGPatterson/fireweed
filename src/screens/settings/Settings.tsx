@@ -24,7 +24,7 @@ import {
   type Units,
 } from '../../lib/settings.ts';
 import { STAGE_WORD } from '../../lib/bloom.ts';
-import { cx, driveTime } from '../../lib/format.ts';
+import { cx, driveTime, withinDrive } from '../../lib/format.ts';
 import { Group, InfoRow, LinkList, NoteCard, RadioList, SwitchRow } from './controls.tsx';
 import { FeedbackForm } from '../feedback/Feedback.tsx';
 import './settings.css';
@@ -213,7 +213,7 @@ function DriveTimeBody({ data, s }: { data: CoreData; s: Settings }) {
         value={DRIVE_LIMITS.includes(s.maxDrive) ? s.maxDrive : 480}
         onChange={(v) => setSetting('maxDrive', v)}
         options={DRIVE_LIMITS.map((limit) => {
-          const n = minutes.filter((m) => m <= limit).length;
+          const n = minutes.filter((m) => withinDrive(m, limit)).length;
           return limit >= ANY_DRIVE
             ? { value: limit, title: 'Any distance', note: `All ${total} meadows` }
             : { value: limit, title: driveLimit(limit), note: `${n} ${n === 1 ? 'meadow' : 'meadows'}` };
@@ -301,7 +301,7 @@ export function HomeAreaBody({ data, s, counts, onPicked }: { data: CoreData; s:
         </span>
       </button>
       {state === 'off' && <p className="caption muted">To use it, allow location for this site in your browser’s settings. Your location never leaves your device.</p>}
-      <h3 className="set-group-title label">Or pick an area</h3>
+      <h2 className="set-group-title label">Or pick an area</h2>
       <RadioList
         label="Home area"
         value={usingLocation ? '' : s.homeArea}
@@ -312,7 +312,7 @@ export function HomeAreaBody({ data, s, counts, onPicked }: { data: CoreData; s:
         }}
         options={data.homeAreas.areas.map((a) => {
           if (!counts) return { value: a.id, title: a.name, note: nearLabel(a) };
-          const n = Object.values(data.drive.minutes[a.id] ?? {}).filter((m) => m <= s.maxDrive).length;
+          const n = Object.values(data.drive.minutes[a.id] ?? {}).filter((m) => withinDrive(m, s.maxDrive)).length;
           const within = s.maxDrive >= ANY_DRIVE ? 'in all' : `within ${driveTime(s.maxDrive)}`;
           return { value: a.id, title: a.name, note: `${nearLabel(a)} · ${n} ${n === 1 ? 'meadow' : 'meadows'} ${within}` };
         })}

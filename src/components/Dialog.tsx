@@ -9,13 +9,19 @@ export function Dialog({ onClose, labelledBy, sheet, className, children }: { on
   close.current = onClose;
   useEffect(() => {
     const d = ref.current;
+    // Where focus was, to give it back afterwards: React removes the dialog without close(), which would have.
+    const opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     if (d && !d.open) d.showModal();
     const onCancel = (e: Event) => {
       e.preventDefault();
       close.current();
     };
     d?.addEventListener('cancel', onCancel);
-    return () => d?.removeEventListener('cancel', onCancel);
+    return () => {
+      d?.removeEventListener('cancel', onCancel);
+      // Only once the dialog has really gone (not React's development double run), and only to a control still there.
+      if (!d?.isConnected && opener?.isConnected) opener.focus();
+    };
   }, []);
   return (
     <dialog

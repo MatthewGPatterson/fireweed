@@ -93,13 +93,29 @@
 .pv-credit-text .caption {
   color: var(--ink-muted);
 }
+/* Centred when the thumbnails fit; when they don't (12 on a phone), the row scrolls from its first. Auto margins
+   centre without pushing anything past the left edge, where it couldn't be scrolled to. */
 .pv-thumbs {
   list-style: none;
   display: flex;
-  justify-content: center;
   gap: 10px;
   margin: 18px 0 0;
-  padding: 0;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.pv-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.pv-thumbs > li {
+  flex: none;
+}
+.pv-thumbs > li:first-child {
+  margin-left: auto;
+}
+.pv-thumbs > li:last-child {
+  margin-right: auto;
 }
 .pv-thumb {
   display: block;
