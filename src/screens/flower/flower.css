@@ -15,30 +15,12 @@
 .spot-list li + li {
   border-top: 1px solid var(--line);
 }
-.spot-icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--surface-raised);
-}
 .spot-note {
   margin-top: 12px;
 }
 .spot-note .fw-icon {
   flex: none;
   color: var(--ink-muted);
-}
-.note-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
 }
 
 /* When it blooms: stage bars on a June-to-September track, with today's line. */

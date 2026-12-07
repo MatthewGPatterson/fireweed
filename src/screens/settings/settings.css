@@ -219,18 +219,6 @@ a.set-row:hover .set-label,
   display: inline-flex;
 }
 
-.note-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.note-card .label {
-  margin-bottom: 2px;
-}
 
 .locate-row {
   display: flex;

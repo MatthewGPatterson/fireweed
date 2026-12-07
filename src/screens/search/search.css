@@ -82,7 +82,7 @@
 .chip-wrap.is-center {
   justify-content: center;
 }
-a.fw-chip {
+.search-page a.fw-chip {
   display: inline-flex;
   align-items: center;
   color: var(--ink);
@@ -148,38 +148,8 @@ a.fw-chip {
 .result-list > li + li {
   border-top: 1px solid var(--line);
 }
-.result-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 12px 16px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 200ms ease-out;
-}
-.result-row:hover {
-  background: var(--surface-raised);
-}
-.result-row:focus-visible {
-  outline-offset: -2px;
-}
-.result-row > .fw-icon:last-child {
-  flex: none;
-}
 .result-icon {
   flex: none;
-}
-.result-thumb {
-  width: 48px;
-  height: 48px;
-  flex: none;
-  border-radius: var(--radius-xs);
-  object-fit: cover;
 }
 .result-tile {
   display: grid;

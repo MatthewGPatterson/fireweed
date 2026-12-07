@@ -329,6 +329,10 @@
   font: var(--type-display-lg);
   letter-spacing: var(--type-display-lg-tracking);
 }
+.page-title.is-phone {
+  font: var(--type-title-lg);
+  letter-spacing: var(--type-title-lg-tracking);
+}
 .page-title > span {
   display: block;
 }
@@ -526,4 +530,65 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   white-space: nowrap;
+}
+
+/* ---------- Result rows (Search, What's flowering) ---------- */
+/* Shared by screens that load separately, so they live here, in the stylesheet every page has. */
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+.result-row:hover {
+  background: var(--surface-raised);
+}
+.result-row:focus-visible {
+  outline-offset: -2px;
+}
+.result-row > .fw-icon:last-child {
+  flex: none;
+}
+.result-thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+}
+
+/* ---------- Note card (Settings, Flower, a meadow's pages) ---------- */
+
+.note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.note-card .label {
+  margin-bottom: 2px;
+}
+
+/* ---------- Spot icon (Flower, Trail, Directions) ---------- */
+
+.spot-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-raised);
 }

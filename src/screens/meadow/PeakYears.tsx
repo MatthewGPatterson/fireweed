@@ -6,6 +6,7 @@
 import { daysBetween, monthDay, shortDate } from '../../lib/dates.ts';
 import { cx } from '../../lib/format.ts';
 import type { MeadowStatus, PeakYear } from '../../lib/types.ts';
+import './peak-years.css';
 
 /** This year's row: solid from `from` to `solidTo`, hatched from there to `to`. */
 export interface ThisYear {

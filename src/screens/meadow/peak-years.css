@@ -1,0 +1,113 @@
+/* ---------- Peak in other years (ForecastWhy board) ---------- */
+
+.py-key {
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+}
+.py-key.is-now,
+.py-bar.is-now {
+  background: var(--ember);
+}
+.py-key.is-could,
+.py-bar.is-could {
+  background: repeating-linear-gradient(135deg, var(--ember) 0 1.5px, transparent 1.5px 4px);
+  box-shadow: inset 0 0 0 1.5px var(--ember);
+}
+.py-key.is-past,
+.py-bar.is-past {
+  background: var(--line-strong);
+}
+.py-plot {
+  position: relative;
+  padding: 20px 20px 0 44px;
+}
+/* The right padding keeps the last date label inside the card. */
+.py-lines {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  bottom: 28px;
+  left: 44px;
+  pointer-events: none;
+}
+.py-line,
+.py-today {
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+}
+.py-line {
+  width: 1px;
+  background: var(--line);
+}
+.py-today {
+  border-left: 1px dashed var(--ink);
+}
+.py-today-label {
+  position: absolute;
+  top: 0;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.py-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 26px;
+}
+.py-year {
+  position: absolute;
+  left: -44px;
+  width: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.py-year.is-now {
+  color: var(--ink);
+  font-weight: 600;
+}
+.py-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+}
+.py-bar {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  border-radius: 3px;
+}
+.py-end {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translate(-50%, -50%);
+}
+.py-none {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.py-axis {
+  position: relative;
+  height: 24px;
+  margin-top: 4px;
+}
+.py-axis > span {
+  position: absolute;
+  top: 6px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.py-axis.is-dense > span.is-mid {
+  visibility: hidden;
+}

@@ -44,10 +44,6 @@
 .list-page.is-tablet .list-body {
   margin-top: 24px;
 }
-.page-title.is-phone {
-  font: var(--type-title-lg);
-  letter-spacing: var(--type-title-lg-tracking);
-}
 
 .list-grid {
   display: grid;
